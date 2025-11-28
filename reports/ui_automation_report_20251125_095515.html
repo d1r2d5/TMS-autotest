@@ -1,0 +1,329 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>UI自动化测试报告</title>
+            <style>
+                body { font-family: Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }
+                h1, h2 { color: #333; }
+                .header { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+                .summary { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+                .summary-item { margin-bottom: 10px; }
+                .summary-label { font-weight: bold; color: #666; display: inline-block; width: 100px; }
+                .status-passed { color: #4CAF50; font-weight: bold; }
+                .status-failed { color: #F44336; font-weight: bold; }
+                .steps-container { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+                .step-table { width: 100%; border-collapse: collapse; }
+                .step-table th, .step-table td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+                .step-table th { background-color: #f2f2f2; font-weight: bold; color: #333; }
+                .step-table tr:hover { background-color: #f9f9f9; }
+                .screenshot-cell img { max-width: 200px; max-height: 150px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; transition: transform 0.3s; }
+                .screenshot-cell img:hover { transform: scale(1.2); position: relative; z-index: 10; }
+                .output-container { max-height: 100px; overflow-y: auto; font-size: 0.9em; }
+                .output-item { margin-bottom: 5px; padding: 3px; background-color: #f9f9f9; border-left: 3px solid #4CAF50; }
+                .output-item .timestamp { color: #888; font-size: 0.8em; }
+                
+                /* 图片放大查看模态框样式 */
+                .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); overflow: auto; }
+                .modal-content { margin: auto; display: block; max-width: 90%; max-height: 90%; }
+                .close { position: absolute; top: 15px; right: 35px; color: white; font-size: 40px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+                .close:hover { color: #bbb; }
+                .duration { color: #666; }
+                .timestamp { color: #888; font-size: 0.9em; }
+            </style>
+        </head>
+        <body>
+            <div class="header">
+                <h1>UI自动化测试报告</h1>
+                <p class="timestamp">生成时间: 2025-11-25 09:55:15.634</p>
+            </div>
+            
+            <div class="summary">
+                <h2>测试摘要</h2>
+                <div class="summary-item">
+                    <span class="summary-label">测试状态:</span>
+                    <span class="status-passed">
+                        通过
+                    </span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">步骤总数:</span>
+                    <span>11</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">成功步骤:</span>
+                    <span>11</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">失败步骤:</span>
+                    <span>0</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">总执行时间:</span>
+                    <span class="duration">70797.64 毫秒</span>
+                </div>
+            </div>
+            
+            <div class="steps-container">
+                <h2>测试步骤详情</h2>
+                <table class="step-table">
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>测试步骤</th>
+                            <th>测试结果</th>
+                            <th>执行时间 (毫秒)</th>
+                            <th>输出信息</th>
+                            <th>截图</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        
+                <tr>
+                    <td>1</td>
+                    <td>
+                        <div><strong>登录系统</strong></div>
+                        <div class="timestamp">
+                            2025-11-25 09:54:04.838
+                        </div>
+                    </td>
+                    <td class="status-passed">通过</td>
+                    <td class="duration">13674.86</td>
+                    <td><div class='output-container'><div class='output-item'><span class='timestamp'>2025-11-25 09:54:04.838</span>: 开始执行登录操作</div><div class='output-item'><span class='timestamp'>2025-11-25 09:54:18.512</span>: 登录成功，已进入系统首页</div></div></td>
+                    
+                <td class="screenshot-cell">
+                    <img src="..\screenshots\step_login_success_20251125_095418.png" alt="登录系统" title="登录系统">
+                </td>
+                </tr>
+            
+                <tr>
+                    <td>2</td>
+                    <td>
+                        <div><strong>打开设计开发管理页面</strong></div>
+                        <div class="timestamp">
+                            2025-11-25 09:54:18.513
+                        </div>
+                    </td>
+                    <td class="status-passed">通过</td>
+                    <td class="duration">9892.16</td>
+                    <td><div class='output-container'><div class='output-item'><span class='timestamp'>2025-11-25 09:54:18.513</span>: 开始打开设计开发管理菜单</div><div class='output-item'><span class='timestamp'>2025-11-25 09:54:28.405</span>: 设计开发管理页面已成功打开</div></div></td>
+                    
+                <td class="screenshot-cell">
+                    <img src="..\screenshots\step_open_design_development_management_20251125_095428.png" alt="打开设计开发管理页面" title="打开设计开发管理页面">
+                </td>
+                </tr>
+            
+                <tr>
+                    <td>3</td>
+                    <td>
+                        <div><strong>点击设计申请按钮</strong></div>
+                        <div class="timestamp">
+                            2025-11-25 09:54:28.405
+                        </div>
+                    </td>
+                    <td class="status-passed">通过</td>
+                    <td class="duration">5493.24</td>
+                    <td><div class='output-container'><div class='output-item'><span class='timestamp'>2025-11-25 09:54:28.405</span>: 开始定位设计申请按钮</div><div class='output-item'><span class='timestamp'>2025-11-25 09:54:33.898</span>: 设计申请按钮点击成功，申请表单已打开</div></div></td>
+                    
+                <td class="screenshot-cell">
+                    <img src="..\screenshots\step_click_design_application_button_20251125_095433.png" alt="点击设计申请按钮" title="点击设计申请按钮">
+                </td>
+                </tr>
+            
+                <tr>
+                    <td>4</td>
+                    <td>
+                        <div><strong>填写商品信息</strong></div>
+                        <div class="timestamp">
+                            2025-11-25 09:54:33.898
+                        </div>
+                    </td>
+                    <td class="status-passed">通过</td>
+                    <td class="duration">7960.57</td>
+                    <td><div class='output-container'><div class='output-item'><span class='timestamp'>2025-11-25 09:54:33.899</span>: 开始填写商品基本信息</div><div class='output-item'><span class='timestamp'>2025-11-25 09:54:41.859</span>: 商品信息填写完成，包括商品名称、款式、季节等</div></div></td>
+                    
+                <td class="screenshot-cell">
+                    <img src="..\screenshots\step_fill_product_information_20251125_095441.png" alt="填写商品信息" title="填写商品信息">
+                </td>
+                </tr>
+            
+                <tr>
+                    <td>5</td>
+                    <td>
+                        <div><strong>上传图片</strong></div>
+                        <div class="timestamp">
+                            2025-11-25 09:54:41.859
+                        </div>
+                    </td>
+                    <td class="status-passed">通过</td>
+                    <td class="duration">5492.50</td>
+                    <td><div class='output-container'><div class='output-item'><span class='timestamp'>2025-11-25 09:54:41.859</span>: 开始上传商品图片</div><div class='output-item'><span class='timestamp'>2025-11-25 09:54:47.343</span>: 商品图片上传成功</div></div></td>
+                    
+                <td class="screenshot-cell">
+                    <img src="..\screenshots\step_before_upload_image_20251125_095443.png" alt="上传图片" title="上传图片">
+                </td>
+                </tr>
+            
+                <tr>
+                    <td>6</td>
+                    <td>
+                        <div><strong>填写竞品信息</strong></div>
+                        <div class="timestamp">
+                            2025-11-25 09:54:47.363
+                        </div>
+                    </td>
+                    <td class="status-passed">通过</td>
+                    <td class="duration">3847.27</td>
+                    <td><div class='output-container'><div class='output-item'><span class='timestamp'>2025-11-25 09:54:47.363</span>: 开始填写竞品信息</div><div class='output-item'><span class='timestamp'>2025-11-25 09:54:51.210</span>: 竞品信息填写完成，包括竞品链接、价格等信息</div></div></td>
+                    
+                <td class="screenshot-cell">
+                    <img src="..\screenshots\step_fill_competitor_information_20251125_095450.png" alt="填写竞品信息" title="填写竞品信息">
+                </td>
+                </tr>
+            
+                <tr>
+                    <td>7</td>
+                    <td>
+                        <div><strong>提交申请</strong></div>
+                        <div class="timestamp">
+                            2025-11-25 09:54:51.211
+                        </div>
+                    </td>
+                    <td class="status-passed">通过</td>
+                    <td class="duration">7046.51</td>
+                    <td><div class='output-container'><div class='output-item'><span class='timestamp'>2025-11-25 09:54:51.211</span>: 开始提交设计申请</div><div class='output-item'><span class='timestamp'>2025-11-25 09:54:58.255</span>: 设计申请提交成功，系统返回提交成功提示</div></div></td>
+                    
+                <td class="screenshot-cell">
+                    <img src="..\screenshots\step_submit_application_20251125_095457.png" alt="提交申请" title="提交申请">
+                </td>
+                </tr>
+            
+                <tr>
+                    <td>8</td>
+                    <td>
+                        <div><strong>关闭开发管理菜单</strong></div>
+                        <div class="timestamp">
+                            2025-11-25 09:54:58.259
+                        </div>
+                    </td>
+                    <td class="status-passed">通过</td>
+                    <td class="duration">4583.62</td>
+                    <td><div class='output-container'><div class='output-item'><span class='timestamp'>2025-11-25 09:54:58.259</span>: 开始关闭开发管理菜单</div><div class='output-item'><span class='timestamp'>2025-11-25 09:55:02.842</span>: 开发管理菜单已成功关闭</div></div></td>
+                    
+                <td class="screenshot-cell">
+                    <img src="..\screenshots\step_close_development_management_menu_20251125_095502.png" alt="关闭开发管理菜单" title="关闭开发管理菜单">
+                </td>
+                </tr>
+            
+                <tr>
+                    <td>9</td>
+                    <td>
+                        <div><strong>点击设计数量</strong></div>
+                        <div class="timestamp">
+                            2025-11-25 09:55:02.843
+                        </div>
+                    </td>
+                    <td class="status-passed">通过</td>
+                    <td class="duration">5596.52</td>
+                    <td><div class='output-container'><div class='output-item'><span class='timestamp'>2025-11-25 09:55:02.843</span>: 开始定位第一条数据的设计数量</div><div class='output-item'><span class='timestamp'>2025-11-25 09:55:08.439</span>: 第一条数据的设计数量点击成功</div></div></td>
+                    
+                <td class="screenshot-cell">
+                    <img src="..\screenshots\step_click_design_quantity_20251125_095508.png" alt="点击设计数量" title="点击设计数量">
+                </td>
+                </tr>
+            
+                <tr>
+                    <td>10</td>
+                    <td>
+                        <div><strong>点击审批中标签</strong></div>
+                        <div class="timestamp">
+                            2025-11-25 09:55:08.440
+                        </div>
+                    </td>
+                    <td class="status-passed">通过</td>
+                    <td class="duration">4784.33</td>
+                    <td><div class='output-container'><div class='output-item'><span class='timestamp'>2025-11-25 09:55:08.440</span>: 开始定位审批中标签</div><div class='output-item'><span class='timestamp'>2025-11-25 09:55:13.224</span>: 审批中标签点击成功，已切换到审批中列表</div></div></td>
+                    
+                <td class="screenshot-cell">
+                    <img src="..\screenshots\step_click_approving_tab_20251125_095512.png" alt="点击审批中标签" title="点击审批中标签">
+                </td>
+                </tr>
+            
+                <tr>
+                    <td>11</td>
+                    <td>
+                        <div><strong>获取申请单号</strong></div>
+                        <div class="timestamp">
+                            2025-11-25 09:55:13.225
+                        </div>
+                    </td>
+                    <td class="status-passed">通过</td>
+                    <td class="duration">2252.45</td>
+                    <td><div class='output-container'><div class='output-item'><span class='timestamp'>2025-11-25 09:55:13.225</span>: 开始查找第一行待审批的设计申请单号</div><div class='output-item'><span class='timestamp'>2025-11-25 09:55:15.477</span>: 成功获取到申请单号: PD202511250000728</div></div></td>
+                    
+                <td class="screenshot-cell">
+                    <img src="..\screenshots\step_get_application_number_20251125_095515.png" alt="获取申请单号" title="获取申请单号">
+                </td>
+                </tr>
+            
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- 图片放大查看功能 -->
+            <script>
+            // 创建模态框元素
+            document.addEventListener('DOMContentLoaded', function() {{
+                // 创建模态框
+                var modal = document.createElement('div');
+                modal.className = 'modal';
+                modal.id = 'imageModal';
+                
+                // 创建关闭按钮
+                var closeBtn = document.createElement('span');
+                closeBtn.className = 'close';
+                closeBtn.textContent = '×';
+                
+                // 创建图片容器
+                var modalImg = document.createElement('img');
+                modalImg.className = 'modal-content';
+                
+                // 组装模态框
+                modal.appendChild(closeBtn);
+                modal.appendChild(modalImg);
+                document.body.appendChild(modal);
+                
+                // 获取所有截图
+                var images = document.querySelectorAll('.screenshot-cell img');
+                
+                // 为每个截图添加点击事件
+                images.forEach(function(img) {{
+                    img.addEventListener('click', function() {{
+                        modal.style.display = 'flex';
+                        modalImg.src = this.src;
+                    }});
+                }});
+                
+                // 关闭模态框
+                closeBtn.addEventListener('click', function() {{
+                    modal.style.display = 'none';
+                }});
+                
+                // 点击模态框背景关闭
+                modal.addEventListener('click', function(event) {{
+                    if (event.target === modal) {{
+                        modal.style.display = 'none';
+                    }}
+                }});
+                
+                // 按ESC键关闭
+                document.addEventListener('keydown', function(event) {{
+                    if (event.key === 'Escape' && modal.style.display === 'flex') {{
+                        modal.style.display = 'none';
+                    }}
+                }});
+            }});
+            </script>
+        </body>
+        </html>
+        
