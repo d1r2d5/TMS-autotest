@@ -1,0 +1,10 @@
+# 环境配置文件
+environments:
+  test:
+    base_url: "http://qixing-test.zbycorp.com:8081"
+    login_url: "http://qixing-test.zbycorp.com:8081/home"
+    timeout: 30000
+  uat:
+    base_url: "http://qixing-uat.zbycorp.com:8081"
+    login_url: "http://qixing-uat.zbycorp.com:8081/home"
+    timeout: 30000

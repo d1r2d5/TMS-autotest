@@ -7,18 +7,18 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("ui_automation.log"),
+        logging.FileHandler("log/ui_automation.log"),
         logging.StreamHandler()
     ]
 )
 logger = logging.getLogger(__name__)
 
-class ScreenshotManager:
-    """截图管理器类，提供页面截图功能"""
+class Screenshot:
+    """截图类，提供页面截图功能"""
     
     def __init__(self, page, screenshot_dir=None):
         """
-        初始化截图管理器
+        初始化截图类
         
         Args:
             page: Playwright page对象
@@ -82,3 +82,6 @@ class ScreenshotManager:
         # 返回列表格式，确保与报告生成器的期望格式兼容
         # 使用filename键而不是path键，以匹配报告生成器的期望格式
         return [{'filename': path} for path in self.screenshots] if self.screenshots else []
+
+# 保留旧类名作为别名，兼容现有测试用例
+ScreenshotManager = Screenshot

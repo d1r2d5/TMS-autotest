@@ -1,0 +1,855 @@
+2025-12-01 14:06:49,430 - INFO - 开始新建货号自动化测试
+2025-12-01 14:06:51,569 - INFO - 登录配置已加载: D:\Users\24324\AIdemo\UI_test\config\login_config.yaml
+2025-12-01 14:06:51,570 - INFO - 环境配置已加载: D:\Users\24324\AIdemo\UI_test\config\environment_config.yaml
+2025-12-01 14:06:51,571 - INFO - 开始步骤: 登录系统
+2025-12-01 14:06:51,573 - INFO - 开始步骤: 登录系统
+2025-12-01 14:06:51,574 - ERROR - 登录过程中发生错误: Login.login() takes 1 positional argument but 3 were given
+2025-12-01 14:06:51,805 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_error_20251201_140651.png
+2025-12-01 14:06:51,806 - INFO - 结束步骤: 登录系统, 状态: failed
+2025-12-01 14:06:51,907 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_140651.png
+2025-12-01 14:06:51,907 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 14:06:51,908 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 14:06:51,908 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 14:06:51,980 - ERROR - 未找到主数据菜单
+2025-12-01 14:06:52,082 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_failed_20251201_140651.png
+2025-12-01 14:06:52,083 - INFO - 结束步骤: 打开主数据菜单, 状态: failed
+2025-12-01 14:06:52,174 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251201_140652.png
+2025-12-01 14:06:52,175 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-01 14:06:52,176 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 14:06:52,176 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 14:06:52,210 - ERROR - 未找到商品列表链接
+2025-12-01 14:06:52,290 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_failed_20251201_140652.png
+2025-12-01 14:06:52,291 - INFO - 结束步骤: 进入商品列表页面, 状态: failed
+2025-12-01 14:06:52,389 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251201_140652.png
+2025-12-01 14:06:52,390 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-01 14:06:52,391 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 14:06:52,392 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 14:07:27,570 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_failed_20251201_140727.png
+2025-12-01 14:07:27,661 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_error_20251201_140727.png
+2025-12-01 14:07:27,662 - ERROR - 测试流程执行失败: BasePage.end_step() takes from 2 to 3 positional arguments but 4 were given
+2025-12-01 14:07:28,461 - INFO - 新建货号自动化测试结束
+2025-12-01 14:09:08,697 - INFO - 开始新建货号自动化测试
+2025-12-01 14:09:10,232 - INFO - 登录配置已加载: D:\Users\24324\AIdemo\UI_test\config\login_config.yaml
+2025-12-01 14:09:10,234 - INFO - 环境配置已加载: D:\Users\24324\AIdemo\UI_test\config\environment_config.yaml
+2025-12-01 14:09:10,235 - INFO - 开始步骤: 登录系统
+2025-12-01 14:09:10,236 - INFO - 开始步骤: 登录系统
+2025-12-01 14:09:10,236 - INFO - 开始执行登录流程
+2025-12-01 14:09:10,237 - INFO - 打开登录网站: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 14:09:10,238 - INFO - 第1次尝试加载页面，超时时间: 30000ms
+2025-12-01 14:09:40,273 - WARNING - 第1次页面加载失败: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "http://qixing-test.zbycorp.com:8081/home", waiting until "load"
+
+2025-12-01 14:09:40,274 - INFO - 等待5秒后重试...
+2025-12-01 14:09:45,306 - INFO - 第2次尝试加载页面，超时时间: 60000ms
+2025-12-01 14:09:53,306 - WARNING - 第2次页面加载失败: Page.goto: net::ERR_CONNECTION_TIMED_OUT at http://qixing-test.zbycorp.com:8081/home
+Call log:
+  - navigating to "http://qixing-test.zbycorp.com:8081/home", waiting until "load"
+
+2025-12-01 14:09:53,307 - INFO - 等待5秒后重试...
+2025-12-01 14:09:58,322 - INFO - 第3次尝试加载页面，超时时间: 60000ms
+2025-12-01 14:10:27,426 - WARNING - 第3次页面加载失败: Page.goto: net::ERR_CONNECTION_TIMED_OUT at http://qixing-test.zbycorp.com:8081/home
+Call log:
+  - navigating to "http://qixing-test.zbycorp.com:8081/home", waiting until "load"
+
+2025-12-01 14:10:27,427 - ERROR - 所有3次重试都失败，尝试继续执行后续步骤...
+2025-12-01 14:10:27,916 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_page_loaded_20251201_141027.png
+2025-12-01 14:10:27,918 - WARNING - 页面URL不包含'login': chrome-error://chromewebdata/
+2025-12-01 14:10:27,919 - INFO - 查找并点击账户登录按钮
+2025-12-01 14:10:32,936 - ERROR - 登录过程中发生错误: Locator.wait_for: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("#account") to be visible
+
+2025-12-01 14:10:33,057 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_error_20251201_141032.png
+2025-12-01 14:10:33,059 - ERROR - 登录过程中发生错误: Locator.wait_for: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("#account") to be visible
+
+2025-12-01 14:10:33,167 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_error_20251201_141033.png
+2025-12-01 14:10:33,169 - INFO - 结束步骤: 登录系统, 状态: failed
+2025-12-01 14:10:33,276 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_141033.png
+2025-12-01 14:10:33,279 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 14:10:33,282 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 14:10:33,284 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 14:10:33,421 - ERROR - 未找到主数据菜单
+2025-12-01 14:10:33,544 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_failed_20251201_141033.png
+2025-12-01 14:10:33,546 - INFO - 结束步骤: 打开主数据菜单, 状态: failed
+2025-12-01 14:10:33,663 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251201_141033.png
+2025-12-01 14:10:33,667 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-01 14:10:33,670 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 14:10:33,675 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 14:10:33,790 - ERROR - 未找到商品列表链接
+2025-12-01 14:10:33,903 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_failed_20251201_141033.png
+2025-12-01 14:10:33,906 - INFO - 结束步骤: 进入商品列表页面, 状态: failed
+2025-12-01 14:10:34,003 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251201_141033.png
+2025-12-01 14:10:34,006 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-01 14:10:34,008 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 14:10:34,012 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 14:11:09,258 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_failed_20251201_141109.png
+2025-12-01 14:11:09,259 - INFO - 结束步骤: 点击新增按钮, 状态: failed
+2025-12-01 14:11:09,430 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251201_141109.png
+2025-12-01 14:11:09,431 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-01 14:11:09,432 - INFO - 开始步骤: 填写货号CODE
+2025-12-01 14:11:09,433 - INFO - 开始步骤: 填写货号CODE
+2025-12-01 14:11:09,434 - INFO - 生成的货号: UIAUTO20251201141109
+2025-12-01 14:11:51,719 - INFO - 结束步骤: 填写货号CODE, 状态: failed
+2025-12-01 14:11:51,906 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251201_141151.png
+2025-12-01 14:11:51,908 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-01 14:11:51,909 - INFO - 开始步骤: 填写设计申请单号
+2025-12-01 14:11:51,910 - INFO - 开始步骤: 填写设计申请单号
+2025-12-01 14:11:51,911 - INFO - 使用的设计申请单号: PD202511250000730
+2025-12-01 14:12:24,329 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_failed_20251201_141224.png
+2025-12-01 14:12:24,330 - INFO - 结束步骤: 填写设计申请单号, 状态: failed
+2025-12-01 14:12:24,481 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251201_141224.png
+2025-12-01 14:12:24,482 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-01 14:12:24,483 - INFO - 开始步骤: 选择事业部
+2025-12-01 14:12:24,484 - INFO - 开始步骤: 选择事业部
+2025-12-01 14:13:11,606 - INFO - 结束步骤: 选择事业部, 状态: failed
+2025-12-01 14:13:11,769 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择事业部_20251201_141311.png
+2025-12-01 14:13:11,771 - INFO - 结束步骤: 选择事业部, 状态: success
+2025-12-01 14:13:11,772 - INFO - 开始步骤: 选择销售平台
+2025-12-01 14:13:11,773 - INFO - 开始步骤: 选择销售平台
+2025-12-01 14:14:09,125 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_debug_20251201_141408.png
+2025-12-01 14:14:09,144 - INFO - 当前页面可见文本: 无法访问此网站
+
+qixing-test.zbycorp.com 的响应时间过长。
+
+请试试以下办法：
+
+检查网络连接
+检查代理服务器和防火墙
+运行 Windows 网络诊断
+ERR_CONNECTION_TIMED_OUT
+重新加载
+详情...
+2025-12-01 14:14:09,145 - INFO - 结束步骤: 选择销售平台, 状态: failed
+2025-12-01 14:14:09,311 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_20251201_141409.png
+2025-12-01 14:14:09,312 - INFO - 结束步骤: 选择销售平台, 状态: success
+2025-12-01 14:14:09,319 - INFO - HTML报告已生成: D:\Users\24324\AIdemo\UI_test\report\ui_automation_report_20251201_141409.html
+2025-12-01 14:14:10,121 - INFO - 新建货号自动化测试结束
+2025-12-01 15:38:22,593 - INFO - 开始新建货号自动化测试
+2025-12-01 15:38:23,685 - INFO - 登录配置已加载: D:\Users\24324\AIdemo\UI_test\config\login_config.yaml
+2025-12-01 15:38:23,687 - INFO - 环境配置已加载: D:\Users\24324\AIdemo\UI_test\config\environment_config.yaml
+2025-12-01 15:38:23,688 - INFO - 开始步骤: 登录系统
+2025-12-01 15:38:23,688 - INFO - 开始步骤: 登录系统
+2025-12-01 15:38:23,688 - INFO - 开始执行登录流程
+2025-12-01 15:38:23,688 - INFO - 打开登录网站: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 15:38:23,689 - INFO - 第1次尝试加载页面，超时时间: 30000ms
+2025-12-01 15:38:24,163 - INFO - 登录页面加载完成，页面内容长度: 6808
+2025-12-01 15:38:26,279 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_page_loaded_20251201_153826.png
+2025-12-01 15:38:26,279 - INFO - 登录页面URL验证成功: http://idaas-test.zbycorp.com:8080/login?redirect_uri=http%3A%2F%2Fqixing-test.zbycorp.com%3A8081%2Fhome
+2025-12-01 15:38:26,280 - INFO - 查找并点击账户登录按钮
+2025-12-01 15:38:27,428 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_account_login_selected_20251201_153827.png
+2025-12-01 15:38:27,429 - INFO - 输入账户名: luowenzhuo
+2025-12-01 15:38:27,472 - INFO - 输入密码
+2025-12-01 15:38:27,586 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_credentials_entered_20251201_153827.png
+2025-12-01 15:38:27,587 - INFO - 查找并点击登录按钮
+2025-12-01 15:38:27,594 - INFO - 找到登录按钮: button:has-text('登录')
+2025-12-01 15:38:29,311 - INFO - 等待登录完成，页面跳转
+2025-12-01 15:38:32,387 - INFO - 登录成功，页面已跳转到: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 15:38:33,660 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_complete_20251201_153832.png
+2025-12-01 15:38:33,660 - INFO - 登录流程完成
+2025-12-01 15:38:33,661 - INFO - 登录成功
+2025-12-01 15:38:33,761 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_153833.png
+2025-12-01 15:38:33,762 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 15:38:33,863 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_153833.png
+2025-12-01 15:38:33,864 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 15:38:33,864 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 15:38:33,864 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 15:38:33,899 - INFO - 找到主数据菜单: //span[contains(text(), '主数据')]
+2025-12-01 15:39:03,923 - ERROR - 打开主数据菜单失败: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("//span[contains(text(), '主数据')]")
+    - locator resolved to <span class="zby-compact-typography zby-compact-typography-ellipsis zby-compact-typography-single-line zby-compact-typography-ellipsis-single-line">主数据</span>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+2025-12-01 15:39:04,014 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_error_20251201_153903.png
+2025-12-01 15:39:04,015 - INFO - 结束步骤: 打开主数据菜单, 状态: failed
+2025-12-01 15:39:04,077 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251201_153904.png
+2025-12-01 15:39:04,078 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-01 15:39:04,078 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 15:39:04,078 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 15:39:04,093 - ERROR - 未找到商品列表链接
+2025-12-01 15:39:04,163 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_failed_20251201_153904.png
+2025-12-01 15:39:04,163 - INFO - 结束步骤: 进入商品列表页面, 状态: failed
+2025-12-01 15:39:04,227 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251201_153904.png
+2025-12-01 15:39:04,228 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-01 15:39:04,228 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 15:39:04,228 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 15:40:04,428 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_failed_20251201_154004.png
+2025-12-01 15:40:04,428 - INFO - 结束步骤: 点击新增按钮, 状态: failed
+2025-12-01 15:40:04,500 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251201_154004.png
+2025-12-01 15:40:04,501 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-01 15:40:04,502 - INFO - 开始步骤: 填写货号CODE
+2025-12-01 15:40:04,502 - INFO - 开始步骤: 填写货号CODE
+2025-12-01 15:40:04,502 - INFO - 生成的货号: UIAUTO20251201154004
+2025-12-01 15:40:46,759 - INFO - 结束步骤: 填写货号CODE, 状态: failed
+2025-12-01 15:40:46,840 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251201_154046.png
+2025-12-01 15:40:46,841 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-01 15:40:46,841 - INFO - 开始步骤: 填写设计申请单号
+2025-12-01 15:40:46,841 - INFO - 开始步骤: 填写设计申请单号
+2025-12-01 15:40:46,841 - INFO - 使用的设计申请单号: PD202511250000730
+2025-12-01 15:42:15,140 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_failed_20251201_154215.png
+2025-12-01 15:42:15,142 - INFO - 结束步骤: 填写设计申请单号, 状态: failed
+2025-12-01 15:42:15,209 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251201_154215.png
+2025-12-01 15:42:15,213 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-01 15:42:15,214 - INFO - 开始步骤: 选择事业部
+2025-12-01 15:42:15,214 - INFO - 开始步骤: 选择事业部
+2025-12-01 15:43:02,321 - INFO - 结束步骤: 选择事业部, 状态: failed
+2025-12-01 15:43:02,397 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择事业部_20251201_154302.png
+2025-12-01 15:43:02,397 - INFO - 结束步骤: 选择事业部, 状态: success
+2025-12-01 15:43:02,401 - INFO - 开始步骤: 选择销售平台
+2025-12-01 15:43:02,401 - INFO - 开始步骤: 选择销售平台
+2025-12-01 15:43:59,646 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_debug_20251201_154359.png
+2025-12-01 15:43:59,651 - INFO - 当前页面可见文本: 子不语数字化平台
+首页
+我的收藏
+主数据
+SCP 供应链计划
+销售计划
+计划管理
+采购申请
+控制中心
+报废计划
+PLM 产品管理
+商品企划
+设计开发
+研发打样
+新增色管理
+产品包装
+基础数据
+OMS 订单管理
+成品采购
+销售订单
+库存管理
+物料管理
+价格管理
+报废管理
+调拨管理
+其他出入库
+SRM 供应商管理
+供应商管理
+供应商产能
+协同管理
+QMS 质量管理
+品控管理
+基础数据
+WMS 仓储管理
+收货管理
+入库管理
+标签管理
+LMS 物流管理
+运费管理
+货柜管理
+物流策略
+业务处理
+报关清关
+分仓管理
+基础数据
+FMS 财务管理
+应付管理
+结算中心
+预算管理
+成本中心
+关联交易
+基础数据
+PAM 商品营销
+站外营销
+站内营销
+广告管理
+视觉中心
+运营工具
+Listing管理
+工具
+首页
+罗文灼
+我的工作台
+编辑
+选择图表，搭建你的可视化首页工作台
+
+选择饼图、柱状图、组合图、词云、漏斗图等丰富表表或点击智能生成图表，一键洞察数据表现
+
+柱状图
+折线图
+统计数字
+饼线图
+开始搭建
+公告
+更多公告
+【系统】V25.11.25迭代上线
+2025-12-01
+V25.11.25迭代上线
+【系...
+2025-12-01 15:43:59,652 - INFO - 结束步骤: 选择销售平台, 状态: failed
+2025-12-01 15:43:59,721 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_20251201_154359.png
+2025-12-01 15:43:59,726 - INFO - 结束步骤: 选择销售平台, 状态: success
+2025-12-01 15:43:59,727 - INFO - HTML报告已生成: D:\Users\24324\AIdemo\UI_test\report\ui_automation_report_20251201_154359.html
+2025-12-01 15:44:01,192 - INFO - 新建货号自动化测试结束
+2025-12-01 15:44:48,352 - INFO - 开始新建货号自动化测试
+2025-12-01 15:44:49,497 - INFO - 登录配置已加载: D:\Users\24324\AIdemo\UI_test\config\login_config.yaml
+2025-12-01 15:44:49,499 - INFO - 环境配置已加载: D:\Users\24324\AIdemo\UI_test\config\environment_config.yaml
+2025-12-01 15:44:49,501 - INFO - 开始步骤: 登录系统
+2025-12-01 15:44:49,501 - INFO - 开始步骤: 登录系统
+2025-12-01 15:44:49,502 - INFO - 开始执行登录流程
+2025-12-01 15:44:49,502 - INFO - 打开登录网站: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 15:44:49,502 - INFO - 第1次尝试加载页面，超时时间: 30000ms
+2025-12-01 15:44:50,100 - INFO - 登录页面加载完成，页面内容长度: 6808
+2025-12-01 15:44:52,210 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_page_loaded_20251201_154452.png
+2025-12-01 15:44:52,211 - INFO - 登录页面URL验证成功: http://idaas-test.zbycorp.com:8080/login?redirect_uri=http%3A%2F%2Fqixing-test.zbycorp.com%3A8081%2Fhome
+2025-12-01 15:44:52,211 - INFO - 查找并点击账户登录按钮
+2025-12-01 15:44:53,344 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_account_login_selected_20251201_154453.png
+2025-12-01 15:44:53,344 - INFO - 输入账户名: luowenzhuo
+2025-12-01 15:44:53,390 - INFO - 输入密码
+2025-12-01 15:44:53,475 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_credentials_entered_20251201_154453.png
+2025-12-01 15:44:53,476 - INFO - 查找并点击登录按钮
+2025-12-01 15:44:53,483 - INFO - 找到登录按钮: button:has-text('登录')
+2025-12-01 15:44:55,332 - INFO - 等待登录完成，页面跳转
+2025-12-01 15:44:57,647 - INFO - 登录成功，页面已跳转到: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 15:44:58,976 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_complete_20251201_154457.png
+2025-12-01 15:44:58,976 - INFO - 登录流程完成
+2025-12-01 15:44:58,977 - INFO - 登录成功
+2025-12-01 15:44:59,143 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_154458.png
+2025-12-01 15:44:59,143 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 15:44:59,269 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_154459.png
+2025-12-01 15:44:59,270 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 15:44:59,270 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 15:44:59,270 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 15:44:59,301 - INFO - 找到主数据菜单: //span[contains(text(), '主数据')]
+2025-12-01 15:45:29,320 - ERROR - 打开主数据菜单失败: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("//span[contains(text(), '主数据')]")
+    - locator resolved to <span class="zby-compact-typography zby-compact-typography-ellipsis zby-compact-typography-single-line zby-compact-typography-ellipsis-single-line">主数据</span>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+2025-12-01 15:45:29,401 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_error_20251201_154529.png
+2025-12-01 15:45:29,401 - INFO - 结束步骤: 打开主数据菜单, 状态: failed
+2025-12-01 15:45:29,472 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251201_154529.png
+2025-12-01 15:45:29,472 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-01 15:45:29,474 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 15:45:29,474 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 15:45:29,488 - ERROR - 未找到商品列表链接
+2025-12-01 15:45:29,558 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_failed_20251201_154529.png
+2025-12-01 15:45:29,558 - INFO - 结束步骤: 进入商品列表页面, 状态: failed
+2025-12-01 15:45:29,621 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251201_154529.png
+2025-12-01 15:45:29,621 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-01 15:45:29,621 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 15:45:29,622 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 15:46:29,801 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_failed_20251201_154629.png
+2025-12-01 15:46:29,805 - INFO - 结束步骤: 点击新增按钮, 状态: failed
+2025-12-01 15:46:29,875 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251201_154629.png
+2025-12-01 15:46:29,877 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-01 15:46:29,877 - INFO - 开始步骤: 填写货号CODE
+2025-12-01 15:46:29,878 - INFO - 开始步骤: 填写货号CODE
+2025-12-01 15:46:29,878 - INFO - 生成的货号: UIAUTO20251201154629
+2025-12-01 15:47:12,105 - INFO - 结束步骤: 填写货号CODE, 状态: failed
+2025-12-01 15:47:12,197 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251201_154712.png
+2025-12-01 15:47:12,197 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-01 15:47:12,200 - INFO - 开始步骤: 填写设计申请单号
+2025-12-01 15:47:12,200 - INFO - 开始步骤: 填写设计申请单号
+2025-12-01 15:47:12,200 - INFO - 使用的设计申请单号: PD202511250000730
+2025-12-01 15:48:40,606 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_failed_20251201_154840.png
+2025-12-01 15:48:40,606 - INFO - 结束步骤: 填写设计申请单号, 状态: failed
+2025-12-01 15:48:40,680 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251201_154840.png
+2025-12-01 15:48:40,681 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-01 15:48:40,681 - INFO - 开始步骤: 选择事业部
+2025-12-01 15:48:40,681 - INFO - 开始步骤: 选择事业部
+2025-12-01 15:49:27,803 - INFO - 结束步骤: 选择事业部, 状态: failed
+2025-12-01 15:49:27,878 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择事业部_20251201_154927.png
+2025-12-01 15:49:27,878 - INFO - 结束步骤: 选择事业部, 状态: success
+2025-12-01 15:49:27,878 - INFO - 开始步骤: 选择销售平台
+2025-12-01 15:49:27,879 - INFO - 开始步骤: 选择销售平台
+2025-12-01 15:50:25,116 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_debug_20251201_155025.png
+2025-12-01 15:50:25,120 - INFO - 当前页面可见文本: 子不语数字化平台
+首页
+我的收藏
+主数据
+SCP 供应链计划
+销售计划
+计划管理
+采购申请
+控制中心
+报废计划
+PLM 产品管理
+商品企划
+设计开发
+研发打样
+新增色管理
+产品包装
+基础数据
+OMS 订单管理
+成品采购
+销售订单
+库存管理
+物料管理
+价格管理
+报废管理
+调拨管理
+其他出入库
+SRM 供应商管理
+供应商管理
+供应商产能
+协同管理
+QMS 质量管理
+品控管理
+基础数据
+WMS 仓储管理
+收货管理
+入库管理
+标签管理
+LMS 物流管理
+运费管理
+货柜管理
+物流策略
+业务处理
+报关清关
+分仓管理
+基础数据
+FMS 财务管理
+应付管理
+结算中心
+预算管理
+成本中心
+关联交易
+基础数据
+PAM 商品营销
+站外营销
+站内营销
+广告管理
+视觉中心
+运营工具
+Listing管理
+工具
+首页
+罗文灼
+我的工作台
+编辑
+选择图表，搭建你的可视化首页工作台
+
+选择饼图、柱状图、组合图、词云、漏斗图等丰富表表或点击智能生成图表，一键洞察数据表现
+
+柱状图
+折线图
+统计数字
+饼线图
+开始搭建
+公告
+更多公告
+【系统】V25.11.25迭代上线
+2025-12-01
+V25.11.25迭代上线
+【系...
+2025-12-01 15:50:25,120 - INFO - 结束步骤: 选择销售平台, 状态: failed
+2025-12-01 15:50:25,191 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_20251201_155025.png
+2025-12-01 15:50:25,195 - INFO - 结束步骤: 选择销售平台, 状态: success
+2025-12-01 15:50:25,196 - INFO - HTML报告已生成: D:\Users\24324\AIdemo\UI_test\report\ui_automation_report_20251201_155025.html
+2025-12-01 15:50:26,339 - INFO - 新建货号自动化测试结束
+2025-12-01 18:34:55,460 - INFO - 开始新建货号自动化测试
+2025-12-01 18:34:56,860 - INFO - 登录配置已加载: D:\Users\24324\AIdemo\UI_test\config\login_config.yaml
+2025-12-01 18:34:56,864 - INFO - 环境配置已加载: D:\Users\24324\AIdemo\UI_test\config\environment_config.yaml
+2025-12-01 18:34:56,865 - INFO - 开始步骤: 登录系统
+2025-12-01 18:34:56,866 - INFO - 开始步骤: 登录系统
+2025-12-01 18:34:56,866 - INFO - 开始执行登录流程
+2025-12-01 18:34:56,866 - INFO - 打开登录网站: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 18:34:56,866 - INFO - 第1次尝试加载页面，超时时间: 30000ms
+2025-12-01 18:34:57,343 - INFO - 登录页面加载完成，页面内容长度: 6808
+2025-12-01 18:34:59,476 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_page_loaded_20251201_183459.png
+2025-12-01 18:34:59,477 - INFO - 登录页面URL验证成功: http://idaas-test.zbycorp.com:8080/login?redirect_uri=http%3A%2F%2Fqixing-test.zbycorp.com%3A8081%2Fhome
+2025-12-01 18:34:59,479 - INFO - 查找并点击账户登录按钮
+2025-12-01 18:35:00,644 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_account_login_selected_20251201_183500.png
+2025-12-01 18:35:00,647 - INFO - 输入账户名: luowenzhuo
+2025-12-01 18:35:00,695 - INFO - 输入密码
+2025-12-01 18:35:00,790 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_credentials_entered_20251201_183500.png
+2025-12-01 18:35:00,790 - INFO - 查找并点击登录按钮
+2025-12-01 18:35:00,797 - INFO - 找到登录按钮: button:has-text('登录')
+2025-12-01 18:35:06,763 - INFO - 等待登录完成，页面跳转
+2025-12-01 18:35:09,180 - INFO - 登录成功，页面已跳转到: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 18:35:09,181 - INFO - 开始处理公告弹出框
+2025-12-01 18:35:09,181 - INFO - 第1次检查公告弹出框
+2025-12-01 18:35:14,191 - INFO - 未发现公告弹出框或处理失败: Locator.wait_for: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("div.zby-compact-modal-title").filter(has_text="公告") to be visible
+
+2025-12-01 18:35:14,516 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_complete_20251201_183514.png
+2025-12-01 18:35:14,517 - INFO - 登录流程完成
+2025-12-01 18:35:14,520 - INFO - 登录成功
+2025-12-01 18:35:14,715 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_183514.png
+2025-12-01 18:35:14,717 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 18:35:15,026 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_183514.png
+2025-12-01 18:35:15,029 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 18:35:15,031 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 18:35:15,031 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 18:35:15,317 - INFO - 找到主数据菜单: //span[contains(text(), '主数据')]
+2025-12-01 18:35:15,833 - INFO - 点击主数据菜单成功
+2025-12-01 18:35:18,090 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251201_183517.png
+2025-12-01 18:35:18,091 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-01 18:35:18,288 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251201_183518.png
+2025-12-01 18:35:18,289 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-01 18:35:18,289 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 18:35:18,290 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 18:35:18,307 - INFO - 找到商品列表链接: //span[contains(text(), '商品列表')]
+2025-12-01 18:35:18,379 - INFO - 点击商品列表链接成功
+2025-12-01 18:35:21,618 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251201_183521.png
+2025-12-01 18:35:21,621 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-01 18:35:21,767 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251201_183521.png
+2025-12-01 18:35:21,769 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-01 18:35:21,771 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 18:35:21,772 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 18:35:22,429 - INFO - 成功点击新增按钮，使用选择器: #rc-tabs-2-panel-commodityList > div > div.sz-app-pro-table-main-container.sz-app-pro-table-main-container-difflevels > div:nth-child(1) > div > div.sz-pro-table-tool-bar-actions > div > div:nth-child(1) > button > span
+2025-12-01 18:35:25,421 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251201_183524.png
+2025-12-01 18:35:25,421 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-01 18:35:25,619 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251201_183525.png
+2025-12-01 18:35:25,621 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-01 18:35:25,622 - INFO - 开始步骤: 填写货号CODE
+2025-12-01 18:35:25,622 - INFO - 开始步骤: 填写货号CODE
+2025-12-01 18:35:25,622 - INFO - 生成的货号: UIAUTO20251201183525
+2025-12-01 18:35:25,913 - INFO - 成功填写货号: UIAUTO20251201183525，使用选择器: //input[contains(@placeholder, '货号') and not(contains(@placeholder, '英文')) and not(contains(@placeholder, 'English'))]
+2025-12-01 18:35:26,092 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251201_183525.png
+2025-12-01 18:35:26,099 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-01 18:35:26,223 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251201_183526.png
+2025-12-01 18:35:26,225 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-01 18:35:26,228 - INFO - 开始步骤: 填写设计申请单号
+2025-12-01 18:35:26,229 - INFO - 开始步骤: 填写设计申请单号
+2025-12-01 18:35:26,229 - INFO - 使用的设计申请单号: PD202511250000730
+2025-12-01 18:35:44,459 - INFO - 成功填写设计申请单号: PD202511250000730，使用选择器: //*[contains(text(), '设计申请单号')]/following::input[1]
+2025-12-01 18:35:44,551 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251201_183544.png
+2025-12-01 18:35:44,552 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-01 18:35:44,633 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251201_183544.png
+2025-12-01 18:35:44,634 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-01 18:35:44,634 - INFO - 开始步骤: 选择事业部
+2025-12-01 18:35:44,637 - INFO - 开始步骤: 选择事业部
+2025-12-01 18:35:51,740 - INFO - 点击事业部下拉框，使用选择器: //*[contains(@id, 'business') or contains(@id, 'unit') or contains(@id, '事业部')]
+2025-12-01 18:36:08,890 - INFO - 选择吾在行，使用选择器: //div[contains(text(), '吾在行')]
+2025-12-01 18:36:11,948 - INFO - 未发现二级事业部字段，跳过此步骤
+2025-12-01 18:36:12,045 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择事业部_20251201_183611.png
+2025-12-01 18:36:12,047 - INFO - 结束步骤: 选择事业部, 状态: success
+2025-12-01 18:36:12,124 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择事业部_20251201_183612.png
+2025-12-01 18:36:12,124 - INFO - 结束步骤: 选择事业部, 状态: success
+2025-12-01 18:36:12,124 - INFO - 开始步骤: 选择销售平台
+2025-12-01 18:36:12,124 - INFO - 开始步骤: 选择销售平台
+2025-12-01 18:36:19,217 - INFO - 点击销售平台下拉框，使用选择器: //*[contains(@id, 'sales') or contains(@id, 'platform') or contains(@id, '销售')]
+2025-12-01 18:36:38,758 - INFO - 选择亚马逊，使用选择器: //*[contains(text(), '亚马逊') and contains(@class, 'option')]
+2025-12-01 18:36:38,850 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_20251201_183638.png
+2025-12-01 18:36:38,850 - INFO - 结束步骤: 选择销售平台, 状态: success
+2025-12-01 18:36:38,983 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_20251201_183638.png
+2025-12-01 18:36:38,983 - INFO - 结束步骤: 选择销售平台, 状态: success
+2025-12-01 18:36:38,985 - INFO - HTML报告已生成: D:\Users\24324\AIdemo\UI_test\report\ui_automation_report_20251201_183638.html
+2025-12-01 18:36:38,987 - INFO - 货号 UIAUTO20251201183525 已成功保存到 D:\Users\24324\AIdemo\UI_test\processed_commodity_codes.csv
+2025-12-01 18:36:40,318 - INFO - 新建货号自动化测试结束
+2025-12-01 18:37:13,329 - INFO - 开始新建货号自动化测试
+2025-12-01 18:37:14,714 - INFO - 登录配置已加载: D:\Users\24324\AIdemo\UI_test\config\login_config.yaml
+2025-12-01 18:37:14,715 - INFO - 环境配置已加载: D:\Users\24324\AIdemo\UI_test\config\environment_config.yaml
+2025-12-01 18:37:14,716 - INFO - 开始步骤: 登录系统
+2025-12-01 18:37:14,717 - INFO - 开始步骤: 登录系统
+2025-12-01 18:37:14,717 - INFO - 开始执行登录流程
+2025-12-01 18:37:14,717 - INFO - 打开登录网站: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 18:37:14,718 - INFO - 第1次尝试加载页面，超时时间: 30000ms
+2025-12-01 18:37:15,090 - INFO - 登录页面加载完成，页面内容长度: 6808
+2025-12-01 18:37:17,207 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_page_loaded_20251201_183717.png
+2025-12-01 18:37:17,207 - INFO - 登录页面URL验证成功: http://idaas-test.zbycorp.com:8080/login?redirect_uri=http%3A%2F%2Fqixing-test.zbycorp.com%3A8081%2Fhome
+2025-12-01 18:37:17,207 - INFO - 查找并点击账户登录按钮
+2025-12-01 18:37:18,742 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_account_login_selected_20251201_183718.png
+2025-12-01 18:37:18,742 - INFO - 输入账户名: luowenzhuo
+2025-12-01 18:37:18,796 - INFO - 输入密码
+2025-12-01 18:37:19,405 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_credentials_entered_20251201_183718.png
+2025-12-01 18:37:19,405 - INFO - 查找并点击登录按钮
+2025-12-01 18:37:19,415 - INFO - 找到登录按钮: button:has-text('登录')
+2025-12-01 18:37:21,369 - INFO - 等待登录完成，页面跳转
+2025-12-01 18:37:23,508 - INFO - 登录成功，页面已跳转到: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 18:37:23,509 - INFO - 开始处理公告弹出框
+2025-12-01 18:37:23,511 - INFO - 第1次检查公告弹出框
+2025-12-01 18:37:28,608 - INFO - 未发现公告弹出框或处理失败: Locator.wait_for: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("div.zby-compact-modal-title").filter(has_text="公告") to be visible
+
+2025-12-01 18:37:28,823 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_complete_20251201_183728.png
+2025-12-01 18:37:28,829 - INFO - 登录流程完成
+2025-12-01 18:37:28,832 - INFO - 登录成功
+2025-12-01 18:37:28,940 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_183728.png
+2025-12-01 18:37:29,006 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 18:37:29,184 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_183729.png
+2025-12-01 18:37:29,206 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 18:37:29,216 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 18:37:29,223 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 18:37:29,256 - INFO - 找到主数据菜单: //span[contains(text(), '主数据')]
+2025-12-01 18:37:29,382 - INFO - 点击主数据菜单成功
+2025-12-01 18:37:32,076 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251201_183731.png
+2025-12-01 18:37:32,078 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-01 18:37:32,166 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251201_183732.png
+2025-12-01 18:37:32,167 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-01 18:37:32,167 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 18:37:32,167 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 18:37:32,176 - INFO - 找到商品列表链接: //span[contains(text(), '商品列表')]
+2025-12-01 18:37:32,223 - INFO - 点击商品列表链接成功
+2025-12-01 18:37:35,423 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251201_183735.png
+2025-12-01 18:37:35,423 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-01 18:37:35,607 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251201_183735.png
+2025-12-01 18:37:35,608 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-01 18:37:35,608 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 18:37:35,609 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 18:37:36,498 - INFO - 成功点击新增按钮，使用选择器: #rc-tabs-2-panel-commodityList > div > div.sz-app-pro-table-main-container.sz-app-pro-table-main-container-difflevels > div:nth-child(1) > div > div.sz-pro-table-tool-bar-actions > div > div:nth-child(1) > button > span
+2025-12-01 18:37:38,733 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251201_183738.png
+2025-12-01 18:37:38,733 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-01 18:37:38,896 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251201_183738.png
+2025-12-01 18:37:38,897 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-01 18:37:38,897 - INFO - 开始步骤: 填写货号CODE
+2025-12-01 18:37:38,897 - INFO - 开始步骤: 填写货号CODE
+2025-12-01 18:37:38,898 - INFO - 生成的货号: UIAUTO20251201183738
+2025-12-01 18:37:39,013 - INFO - 成功填写货号: UIAUTO20251201183738，使用选择器: //input[contains(@placeholder, '货号') and not(contains(@placeholder, '英文')) and not(contains(@placeholder, 'English'))]
+2025-12-01 18:37:39,122 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251201_183739.png
+2025-12-01 18:37:39,123 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-01 18:37:39,223 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251201_183739.png
+2025-12-01 18:37:39,224 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-01 18:37:39,224 - INFO - 开始步骤: 填写设计申请单号
+2025-12-01 18:37:39,225 - INFO - 开始步骤: 填写设计申请单号
+2025-12-01 18:37:39,225 - INFO - 使用的设计申请单号: PD202511250000730
+2025-12-01 18:37:57,731 - INFO - 成功填写设计申请单号: PD202511250000730，使用选择器: //*[contains(text(), '设计申请单号')]/following::input[1]
+2025-12-01 18:37:57,825 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251201_183757.png
+2025-12-01 18:37:57,830 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-01 18:37:57,962 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251201_183757.png
+2025-12-01 18:37:57,972 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-01 18:37:57,980 - INFO - 开始步骤: 选择事业部
+2025-12-01 18:37:57,983 - INFO - 开始步骤: 选择事业部
+2025-12-01 18:38:05,104 - INFO - 点击事业部下拉框，使用选择器: //*[contains(@id, 'business') or contains(@id, 'unit') or contains(@id, '事业部')]
+2025-12-01 18:38:22,623 - INFO - 选择吾在行，使用选择器: //div[contains(text(), '吾在行')]
+2025-12-01 18:38:25,681 - INFO - 未发现二级事业部字段，跳过此步骤
+2025-12-01 18:38:25,822 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择事业部_20251201_183825.png
+2025-12-01 18:38:25,822 - INFO - 结束步骤: 选择事业部, 状态: success
+2025-12-01 18:38:25,900 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择事业部_20251201_183825.png
+2025-12-01 18:38:25,903 - INFO - 结束步骤: 选择事业部, 状态: success
+2025-12-01 18:38:25,903 - INFO - 开始步骤: 选择销售平台
+2025-12-01 18:38:25,904 - INFO - 开始步骤: 选择销售平台
+2025-12-01 18:38:33,037 - INFO - 点击销售平台下拉框，使用选择器: //*[contains(@id, 'sales') or contains(@id, 'platform') or contains(@id, '销售')]
+2025-12-01 18:38:52,157 - INFO - 选择亚马逊，使用选择器: //*[contains(text(), '亚马逊') and contains(@class, 'option')]
+2025-12-01 18:38:52,563 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_20251201_183852.png
+2025-12-01 18:38:52,563 - INFO - 结束步骤: 选择销售平台, 状态: success
+2025-12-01 18:38:52,725 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_20251201_183852.png
+2025-12-01 18:38:52,725 - INFO - 结束步骤: 选择销售平台, 状态: success
+2025-12-01 18:38:52,730 - INFO - HTML报告已生成: D:\Users\24324\AIdemo\UI_test\report\ui_automation_report_20251201_183852.html
+2025-12-01 18:38:52,739 - INFO - 货号 UIAUTO20251201183738 已成功保存到 D:\Users\24324\AIdemo\UI_test\processed_commodity_codes.csv
+2025-12-01 18:39:20,983 - INFO - 新建货号自动化测试结束
+2025-12-01 18:49:39,687 - INFO - 开始新建货号自动化测试
+2025-12-01 18:49:42,429 - INFO - 登录配置已加载: D:\Users\24324\AIdemo\UI_test\config\login_config.yaml
+2025-12-01 18:49:42,436 - INFO - 环境配置已加载: D:\Users\24324\AIdemo\UI_test\config\environment_config.yaml
+2025-12-01 18:49:42,441 - INFO - 开始步骤: 登录系统
+2025-12-01 18:49:42,445 - INFO - 开始步骤: 登录系统
+2025-12-01 18:49:42,450 - INFO - 开始执行登录流程
+2025-12-01 18:49:42,453 - INFO - 打开登录网站: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 18:49:42,460 - INFO - 第1次尝试加载页面，超时时间: 30000ms
+2025-12-01 18:49:42,916 - INFO - 登录页面加载完成，页面内容长度: 6808
+2025-12-01 18:49:45,071 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_page_loaded_20251201_184944.png
+2025-12-01 18:49:45,072 - INFO - 登录页面URL验证成功: http://idaas-test.zbycorp.com:8080/login?redirect_uri=http%3A%2F%2Fqixing-test.zbycorp.com%3A8081%2Fhome
+2025-12-01 18:49:45,072 - INFO - 查找并点击账户登录按钮
+2025-12-01 18:49:47,733 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_account_login_selected_20251201_184946.png
+2025-12-01 18:49:47,733 - INFO - 输入账户名: luowenzhuo
+2025-12-01 18:49:48,031 - INFO - 输入密码
+2025-12-01 18:49:48,304 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_credentials_entered_20251201_184948.png
+2025-12-01 18:49:48,306 - INFO - 查找并点击登录按钮
+2025-12-01 18:49:48,329 - INFO - 找到登录按钮: button:has-text('登录')
+2025-12-01 18:49:52,371 - INFO - 等待登录完成，页面跳转
+2025-12-01 18:49:56,432 - INFO - 登录成功，页面已跳转到: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 18:49:56,499 - INFO - 开始处理公告弹出框
+2025-12-01 18:49:56,600 - INFO - 第1次检查公告弹出框
+2025-12-01 18:50:01,940 - INFO - 未发现公告弹出框或处理失败: Locator.wait_for: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("div.zby-compact-modal-title").filter(has_text="公告") to be visible
+
+2025-12-01 18:50:02,169 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_complete_20251201_185001.png
+2025-12-01 18:50:02,190 - INFO - 登录流程完成
+2025-12-01 18:50:02,211 - INFO - 登录成功
+2025-12-01 18:50:02,329 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_185002.png
+2025-12-01 18:50:02,347 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 18:50:02,446 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_185002.png
+2025-12-01 18:50:02,524 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 18:50:02,528 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 18:50:02,538 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 18:50:02,554 - INFO - 找到主数据菜单: //span[contains(text(), '主数据')]
+2025-12-01 18:50:02,775 - INFO - 点击主数据菜单成功
+2025-12-01 18:50:05,470 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251201_185004.png
+2025-12-01 18:50:05,470 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-01 18:50:05,566 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251201_185005.png
+2025-12-01 18:50:05,567 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-01 18:50:05,567 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 18:50:05,568 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 18:50:05,581 - INFO - 找到商品列表链接: //span[contains(text(), '商品列表')]
+2025-12-01 18:50:05,643 - INFO - 点击商品列表链接成功
+2025-12-01 18:50:08,832 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251201_185008.png
+2025-12-01 18:50:08,843 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-01 18:50:08,941 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251201_185008.png
+2025-12-01 18:50:08,942 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-01 18:50:08,942 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 18:50:08,942 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 18:50:09,231 - INFO - 成功点击新增按钮，使用选择器: #rc-tabs-2-panel-commodityList > div > div.sz-app-pro-table-main-container.sz-app-pro-table-main-container-difflevels > div:nth-child(1) > div > div.sz-pro-table-tool-bar-actions > div > div:nth-child(1) > button > span
+2025-12-01 18:50:11,380 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251201_185011.png
+2025-12-01 18:50:11,381 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-01 18:50:11,463 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251201_185011.png
+2025-12-01 18:50:11,474 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-01 18:50:11,475 - INFO - 开始步骤: 填写货号CODE
+2025-12-01 18:50:11,476 - INFO - 开始步骤: 填写货号CODE
+2025-12-01 18:50:11,477 - INFO - 生成的货号: UIAUTO20251201185011
+2025-12-01 18:50:11,595 - INFO - 成功填写货号: UIAUTO20251201185011，使用选择器: //input[contains(@placeholder, '货号') and not(contains(@placeholder, '英文')) and not(contains(@placeholder, 'English'))]
+2025-12-01 18:50:11,708 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251201_185011.png
+2025-12-01 18:50:11,720 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-01 18:50:11,835 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251201_185011.png
+2025-12-01 18:50:11,852 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-01 18:50:11,857 - INFO - 开始步骤: 填写设计申请单号
+2025-12-01 18:50:11,858 - INFO - 开始步骤: 填写设计申请单号
+2025-12-01 18:50:11,858 - INFO - 使用的设计申请单号: PD202511250000730
+2025-12-01 18:50:30,087 - INFO - 成功填写设计申请单号: PD202511250000730，使用选择器: //*[contains(text(), '设计申请单号')]/following::input[1]
+2025-12-01 18:50:30,187 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251201_185030.png
+2025-12-01 18:50:30,197 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-01 18:50:30,371 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251201_185030.png
+2025-12-01 18:50:30,384 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-01 18:50:30,385 - INFO - 开始步骤: 选择事业部
+2025-12-01 18:50:30,385 - INFO - 开始步骤: 选择事业部
+2025-12-01 18:50:37,493 - INFO - 点击事业部下拉框，使用选择器: //*[contains(@id, 'business') or contains(@id, 'unit') or contains(@id, '事业部')]
+2025-12-01 18:50:54,732 - INFO - 选择吾在行，使用选择器: //div[contains(text(), '吾在行')]
+2025-12-01 18:50:57,797 - INFO - 未发现二级事业部字段，跳过此步骤
+2025-12-01 18:50:57,890 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择事业部_20251201_185057.png
+2025-12-01 18:50:57,890 - INFO - 结束步骤: 选择事业部, 状态: success
+2025-12-01 18:50:57,982 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择事业部_20251201_185057.png
+2025-12-01 18:50:57,983 - INFO - 结束步骤: 选择事业部, 状态: success
+2025-12-01 18:50:57,983 - INFO - 开始步骤: 选择销售平台
+2025-12-01 18:50:57,983 - INFO - 开始步骤: 选择销售平台
+2025-12-01 18:51:05,147 - INFO - 点击销售平台下拉框，使用选择器: //*[contains(@id, 'sales') or contains(@id, 'platform') or contains(@id, '销售')]
+2025-12-01 18:51:24,398 - INFO - 选择亚马逊，使用选择器: //*[contains(text(), '亚马逊') and contains(@class, 'option')]
+2025-12-01 18:51:24,490 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_20251201_185124.png
+2025-12-01 18:51:24,490 - INFO - 结束步骤: 选择销售平台, 状态: success
+2025-12-01 18:51:24,568 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_20251201_185124.png
+2025-12-01 18:51:24,568 - INFO - 结束步骤: 选择销售平台, 状态: success
+2025-12-01 18:51:24,570 - INFO - HTML报告已生成: D:\Users\24324\AIdemo\UI_test\report\ui_automation_report_20251201_185124.html
+2025-12-01 18:51:24,571 - INFO - 货号 UIAUTO20251201185011 已成功保存到 D:\Users\24324\AIdemo\UI_test\processed_commodity_codes.csv 的'新增的货号'列
+2025-12-01 18:51:26,687 - INFO - 新建货号自动化测试结束
+2025-12-01 18:52:04,278 - INFO - 开始新建货号自动化测试
+2025-12-01 18:52:05,451 - INFO - 登录配置已加载: D:\Users\24324\AIdemo\UI_test\config\login_config.yaml
+2025-12-01 18:52:05,452 - INFO - 环境配置已加载: D:\Users\24324\AIdemo\UI_test\config\environment_config.yaml
+2025-12-01 18:52:05,453 - INFO - 开始步骤: 登录系统
+2025-12-01 18:52:05,453 - INFO - 开始步骤: 登录系统
+2025-12-01 18:52:05,454 - INFO - 开始执行登录流程
+2025-12-01 18:52:05,454 - INFO - 打开登录网站: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 18:52:05,454 - INFO - 第1次尝试加载页面，超时时间: 30000ms
+2025-12-01 18:52:06,078 - INFO - 登录页面加载完成，页面内容长度: 6808
+2025-12-01 18:52:08,267 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_page_loaded_20251201_185208.png
+2025-12-01 18:52:08,267 - INFO - 登录页面URL验证成功: http://idaas-test.zbycorp.com:8080/login?redirect_uri=http%3A%2F%2Fqixing-test.zbycorp.com%3A8081%2Fhome
+2025-12-01 18:52:08,267 - INFO - 查找并点击账户登录按钮
+2025-12-01 18:52:12,791 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_account_login_selected_20251201_185209.png
+2025-12-01 18:52:12,796 - INFO - 输入账户名: luowenzhuo
+2025-12-01 18:52:12,852 - INFO - 输入密码
+2025-12-01 18:52:13,349 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_credentials_entered_20251201_185212.png
+2025-12-01 18:52:13,350 - INFO - 查找并点击登录按钮
+2025-12-01 18:52:13,377 - INFO - 找到登录按钮: button:has-text('登录')
+2025-12-01 18:52:15,142 - INFO - 等待登录完成，页面跳转
+2025-12-01 18:52:17,175 - INFO - 登录成功，页面已跳转到: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 18:52:17,176 - INFO - 开始处理公告弹出框
+2025-12-01 18:52:17,176 - INFO - 第1次检查公告弹出框
+2025-12-01 18:52:22,182 - INFO - 未发现公告弹出框或处理失败: Locator.wait_for: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("div.zby-compact-modal-title").filter(has_text="公告") to be visible
+
+2025-12-01 18:52:22,556 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_complete_20251201_185222.png
+2025-12-01 18:52:22,558 - INFO - 登录流程完成
+2025-12-01 18:52:22,559 - INFO - 登录成功
+2025-12-01 18:52:22,738 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_185222.png
+2025-12-01 18:52:22,740 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 18:52:22,916 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_185222.png
+2025-12-01 18:52:22,917 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 18:52:22,917 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 18:52:22,917 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 18:52:22,933 - INFO - 找到主数据菜单: //span[contains(text(), '主数据')]
+2025-12-01 18:52:23,115 - INFO - 点击主数据菜单成功
+2025-12-01 18:52:25,376 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251201_185225.png
+2025-12-01 18:52:25,378 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-01 18:52:25,541 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251201_185225.png
+2025-12-01 18:52:25,542 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-01 18:52:25,543 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 18:52:25,543 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 18:52:25,551 - INFO - 找到商品列表链接: //span[contains(text(), '商品列表')]
+2025-12-01 18:52:25,590 - INFO - 点击商品列表链接成功
+2025-12-01 18:52:29,001 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251201_185228.png
+2025-12-01 18:52:29,003 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-01 18:52:29,132 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251201_185229.png
+2025-12-01 18:52:29,133 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-01 18:52:29,134 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 18:52:29,134 - INFO - 开始步骤: 点击新增按钮
+2025-12-01 18:52:29,461 - INFO - 成功点击新增按钮，使用选择器: #rc-tabs-2-panel-commodityList > div > div.sz-app-pro-table-main-container.sz-app-pro-table-main-container-difflevels > div:nth-child(1) > div > div.sz-pro-table-tool-bar-actions > div > div:nth-child(1) > button > span
+2025-12-01 18:52:32,043 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251201_185231.png
+2025-12-01 18:52:32,044 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-01 18:52:32,323 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251201_185232.png
+2025-12-01 18:52:32,324 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-01 18:52:32,325 - INFO - 开始步骤: 填写货号CODE
+2025-12-01 18:52:32,325 - INFO - 开始步骤: 填写货号CODE
+2025-12-01 18:52:32,325 - INFO - 生成的货号: UIAUTO20251201185232
+2025-12-01 18:52:32,495 - INFO - 成功填写货号: UIAUTO20251201185232，使用选择器: //input[contains(@placeholder, '货号') and not(contains(@placeholder, '英文')) and not(contains(@placeholder, 'English'))]
+2025-12-01 18:52:33,075 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251201_185232.png
+2025-12-01 18:52:33,076 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-01 18:52:33,244 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251201_185233.png
+2025-12-01 18:52:33,245 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-01 18:52:33,245 - INFO - 开始步骤: 填写设计申请单号
+2025-12-01 18:52:33,245 - INFO - 开始步骤: 填写设计申请单号
+2025-12-01 18:52:33,245 - INFO - 使用的设计申请单号: PD202511250000730
+2025-12-01 18:52:51,492 - INFO - 成功填写设计申请单号: PD202511250000730，使用选择器: //*[contains(text(), '设计申请单号')]/following::input[1]
+2025-12-01 18:52:51,801 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251201_185251.png
+2025-12-01 18:52:51,805 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-01 18:52:51,962 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251201_185251.png
+2025-12-01 18:52:51,967 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-01 18:52:51,971 - INFO - 开始步骤: 选择事业部
+2025-12-01 18:52:51,972 - INFO - 开始步骤: 选择事业部
+2025-12-01 18:52:59,128 - INFO - 点击事业部下拉框，使用选择器: //*[contains(@id, 'business') or contains(@id, 'unit') or contains(@id, '事业部')]
+2025-12-01 18:53:16,313 - INFO - 选择吾在行，使用选择器: //div[contains(text(), '吾在行')]
+2025-12-01 18:53:19,376 - INFO - 未发现二级事业部字段，跳过此步骤
+2025-12-01 18:53:19,973 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择事业部_20251201_185319.png
+2025-12-01 18:53:19,974 - INFO - 结束步骤: 选择事业部, 状态: success
+2025-12-01 18:53:20,075 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择事业部_20251201_185319.png
+2025-12-01 18:53:20,076 - INFO - 结束步骤: 选择事业部, 状态: success
+2025-12-01 18:53:20,076 - INFO - 开始步骤: 选择销售平台
+2025-12-01 18:53:20,076 - INFO - 开始步骤: 选择销售平台
+2025-12-01 18:53:27,225 - INFO - 点击销售平台下拉框，使用选择器: //*[contains(@id, 'sales') or contains(@id, 'platform') or contains(@id, '销售')]
+2025-12-01 18:53:46,434 - INFO - 选择亚马逊，使用选择器: //*[contains(text(), '亚马逊') and contains(@class, 'option')]
+2025-12-01 18:53:46,638 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_20251201_185346.png
+2025-12-01 18:53:46,641 - INFO - 结束步骤: 选择销售平台, 状态: success
+2025-12-01 18:53:46,823 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_20251201_185346.png
+2025-12-01 18:53:46,829 - INFO - 结束步骤: 选择销售平台, 状态: success
+2025-12-01 18:53:46,831 - INFO - HTML报告已生成: D:\Users\24324\AIdemo\UI_test\report\ui_automation_report_20251201_185346.html
+2025-12-01 18:53:46,832 - INFO - 货号 UIAUTO20251201185232 已成功保存到 D:\Users\24324\AIdemo\UI_test\processed_commodity_codes.csv 的'新增的货号'列
+2025-12-01 18:53:51,709 - INFO - 新建货号自动化测试结束

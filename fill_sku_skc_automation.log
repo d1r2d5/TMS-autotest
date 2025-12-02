@@ -1,0 +1,275 @@
+2025-12-01 15:50:46,196 - INFO - 开始SKU/SKC填充自动化测试
+2025-12-01 15:50:47,337 - INFO - 登录配置已加载: D:\Users\24324\AIdemo\UI_test\config\login_config.yaml
+2025-12-01 15:50:47,339 - INFO - 环境配置已加载: D:\Users\24324\AIdemo\UI_test\config\environment_config.yaml
+2025-12-01 15:50:47,342 - INFO - 登录配置已加载: D:\Users\24324\AIdemo\UI_test\config\login_config.yaml
+2025-12-01 15:50:47,344 - INFO - 环境配置已加载: D:\Users\24324\AIdemo\UI_test\config\environment_config.yaml
+2025-12-01 15:50:47,345 - INFO - 开始步骤: 登录系统
+2025-12-01 15:50:47,345 - INFO - 开始步骤: 登录系统
+2025-12-01 15:50:47,345 - INFO - 开始执行登录流程
+2025-12-01 15:50:47,346 - INFO - 打开登录网站: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 15:50:47,346 - INFO - 第1次尝试加载页面，超时时间: 30000ms
+2025-12-01 15:50:47,917 - INFO - 登录页面加载完成，页面内容长度: 6808
+2025-12-01 15:50:50,041 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_page_loaded_20251201_155049.png
+2025-12-01 15:50:50,041 - INFO - 登录页面URL验证成功: http://idaas-test.zbycorp.com:8080/login?redirect_uri=http%3A%2F%2Fqixing-test.zbycorp.com%3A8081%2Fhome
+2025-12-01 15:50:50,042 - INFO - 查找并点击账户登录按钮
+2025-12-01 15:50:51,564 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_account_login_selected_20251201_155051.png
+2025-12-01 15:50:51,565 - INFO - 输入账户名: luowenzhuo
+2025-12-01 15:50:51,823 - INFO - 输入密码
+2025-12-01 15:50:52,141 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_credentials_entered_20251201_155052.png
+2025-12-01 15:50:52,141 - INFO - 查找并点击登录按钮
+2025-12-01 15:50:52,148 - INFO - 找到登录按钮: button:has-text('登录')
+2025-12-01 15:50:54,011 - INFO - 等待登录完成，页面跳转
+2025-12-01 15:50:56,238 - INFO - 登录成功，页面已跳转到: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 15:50:57,385 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_complete_20251201_155056.png
+2025-12-01 15:50:57,386 - INFO - 登录流程完成
+2025-12-01 15:50:57,386 - INFO - 登录成功
+2025-12-01 15:50:57,488 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_155057.png
+2025-12-01 15:50:57,489 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 15:50:57,602 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_155057.png
+2025-12-01 15:50:57,603 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 15:50:57,603 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 15:50:57,604 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 15:50:57,628 - INFO - 找到主数据菜单: //span[contains(text(), '主数据')]
+2025-12-01 15:51:27,756 - ERROR - 打开主数据菜单失败: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("//span[contains(text(), '主数据')]")
+    - locator resolved to <span class="zby-compact-typography zby-compact-typography-ellipsis zby-compact-typography-single-line zby-compact-typography-ellipsis-single-line">主数据</span>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+2025-12-01 15:51:27,903 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_error_20251201_155127.png
+2025-12-01 15:51:27,904 - INFO - 结束步骤: 打开主数据菜单, 状态: failed
+2025-12-01 15:51:28,013 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251201_155127.png
+2025-12-01 15:51:28,013 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-01 15:51:28,013 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 15:51:28,013 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 15:51:28,027 - ERROR - 未找到商品列表链接
+2025-12-01 15:51:28,143 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_failed_20251201_155128.png
+2025-12-01 15:51:28,143 - INFO - 结束步骤: 进入商品列表页面, 状态: failed
+2025-12-01 15:51:28,253 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251201_155128.png
+2025-12-01 15:51:28,253 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-01 15:51:28,254 - INFO - 开始步骤: 获取MD模块货号CODE
+2025-12-01 15:51:28,254 - INFO - 开始步骤: 获取MD模块货号CODE
+2025-12-01 15:51:28,254 - ERROR - 测试流程执行失败: name 'os' is not defined
+2025-12-01 15:51:29,508 - INFO - SKU/SKC填充自动化测试结束
+2025-12-01 15:52:45,035 - INFO - 开始SKU/SKC填充自动化测试
+2025-12-01 15:52:46,193 - INFO - 登录配置已加载: D:\Users\24324\AIdemo\UI_test\config\login_config.yaml
+2025-12-01 15:52:46,195 - INFO - 环境配置已加载: D:\Users\24324\AIdemo\UI_test\config\environment_config.yaml
+2025-12-01 15:52:46,196 - INFO - 登录配置已加载: D:\Users\24324\AIdemo\UI_test\config\login_config.yaml
+2025-12-01 15:52:46,198 - INFO - 环境配置已加载: D:\Users\24324\AIdemo\UI_test\config\environment_config.yaml
+2025-12-01 15:52:46,199 - INFO - 开始步骤: 登录系统
+2025-12-01 15:52:46,199 - INFO - 开始步骤: 登录系统
+2025-12-01 15:52:46,200 - INFO - 开始执行登录流程
+2025-12-01 15:52:46,200 - INFO - 打开登录网站: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 15:52:46,200 - INFO - 第1次尝试加载页面，超时时间: 30000ms
+2025-12-01 15:52:46,816 - INFO - 登录页面加载完成，页面内容长度: 6808
+2025-12-01 15:52:48,981 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_page_loaded_20251201_155248.png
+2025-12-01 15:52:48,982 - INFO - 登录页面URL验证成功: http://idaas-test.zbycorp.com:8080/login?redirect_uri=http%3A%2F%2Fqixing-test.zbycorp.com%3A8081%2Fhome
+2025-12-01 15:52:48,983 - INFO - 查找并点击账户登录按钮
+2025-12-01 15:52:50,272 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_account_login_selected_20251201_155250.png
+2025-12-01 15:52:50,275 - INFO - 输入账户名: luowenzhuo
+2025-12-01 15:52:50,552 - INFO - 输入密码
+2025-12-01 15:52:51,112 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_credentials_entered_20251201_155250.png
+2025-12-01 15:52:51,112 - INFO - 查找并点击登录按钮
+2025-12-01 15:52:51,119 - INFO - 找到登录按钮: button:has-text('登录')
+2025-12-01 15:52:52,919 - INFO - 等待登录完成，页面跳转
+2025-12-01 15:52:55,152 - INFO - 登录成功，页面已跳转到: http://qixing-test.zbycorp.com:8081/home
+2025-12-01 15:52:56,451 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_complete_20251201_155255.png
+2025-12-01 15:52:56,452 - INFO - 登录流程完成
+2025-12-01 15:52:56,453 - INFO - 登录成功
+2025-12-01 15:52:56,592 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_155256.png
+2025-12-01 15:52:56,593 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 15:52:56,727 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251201_155256.png
+2025-12-01 15:52:56,728 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-01 15:52:56,728 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 15:52:56,728 - INFO - 开始步骤: 打开主数据菜单
+2025-12-01 15:52:56,748 - INFO - 找到主数据菜单: //span[contains(text(), '主数据')]
+2025-12-01 15:53:26,875 - ERROR - 打开主数据菜单失败: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("//span[contains(text(), '主数据')]")
+    - locator resolved to <span class="zby-compact-typography zby-compact-typography-ellipsis zby-compact-typography-single-line zby-compact-typography-ellipsis-single-line">主数据</span>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+2025-12-01 15:53:26,990 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_error_20251201_155326.png
+2025-12-01 15:53:26,991 - INFO - 结束步骤: 打开主数据菜单, 状态: failed
+2025-12-01 15:53:27,099 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251201_155326.png
+2025-12-01 15:53:27,100 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-01 15:53:27,101 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 15:53:27,101 - INFO - 开始步骤: 进入商品列表页面
+2025-12-01 15:53:27,113 - ERROR - 未找到商品列表链接
+2025-12-01 15:53:27,218 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_failed_20251201_155327.png
+2025-12-01 15:53:27,219 - INFO - 结束步骤: 进入商品列表页面, 状态: failed
+2025-12-01 15:53:27,330 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251201_155327.png
+2025-12-01 15:53:27,330 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-01 15:53:27,330 - INFO - 开始步骤: 获取MD模块货号CODE
+2025-12-01 15:53:27,330 - INFO - 开始步骤: 获取MD模块货号CODE
+2025-12-01 15:53:27,331 - INFO - 尝试从MD模块日志文件中读取货号CODE
+2025-12-01 15:53:27,331 - INFO - 尝试从货号文件中读取货号CODE
+2025-12-01 15:53:27,331 - WARNING - 未获取到货号CODE，请先手动运行MD模块新建货号
+2025-12-01 15:53:27,331 - INFO - 请执行以下步骤：
+2025-12-01 15:53:27,332 - INFO - 1. 打开新的终端窗口
+2025-12-01 15:53:27,332 - INFO - 2. 切换到MD目录: cd D:\Users\24324\AIdemo\UI_test\MD
+2025-12-01 15:53:27,332 - INFO - 3. 运行MD模块: python test_create_commodity.py
+2025-12-01 15:53:27,334 - INFO - 4. 等待MD模块完成新建货号
+2025-12-01 15:53:27,335 - INFO - 5. 重新运行本测试
+2025-12-01 15:53:27,448 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_获取MD模块货号CODE_manual_required_20251201_155327.png
+2025-12-01 15:53:27,449 - INFO - 结束步骤: 获取MD模块货号CODE, 状态: failed
+2025-12-01 15:53:27,556 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_获取MD模块货号CODE_20251201_155327.png
+2025-12-01 15:53:27,557 - INFO - 结束步骤: 获取MD模块货号CODE, 状态: success
+2025-12-01 15:53:27,558 - INFO - 开始步骤: 输入货号查询
+2025-12-01 15:53:27,558 - INFO - 开始步骤: 输入货号查询
+2025-12-01 15:53:27,560 - INFO - 等待元素可见: //*[@id='rc-tabs-2-panel-commodityList']/div/div[1]/div/div/div[8]/div/span/div[2]
+2025-12-01 15:53:37,575 - ERROR - 无法定位到输入框容器: Page.wait_for_selector: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator("//*[@id='rc-tabs-2-panel-commodityList']/div/div[1]/div/div/div[8]/div/span/div[2]") to be visible
+
+2025-12-01 15:53:37,696 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_input_container_not_found_20251201_155337.png
+2025-12-01 15:53:37,696 - INFO - 结束步骤: 输入货号查询, 状态: failed
+2025-12-01 15:53:37,806 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_输入货号查询_20251201_155337.png
+2025-12-01 15:53:37,807 - INFO - 结束步骤: 输入货号查询, 状态: success
+2025-12-01 15:53:37,807 - INFO - 开始步骤: 执行查询
+2025-12-01 15:53:37,808 - INFO - 开始步骤: 执行查询
+2025-12-01 15:53:37,808 - INFO - 查找搜索按钮
+2025-12-01 15:53:37,832 - INFO - 找到搜索按钮
+2025-12-01 15:54:07,964 - ERROR - 执行查询失败: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator(".anticon.anticon-search")
+    - locator resolved to <span role="img" aria-label="search" class="anticon anticon-search">…</span>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+2025-12-01 15:54:08,086 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_执行查询_error_20251201_155407.png
+2025-12-01 15:54:08,087 - INFO - 结束步骤: 执行查询, 状态: failed
+2025-12-01 15:54:08,204 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_执行查询_20251201_155408.png
+2025-12-01 15:54:08,204 - INFO - 结束步骤: 执行查询, 状态: success
+2025-12-01 15:54:08,205 - INFO - 开始步骤: 点击操作按钮
+2025-12-01 15:54:08,205 - INFO - 开始步骤: 点击操作按钮
+2025-12-01 15:54:08,207 - INFO - 开始全局定位第一个文本为'操作'的button标签
+2025-12-01 15:54:08,212 - WARNING - 未找到包含'操作'文本的button元素
+2025-12-01 15:54:08,212 - INFO - 尝试使用JavaScript查找操作按钮
+2025-12-01 15:54:08,217 - WARNING - 尝试其他定位方式查找操作按钮
+2025-12-01 15:54:08,235 - ERROR - 所有方法都无法找到操作按钮
+2025-12-01 15:54:08,354 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击操作按钮_failed_20251201_155408.png
+2025-12-01 15:54:08,355 - INFO - 结束步骤: 点击操作按钮, 状态: failed
+2025-12-01 15:54:08,487 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击操作按钮_20251201_155408.png
+2025-12-01 15:54:08,487 - INFO - 结束步骤: 点击操作按钮, 状态: success
+2025-12-01 15:54:08,488 - INFO - 开始步骤: 点击编辑按钮
+2025-12-01 15:54:08,488 - INFO - 开始步骤: 点击编辑按钮
+2025-12-01 15:54:08,488 - INFO - 等待下拉框加载...
+2025-12-01 15:54:11,617 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_before_click_edit_20251201_155411.png
+2025-12-01 15:54:11,617 - INFO - 开始定位下拉框中的编辑按钮
+2025-12-01 15:54:11,621 - WARNING - 尝试选择器 /html/body/div[8]/div/div/ul/li[1]/span/button 失败: Locator.count: Unexpected token "/" while parsing css selector "/html/body/div[8]/div/div/ul/li[1]/span/button". Did you mean to CSS.escape it?
+2025-12-01 15:54:11,631 - INFO - 找到 1 个匹配元素: //span[contains(text(), '编辑')]
+2025-12-01 15:54:11,634 - INFO - 找到可见的编辑按钮: //span[contains(text(), '编辑')]
+2025-12-01 15:54:11,635 - INFO - 准备点击编辑按钮: //span[contains(text(), '编辑')]
+2025-12-01 15:54:41,756 - WARNING - Playwright点击失败，尝试JavaScript点击: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("//span[contains(text(), '编辑')]").first
+    - locator resolved to <span>编辑</span>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div tabindex="-1" class="zby-compact-modal-wrap">…</div> from <div>…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+2025-12-01 15:54:41,761 - ERROR - 点击编辑按钮失败: Page.evaluate: SyntaxError: missing ) after argument list
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:290:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+2025-12-01 15:54:41,894 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击编辑按钮_error_20251201_155441.png
+2025-12-01 15:54:41,900 - INFO - 结束步骤: 点击编辑按钮, 状态: failed
+2025-12-01 15:54:42,006 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击编辑按钮_20251201_155441.png
+2025-12-01 15:54:42,007 - INFO - 结束步骤: 点击编辑按钮, 状态: success
+2025-12-01 15:54:42,008 - INFO - 开始步骤: 生成产品流程
+2025-12-01 15:54:42,009 - INFO - 开始步骤: 生成产品流程
+2025-12-01 15:54:42,010 - INFO - 开始执行生成产品完整流程
+2025-12-01 15:54:42,010 - INFO - 开始定位生成产品按钮
+2025-12-01 15:54:44,058 - INFO - XPath选择器未找到按钮，尝试JavaScript查找
+2025-12-01 15:54:44,066 - ERROR - 所有方法都无法找到生成产品按钮
+2025-12-01 15:54:44,183 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_generate_product_button_not_found_20251201_155444.png
+2025-12-01 15:54:44,254 - INFO - 当前页面HTML长度: 1578805 字符
+2025-12-01 15:54:44,254 - ERROR - 点击生成产品按钮失败
+2025-12-01 15:54:44,362 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_生成产品流程_failed_20251201_155444.png
+2025-12-01 15:54:44,362 - INFO - 结束步骤: 生成产品流程, 状态: failed
+2025-12-01 15:54:44,478 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_生成产品流程_20251201_155444.png
+2025-12-01 15:54:44,478 - INFO - 结束步骤: 生成产品流程, 状态: success
+2025-12-01 15:54:44,479 - INFO - HTML报告已生成: D:\Users\24324\AIdemo\UI_test\report\ui_automation_report_20251201_155444.html
+2025-12-01 15:54:46,421 - INFO - SKU/SKC填充自动化测试结束

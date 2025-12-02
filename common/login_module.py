@@ -1,37 +1,52 @@
 import os
+import re
 import time
 import logging
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from datetime import datetime
-from common.screenshot_module import ScreenshotManager
+from common.screenshot_module import Screenshot
+from common.config_loader import ConfigLoader
 
 # 配置日志
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("ui_automation.log"),
+        logging.FileHandler("log/ui_automation.log"),
         logging.StreamHandler()
     ]
 )
 logger = logging.getLogger(__name__)
 
-class LoginManager:
-    """登录管理器类，提供独立的登录功能"""
+# 全局变量，用于保存登录后的token
+global_token = None
+
+class Login:
+    """登录类，提供独立的登录功能"""
     
-    def __init__(self, page, screenshot_dir=None):
+    def __init__(self, page, screenshot_dir=None, env='test'):
         """
-        初始化登录管理器
+        初始化登录类
         
         Args:
             page: Playwright page对象
             screenshot_dir: 截图保存目录，如果为None则不保存截图
+            env: 环境名称，默认为'test'
         """
         self.page = page
         self.screenshot_dir = screenshot_dir
+        self.env = env
+        
+        # 初始化配置加载器
+        self.config_loader = ConfigLoader()
+        
+        # 获取配置
+        self.config = self.config_loader.get_config(env)
+        self.login_config = self.config['login']
+        self.environment_config = self.config['environment']
         
         # 初始化截图管理器
-        self.screenshot_manager = ScreenshotManager(page, screenshot_dir)
+        self.screenshot_manager = Screenshot(page, screenshot_dir)
     
     def take_screenshot(self, step_name):
         """
@@ -42,22 +57,112 @@ class LoginManager:
         """
         return self.screenshot_manager.take_screenshot(step_name)
     
-    def login(self, username="luowenzhuo", password="mUM!LiG2", login_url="http://qixing-test.zbycorp.com:8081/home"):
+    def is_token_valid(self):
         """
-        执行登录操作
+        检查全局token是否有效
         
-        Args:
-            username: 用户名，默认为'luowenzhuo'
-            password: 密码，默认为'mUM!LiG2'
-            login_url: 登录页面URL，默认为'http://qixing-test.zbycorp.com:8081/home'
+        Returns:
+            bool: token是否有效
+        """
+        global global_token
+        
+        if not global_token:
+            logger.info("全局token不存在，需要重新登录")
+            return False
+        
+        try:
+            # 1. 检查当前页面是否已登录（通过URL判断）
+            current_url = self.page.url
+            if "login" not in current_url:
+                logger.info("当前页面不在登录页，尝试验证token有效性")
+                
+                # 2. 尝试访问一个需要登录的页面，验证token是否有效
+                # 获取一个需要登录才能访问的页面URL
+                base_url = self.environment_config['login_url'].split('login')[0]
+                test_url = f"{base_url}dashboard"  # 假设dashboard需要登录
+                
+                logger.info(f"尝试访问需要登录的页面: {test_url}")
+                self.page.goto(test_url, timeout=15000)
+                self.page.wait_for_load_state("domcontentloaded", timeout=15000)
+                
+                # 3. 检查访问结果
+                new_url = self.page.url
+                if "login" not in new_url:
+                    logger.info("token有效，无需重新登录")
+                    return True
+                else:
+                    logger.info("token无效，需要重新登录")
+                    return False
+            else:
+                logger.info("当前页面在登录页，token无效")
+                return False
+        except Exception as e:
+            logger.warning(f"检查token有效性时发生错误: {str(e)}")
+            return False
+    
+    def save_token(self):
+        """
+        保存登录后的token到全局变量
+        """
+        global global_token
+        
+        try:
+            # 1. 从localStorage获取token
+            logger.info("尝试从localStorage获取token")
+            token = self.page.evaluate("() => localStorage.getItem('token')")
+            if token:
+                global_token = token
+                logger.info("成功从localStorage获取token")
+                return
             
+            # 2. 如果localStorage中没有，尝试从sessionStorage获取
+            logger.info("尝试从sessionStorage获取token")
+            token = self.page.evaluate("() => sessionStorage.getItem('token')")
+            if token:
+                global_token = token
+                logger.info("成功从sessionStorage获取token")
+                return
+            
+            # 3. 如果sessionStorage中没有，尝试从cookie获取
+            logger.info("尝试从cookie获取token")
+            cookies = self.page.context.cookies()
+            for cookie in cookies:
+                if "token" in cookie["name"].lower():
+                    global_token = cookie["value"]
+                    logger.info(f"成功从cookie获取token: {cookie['name']}")
+                    return
+            
+            # 4. 如果cookie中没有，尝试从请求头中获取（需要监听网络请求）
+            logger.info("尝试从页面请求头中获取token")
+            # 这部分实现较为复杂，需要在登录过程中监听网络请求
+            # 这里简化处理，只记录日志
+            logger.warning("无法从localStorage、sessionStorage或cookie中获取token")
+        except Exception as e:
+            logger.error(f"保存token失败: {str(e)}")
+    
+    def login(self):
+        """
+        执行登录操作，优先使用全局token，如果token无效则重新登录
+        
         Returns:
             bool: 登录是否成功
             
         Raises:
             Exception: 如果登录过程中发生错误
         """
+        global global_token
+        
+        # 1. 检查全局token是否有效
+        if self.is_token_valid():
+            logger.info("全局token有效，无需重新登录")
+            return True
+        
         logger.info("开始执行登录流程")
+        
+        # 从配置中获取登录信息
+        username = self.login_config['username']
+        password = self.login_config['password']
+        login_url = self.environment_config['login_url']
         
         try:
             # 1. 打开登录网站
@@ -199,6 +304,67 @@ class LoginManager:
             else:
                 logger.info(f"登录成功，页面已跳转到: {current_url}")
             
+            # 保存token到全局变量
+            self.save_token()
+            
+            # 处理登录后的公告弹出框
+            logger.info("开始处理公告弹出框")
+            max_attempts = 5  # 最大尝试次数
+            attempt = 0
+            
+            while attempt < max_attempts:
+                attempt += 1
+                logger.info(f"第{attempt}次检查公告弹出框")
+                
+                try:
+                    # 等待公告框出现
+                    announcement_modal = self.page.locator("div.zby-compact-modal-title", has_text="公告")
+                    announcement_modal.wait_for(state="visible", timeout=5000)
+                    logger.info("发现公告弹出框")
+                    
+                    # 等待5秒
+                    logger.info("等待5秒后点击按钮")
+                    self.page.wait_for_timeout(5000)
+                    
+                    # 点击已阅读或确认按钮
+                    button_clicked = False
+                    
+                    # 尝试点击"已阅读"按钮
+                    try:
+                        read_button = self.page.locator("button.zby-compact-btn.zby-compact-btn-primary", has_text="已阅读")
+                        read_button.wait_for(state="visible", timeout=3000)
+                        read_button.click()
+                        logger.info("已点击'已阅读'按钮")
+                        button_clicked = True
+                    except Exception as e:
+                        logger.info(f"未找到'已阅读'按钮，尝试查找'确认'按钮: {str(e)}")
+                        
+                    # 如果"已阅读"按钮未找到，尝试点击"确认"按钮
+                    if not button_clicked:
+                        try:
+                            confirm_button = self.page.locator("button.zby-compact-btn.zby-compact-btn-primary", has_text="确认")
+                            confirm_button.wait_for(state="visible", timeout=3000)
+                            confirm_button.click()
+                            logger.info("已点击'确认'按钮")
+                            button_clicked = True
+                        except Exception as e:
+                            logger.error(f"未找到'已阅读'或'确认'按钮: {str(e)}")
+                            raise
+                    
+                    # 等待1秒，检查公告框是否消失
+                    self.page.wait_for_timeout(1000)
+                    
+                    # 检查公告框是否还存在
+                    if not announcement_modal.is_visible():
+                        logger.info("公告弹出框已消失")
+                        break
+                    else:
+                        logger.warning("公告弹出框仍然存在，准备再次尝试")
+                        
+                except Exception as e:
+                    logger.info(f"未发现公告弹出框或处理失败: {str(e)}")
+                    break
+            
             self.take_screenshot("login_complete")
             logger.info("登录流程完成")
             return True
@@ -207,3 +373,6 @@ class LoginManager:
             logger.error(f"登录过程中发生错误: {str(e)}")
             self.take_screenshot("login_error")
             raise
+
+# 保留旧类名作为别名，兼容现有测试用例
+LoginManager = Login
