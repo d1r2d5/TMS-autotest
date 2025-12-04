@@ -224,28 +224,64 @@ class BasePage:
         try:
             # 查找搜索按钮
             logger.info("查找搜索按钮")
-            search_buttons = [
-                # 包含特定SVG path的查询按钮
-                self.page.locator("button:has(svg path[d='M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0011.6 0l43.6-43.5a8.2 8.2 0 000-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z'])"),
-                self.page.locator("text=搜索"),
-                self.page.locator(".search-button"),
-                self.page.locator("button[type='submit']"),
-                self.page.locator("#search-button"),
-                self.page.locator(".anticon.anticon-search"),
-                self.page.locator("button:has(.anticon-search)"),
-                self.page.locator("text=查询"),
-                self.page.locator(".search-btn")
-            ]
-            
             search_button = None
-            for btn in search_buttons:
+            
+            # 使用更精确的Playwright定位方式
+            try:
+                # 优先使用get_by_role定位search按钮
+                search_button = self.page.get_by_role("button", name="search")
+                if search_button.count() > 0 and search_button.is_visible():
+                    logger.info("通过get_by_role找到search按钮")
+            except Exception as e:
+                logger.debug(f"get_by_role搜索失败: {str(e)}")
+            
+            # 如果找不到英文search，尝试中文搜索
+            if not search_button or search_button.count() == 0:
                 try:
-                    if btn.count() > 0 and btn.is_visible():
-                        search_button = btn
-                        logger.info("找到搜索按钮")
-                        break
-                except:
-                    continue
+                    search_button = self.page.get_by_role("button", name="搜索")
+                    if search_button.count() > 0 and search_button.is_visible():
+                        logger.info("通过get_by_role找到搜索按钮")
+                except Exception as e:
+                    logger.debug(f"get_by_role中文搜索失败: {str(e)}")
+            
+            # 尝试get_by_text
+            if not search_button or search_button.count() == 0:
+                try:
+                    search_button = self.page.get_by_text("搜索")
+                    if search_button.count() > 0 and search_button.is_visible():
+                        logger.info("通过get_by_text找到搜索按钮")
+                except Exception as e:
+                    logger.debug(f"get_by_text搜索失败: {str(e)}")
+            
+            # 尝试get_by_text查询
+            if not search_button or search_button.count() == 0:
+                try:
+                    search_button = self.page.get_by_text("查询")
+                    if search_button.count() > 0 and search_button.is_visible():
+                        logger.info("通过get_by_text找到查询按钮")
+                except Exception as e:
+                    logger.debug(f"get_by_text查询失败: {str(e)}")
+            
+            # 使用传统选择器作为备选
+            if not search_button or search_button.count() == 0:
+                search_buttons = [
+                    self.page.locator("text=搜索"),
+                    self.page.locator("button[type='submit']"),
+                    self.page.locator("button:has(.anticon-search)"),
+                    self.page.locator("text=查询"),
+                    self.page.locator(".search-button"),
+                    self.page.locator(".search-btn")
+                ]
+                
+                for btn in search_buttons:
+                    try:
+                        if btn.count() > 0 and btn.is_visible():
+                            search_button = btn
+                            logger.info("通过传统选择器找到搜索按钮")
+                            break
+                    except Exception as e:
+                        logger.debug(f"传统选择器尝试失败: {str(e)}")
+                        continue
             
             if not search_button:
                 logger.warning("无法找到搜索按钮，尝试直接按回车键")
