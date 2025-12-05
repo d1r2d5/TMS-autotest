@@ -149,7 +149,7 @@ class TestCreateCommodity:
             # 保存货号到CSV文件
             if hasattr(self.commodity_page, 'commodity_code') and self.commodity_page.commodity_code:
                 commodity_code = self.commodity_page.commodity_code
-                csv_file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'processed_commodity_codes.csv')
+                csv_file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'data', 'processed_commodity_codes.csv')
                 
                 # 检查文件是否存在
                 file_exists = os.path.isfile(csv_file_path)

@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UI自动化测试报告</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }
+        h1, h2 { color: #333; }
+        .header { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .summary { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .summary-item { margin-bottom: 10px; }
+        .summary-label { font-weight: bold; color: #666; display: inline-block; width: 100px; }
+        .status-passed { color: #4CAF50; font-weight: bold; }
+        .status-failed { color: #F44336; font-weight: bold; }
+        .steps-container { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .step-table { width: 100%; border-collapse: collapse; }
+        .step-table th, .step-table td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        .step-table th { background-color: #f2f2f2; font-weight: bold; color: #333; }
+        .step-table tr:hover { background-color: #f9f9f9; }
+        .screenshot-cell img { max-width: 200px; max-height: 150px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; transition: transform 0.3s; }
+        .screenshot-cell img:hover { transform: scale(1.2); position: relative; z-index: 10; }
+        .output-container { max-height: 100px; overflow-y: auto; font-size: 0.9em; }
+        .output-item { margin-bottom: 5px; padding: 3px; background-color: #f9f9f9; border-left: 3px solid #4CAF50; }
+        .output-item .timestamp { color: #888; font-size: 0.8em; }
+        
+        /* 图片放大查看模态框样式 */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); overflow: auto; }
+        .modal-content { margin: auto; display: block; max-width: 90%; max-height: 90%; }
+        .close { position: absolute; top: 15px; right: 35px; color: white; font-size: 40px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .close:hover { color: #bbb; }
+        .duration { color: #666; }
+        .timestamp { color: #888; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>UI自动化测试报告</h1>
+        <p class="timestamp">生成时间: 2025-12-05 09:59:46.787</p>
+    </div>
+    
+    <div class="summary">
+        <h2>测试摘要</h2>
+        <div class="summary-item">
+            <span class="summary-label">测试状态:</span>
+            <span class="status-failed">
+                失败
+            </span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">步骤总数:</span>
+            <span>152</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">成功步骤:</span>
+            <span>150</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">失败步骤:</span>
+            <span>2</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">总执行时间:</span>
+            <span class="duration">0.01 毫秒</span>
+        </div>
+    </div>
+    
+    <div class="steps-container">
+        <h2>测试步骤详情</h2>
+        <table class="step-table">
+            <thead>
+                <tr>
+                    <th>序号</th>
+                    <th>测试步骤</th>
+                    <th>测试结果</th>
+                    <th>执行时间 (毫秒)</th>
+                    <th>输出信息</th>
+                    <th>截图</th>
+                </tr>
+            </thead>
+            <tbody><tr>
+                <td>1</td>
+                <td>
+                    <div><strong>登录系统</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:54:52.974
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">27903.65</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_登录系统_20251205_095520.png" alt="登录系统" title="登录系统">
+                </td>
+            </tr><tr>
+                <td>2</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:20.880
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3083.07</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095523.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>3</td>
+                <td>
+                    <div><strong>进入国家和地区页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:27.109
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3982.29</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入国家和地区页面_20251205_095530.png" alt="进入国家和地区页面" title="进入国家和地区页面">
+                </td>
+            </tr><tr>
+                <td>4</td>
+                <td>
+                    <div><strong>处理国家和地区时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:31.092
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">242.93</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理国家和地区时间选择器_20251205_095531.png" alt="处理国家和地区时间选择器" title="处理国家和地区时间选择器">
+                </td>
+            </tr><tr>
+                <td>5</td>
+                <td>
+                    <div><strong>执行国家和地区查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:31.336
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">4108.68</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行国家和地区查询_20251205_095535.png" alt="执行国家和地区查询" title="执行国家和地区查询">
+                </td>
+            </tr><tr>
+                <td>6</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:31.337
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3869.83</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095534.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>7</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:35.446
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">4729.72</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095539.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>8</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:35.446
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2493.61</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095537.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>9</td>
+                <td>
+                    <div><strong>进入公司主体页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:40.289
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3299.88</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入公司主体页面_20251205_095543.png" alt="进入公司主体页面" title="进入公司主体页面">
+                </td>
+            </tr><tr>
+                <td>10</td>
+                <td>
+                    <div><strong>处理公司主体时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:43.590
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">159.21</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理公司主体时间选择器_20251205_095543.png" alt="处理公司主体时间选择器" title="处理公司主体时间选择器">
+                </td>
+            </tr><tr>
+                <td>11</td>
+                <td>
+                    <div><strong>执行公司主体查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:43.750
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3695.65</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行公司主体查询_20251205_095547.png" alt="执行公司主体查询" title="执行公司主体查询">
+                </td>
+            </tr><tr>
+                <td>12</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:43.750
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3520.97</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095547.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>13</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:47.446
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">8189.72</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095552.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>14</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:47.446
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2744.60</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095549.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>15</td>
+                <td>
+                    <div><strong>进入物料类别页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:58.039
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">7928.82</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入物料类别页面_20251205_095601.png" alt="进入物料类别页面" title="进入物料类别页面">
+                </td>
+            </tr><tr>
+                <td>16</td>
+                <td>
+                    <div><strong>处理物料类别时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:05.970
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3387.04</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理物料类别时间选择器_20251205_095605.png" alt="处理物料类别时间选择器" title="处理物料类别时间选择器">
+                </td>
+            </tr><tr>
+                <td>17</td>
+                <td>
+                    <div><strong>执行物料类别查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:09.358
+                    </div>
+                </td>
+                <td class="status-failed">失败</td>
+                <td class="duration">9837.65</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行物料类别查询_20251205_095615.png" alt="执行物料类别查询" title="执行物料类别查询">
+                </td>
+            </tr><tr>
+                <td>18</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:09.359
+                    </div>
+                </td>
+                <td class="status-failed">失败</td>
+                <td class="duration">6479.92</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_error_20251205_095612.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>19</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:19.197
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">10172.87</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095626.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>20</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:19.198
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">5728.42</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095621.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>21</td>
+                <td>
+                    <div><strong>进入物料尺寸规格页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:30.902
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">9725.17</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入物料尺寸规格页面_20251205_095634.png" alt="进入物料尺寸规格页面" title="进入物料尺寸规格页面">
+                </td>
+            </tr><tr>
+                <td>22</td>
+                <td>
+                    <div><strong>处理物料尺寸规格时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:40.628
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3401.77</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理物料尺寸规格时间选择器_20251205_095640.png" alt="处理物料尺寸规格时间选择器" title="处理物料尺寸规格时间选择器">
+                </td>
+            </tr><tr>
+                <td>23</td>
+                <td>
+                    <div><strong>执行物料尺寸规格查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:44.031
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12601.60</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行物料尺寸规格查询_20251205_095653.png" alt="执行物料尺寸规格查询" title="执行物料尺寸规格查询">
+                </td>
+            </tr><tr>
+                <td>24</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:44.032
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">8998.92</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095648.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>25</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:56.634
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">11164.61</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095705.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>26</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:56.635
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6706.05</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095659.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>27</td>
+                <td>
+                    <div><strong>进入物料SPU页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:10.161
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">14818.62</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入物料SPU页面_20251205_095713.png" alt="进入物料SPU页面" title="进入物料SPU页面">
+                </td>
+            </tr><tr>
+                <td>28</td>
+                <td>
+                    <div><strong>处理物料SPU时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:24.981
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">1549.32</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理物料SPU时间选择器_20251205_095724.png" alt="处理物料SPU时间选择器" title="处理物料SPU时间选择器">
+                </td>
+            </tr><tr>
+                <td>29</td>
+                <td>
+                    <div><strong>执行物料SPU查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:26.533
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">14840.84</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行物料SPU查询_20251205_095737.png" alt="执行物料SPU查询" title="执行物料SPU查询">
+                </td>
+            </tr><tr>
+                <td>30</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:26.535
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">10747.79</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095733.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>31</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:41.375
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12443.28</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095750.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>32</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:41.376
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6884.80</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095744.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>33</td>
+                <td>
+                    <div><strong>进入物料SKU页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:57.051
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">13962.52</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入物料SKU页面_20251205_095802.png" alt="进入物料SKU页面" title="进入物料SKU页面">
+                </td>
+            </tr><tr>
+                <td>34</td>
+                <td>
+                    <div><strong>处理物料SKU时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:11.015
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">4471.86</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理物料SKU时间选择器_20251205_095811.png" alt="处理物料SKU时间选择器" title="处理物料SKU时间选择器">
+                </td>
+            </tr><tr>
+                <td>35</td>
+                <td>
+                    <div><strong>执行物料SKU查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:15.489
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">13089.21</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行物料SKU查询_20251205_095825.png" alt="执行物料SKU查询" title="执行物料SKU查询">
+                </td>
+            </tr><tr>
+                <td>36</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:15.490
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">9967.81</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095821.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>37</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:28.578
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">11122.70</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095837.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>38</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:28.579
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6686.20</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095830.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>39</td>
+                <td>
+                    <div><strong>登录系统</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:54:52.904
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">28848.08</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_登录系统_20251205_095521.png" alt="登录系统" title="登录系统">
+                </td>
+            </tr><tr>
+                <td>40</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:21.814
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3145.54</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095524.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>41</td>
+                <td>
+                    <div><strong>进入亚马逊分类页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:28.930
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3608.12</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入亚马逊分类页面_20251205_095532.png" alt="进入亚马逊分类页面" title="进入亚马逊分类页面">
+                </td>
+            </tr><tr>
+                <td>42</td>
+                <td>
+                    <div><strong>处理亚马逊分类时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:32.539
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">243.91</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理亚马逊分类时间选择器_20251205_095532.png" alt="处理亚马逊分类时间选择器" title="处理亚马逊分类时间选择器">
+                </td>
+            </tr><tr>
+                <td>43</td>
+                <td>
+                    <div><strong>执行亚马逊分类查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:32.783
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">4261.06</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行亚马逊分类查询_20251205_095536.png" alt="执行亚马逊分类查询" title="执行亚马逊分类查询">
+                </td>
+            </tr><tr>
+                <td>44</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:32.784
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3983.33</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095536.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>45</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:37.045
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">5196.67</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095541.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>46</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:37.046
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2766.98</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095539.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>47</td>
+                <td>
+                    <div><strong>进入尺码组映射管理页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:43.599
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3976.32</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入尺码组映射管理页面_20251205_095546.png" alt="进入尺码组映射管理页面" title="进入尺码组映射管理页面">
+                </td>
+            </tr><tr>
+                <td>48</td>
+                <td>
+                    <div><strong>处理尺码组映射管理时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:47.576
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">251.56</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理尺码组映射管理时间选择器_20251205_095547.png" alt="处理尺码组映射管理时间选择器" title="处理尺码组映射管理时间选择器">
+                </td>
+            </tr><tr>
+                <td>49</td>
+                <td>
+                    <div><strong>执行尺码组映射管理查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:47.828
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6419.97</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行尺码组映射管理查询_20251205_095551.png" alt="执行尺码组映射管理查询" title="执行尺码组映射管理查询">
+                </td>
+            </tr><tr>
+                <td>50</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:47.828
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">4087.70</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095551.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>51</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:54.249
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">11136.98</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095602.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>52</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:54.250
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">5790.43</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095556.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>53</td>
+                <td>
+                    <div><strong>进入商品尺码管理页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:10.562
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">9804.13</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入商品尺码管理页面_20251205_095614.png" alt="进入商品尺码管理页面" title="进入商品尺码管理页面">
+                </td>
+            </tr><tr>
+                <td>54</td>
+                <td>
+                    <div><strong>处理商品尺码管理时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:20.367
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2382.73</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理商品尺码管理时间选择器_20251205_095620.png" alt="处理商品尺码管理时间选择器" title="处理商品尺码管理时间选择器">
+                </td>
+            </tr><tr>
+                <td>55</td>
+                <td>
+                    <div><strong>执行商品尺码管理查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:22.753
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">13978.59</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行商品尺码管理查询_20251205_095633.png" alt="执行商品尺码管理查询" title="执行商品尺码管理查询">
+                </td>
+            </tr><tr>
+                <td>56</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:22.755
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">10617.33</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095629.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>57</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:36.733
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">11368.92</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095645.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>58</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:36.734
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6935.62</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095639.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>59</td>
+                <td>
+                    <div><strong>进入平台尺码管理页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:55.089
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12857.57</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入平台尺码管理页面_20251205_095659.png" alt="进入平台尺码管理页面" title="进入平台尺码管理页面">
+                </td>
+            </tr><tr>
+                <td>60</td>
+                <td>
+                    <div><strong>处理平台尺码管理时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:07.948
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2453.68</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理平台尺码管理时间选择器_20251205_095707.png" alt="处理平台尺码管理时间选择器" title="处理平台尺码管理时间选择器">
+                </td>
+            </tr><tr>
+                <td>61</td>
+                <td>
+                    <div><strong>执行平台尺码管理查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:10.403
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">15761.97</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行平台尺码管理查询_20251205_095722.png" alt="执行平台尺码管理查询" title="执行平台尺码管理查询">
+                </td>
+            </tr><tr>
+                <td>62</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:10.404
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12170.68</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095718.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>63</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:26.166
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">13402.11</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095735.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>64</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:26.167
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6994.86</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095728.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>65</td>
+                <td>
+                    <div><strong>进入尺码映射管理页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:47.491
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">10170.20</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入尺码映射管理页面_20251205_095751.png" alt="进入尺码映射管理页面" title="进入尺码映射管理页面">
+                </td>
+            </tr><tr>
+                <td>66</td>
+                <td>
+                    <div><strong>处理尺码映射管理时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:57.663
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3380.60</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理尺码映射管理时间选择器_20251205_095757.png" alt="处理尺码映射管理时间选择器" title="处理尺码映射管理时间选择器">
+                </td>
+            </tr><tr>
+                <td>67</td>
+                <td>
+                    <div><strong>执行尺码映射管理查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:01.044
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">14010.34</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行尺码映射管理查询_20251205_095812.png" alt="执行尺码映射管理查询" title="执行尺码映射管理查询">
+                </td>
+            </tr><tr>
+                <td>68</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:01.046
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">11053.75</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095808.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>69</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:15.056
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">11376.74</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095824.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>70</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:15.056
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6961.08</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095817.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>71</td>
+                <td>
+                    <div><strong>进入供应商收款账户审核页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:36.391
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">7894.38</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入供应商收款账户审核页面_20251205_095840.png" alt="进入供应商收款账户审核页面" title="进入供应商收款账户审核页面">
+                </td>
+            </tr><tr>
+                <td>72</td>
+                <td>
+                    <div><strong>处理供应商收款账户审核时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:44.286
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2507.80</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理供应商收款账户审核时间选择器_20251205_095844.png" alt="处理供应商收款账户审核时间选择器" title="处理供应商收款账户审核时间选择器">
+                </td>
+            </tr><tr>
+                <td>73</td>
+                <td>
+                    <div><strong>执行供应商收款账户审核查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:46.796
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12415.69</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行供应商收款账户审核查询_20251205_095855.png" alt="执行供应商收款账户审核查询" title="执行供应商收款账户审核查询">
+                </td>
+            </tr><tr>
+                <td>74</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:46.796
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">9062.29</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095852.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>75</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:59.212
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12068.70</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095907.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>76</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:59.213
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6717.17</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095901.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>77</td>
+                <td>
+                    <div><strong>登录系统</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:54:52.897
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">31028.09</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_登录系统_20251205_095523.png" alt="登录系统" title="登录系统">
+                </td>
+            </tr><tr>
+                <td>78</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:23.927
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2942.01</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095526.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>79</td>
+                <td>
+                    <div><strong>进入物料资料库页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:30.632
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3452.88</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入物料资料库页面_20251205_095533.png" alt="进入物料资料库页面" title="进入物料资料库页面">
+                </td>
+            </tr><tr>
+                <td>80</td>
+                <td>
+                    <div><strong>处理物料资料库时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:34.086
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">180.26</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理物料资料库时间选择器_20251205_095534.png" alt="处理物料资料库时间选择器" title="处理物料资料库时间选择器">
+                </td>
+            </tr><tr>
+                <td>81</td>
+                <td>
+                    <div><strong>执行物料资料库查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:34.267
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">5716.01</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行物料资料库查询_20251205_095538.png" alt="执行物料资料库查询" title="执行物料资料库查询">
+                </td>
+            </tr><tr>
+                <td>82</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:34.269
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">4102.73</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095537.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>83</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:39.985
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">11065.92</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095547.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>84</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:39.986
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">5672.11</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095542.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>85</td>
+                <td>
+                    <div><strong>进入商品颜色管理页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:52.257
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">10612.35</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入商品颜色管理页面_20251205_095555.png" alt="进入商品颜色管理页面" title="进入商品颜色管理页面">
+                </td>
+            </tr><tr>
+                <td>86</td>
+                <td>
+                    <div><strong>处理商品颜色管理时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:02.871
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2389.08</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理商品颜色管理时间选择器_20251205_095602.png" alt="处理商品颜色管理时间选择器" title="处理商品颜色管理时间选择器">
+                </td>
+            </tr><tr>
+                <td>87</td>
+                <td>
+                    <div><strong>执行商品颜色管理查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:05.261
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">10650.14</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行商品颜色管理查询_20251205_095613.png" alt="执行商品颜色管理查询" title="执行商品颜色管理查询">
+                </td>
+            </tr><tr>
+                <td>88</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:05.263
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">8349.99</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095610.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>89</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:15.914
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">11319.16</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095624.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>90</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:15.915
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6869.03</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095618.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>91</td>
+                <td>
+                    <div><strong>进入商品品牌档案页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:29.528
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">8730.04</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入商品品牌档案页面_20251205_095632.png" alt="进入商品品牌档案页面" title="进入商品品牌档案页面">
+                </td>
+            </tr><tr>
+                <td>92</td>
+                <td>
+                    <div><strong>处理商品品牌档案时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:38.260
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2388.36</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理商品品牌档案时间选择器_20251205_095638.png" alt="处理商品品牌档案时间选择器" title="处理商品品牌档案时间选择器">
+                </td>
+            </tr><tr>
+                <td>93</td>
+                <td>
+                    <div><strong>执行商品品牌档案查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:40.650
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">10291.04</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行商品品牌档案查询_20251205_095648.png" alt="执行商品品牌档案查询" title="执行商品品牌档案查询">
+                </td>
+            </tr><tr>
+                <td>94</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:40.651
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">8166.01</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095645.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>95</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:50.942
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12146.91</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095659.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>96</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:50.943
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6747.49</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095653.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>97</td>
+                <td>
+                    <div><strong>进入SPU分类信息页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:06.337
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">10177.86</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入SPU分类信息页面_20251205_095710.png" alt="进入SPU分类信息页面" title="进入SPU分类信息页面">
+                </td>
+            </tr><tr>
+                <td>98</td>
+                <td>
+                    <div><strong>处理SPU分类信息时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:16.516
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3987.32</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理SPU分类信息时间选择器_20251205_095716.png" alt="处理SPU分类信息时间选择器" title="处理SPU分类信息时间选择器">
+                </td>
+            </tr><tr>
+                <td>99</td>
+                <td>
+                    <div><strong>执行SPU分类信息查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:20.504
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">17111.29</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行SPU分类信息查询_20251205_095733.png" alt="执行SPU分类信息查询" title="执行SPU分类信息查询">
+                </td>
+            </tr><tr>
+                <td>100</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:20.505
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">13097.97</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095729.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>101</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:37.617
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">14649.44</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095747.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>102</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:37.618
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">8248.45</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095741.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>103</td>
+                <td>
+                    <div><strong>进入SKU装箱信息页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:57.503
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">14173.26</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入SKU装箱信息页面_20251205_095802.png" alt="进入SKU装箱信息页面" title="进入SKU装箱信息页面">
+                </td>
+            </tr><tr>
+                <td>104</td>
+                <td>
+                    <div><strong>处理SKU装箱信息时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:11.678
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3023.46</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理SKU装箱信息时间选择器_20251205_095811.png" alt="处理SKU装箱信息时间选择器" title="处理SKU装箱信息时间选择器">
+                </td>
+            </tr><tr>
+                <td>105</td>
+                <td>
+                    <div><strong>执行SKU装箱信息查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:14.702
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12676.02</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行SKU装箱信息查询_20251205_095825.png" alt="执行SKU装箱信息查询" title="执行SKU装箱信息查询">
+                </td>
+            </tr><tr>
+                <td>106</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:14.703
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">10326.44</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095820.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>107</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:27.378
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12023.56</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095836.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>108</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:27.379
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6669.75</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095829.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>109</td>
+                <td>
+                    <div><strong>进入商品分类页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:45.652
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">7924.88</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入商品分类页面_20251205_095849.png" alt="进入商品分类页面" title="进入商品分类页面">
+                </td>
+            </tr><tr>
+                <td>110</td>
+                <td>
+                    <div><strong>处理商品分类时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:53.577
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2368.53</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理商品分类时间选择器_20251205_095853.png" alt="处理商品分类时间选择器" title="处理商品分类时间选择器">
+                </td>
+            </tr><tr>
+                <td>111</td>
+                <td>
+                    <div><strong>执行商品分类查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:55.947
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12242.60</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行商品分类查询_20251205_095904.png" alt="执行商品分类查询" title="执行商品分类查询">
+                </td>
+            </tr><tr>
+                <td>112</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:55.948
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">8995.80</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095901.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>113</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:59:08.190
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">11693.15</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095916.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>114</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:59:08.191
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6074.32</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095910.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>115</td>
+                <td>
+                    <div><strong>登录系统</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:54:52.895
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">26285.73</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_登录系统_20251205_095519.png" alt="登录系统" title="登录系统">
+                </td>
+            </tr><tr>
+                <td>116</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:19.182
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2635.06</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095521.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>117</td>
+                <td>
+                    <div><strong>进入供应商档案页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:25.877
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3829.29</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入供应商档案页面_20251205_095529.png" alt="进入供应商档案页面" title="进入供应商档案页面">
+                </td>
+            </tr><tr>
+                <td>118</td>
+                <td>
+                    <div><strong>处理供应商档案时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:29.708
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">639.64</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理供应商档案时间选择器_20251205_095529.png" alt="处理供应商档案时间选择器" title="处理供应商档案时间选择器">
+                </td>
+            </tr><tr>
+                <td>119</td>
+                <td>
+                    <div><strong>执行供应商档案查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:30.350
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">15275.75</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行供应商档案查询_20251205_095542.png" alt="执行供应商档案查询" title="执行供应商档案查询">
+                </td>
+            </tr><tr>
+                <td>120</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:30.352
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12078.07</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095538.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>121</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:45.627
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12160.91</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095554.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>122</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:55:45.628
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6642.91</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095548.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>123</td>
+                <td>
+                    <div><strong>进入供应商信息页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:04.115
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">9537.05</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入供应商信息页面_20251205_095607.png" alt="进入供应商信息页面" title="进入供应商信息页面">
+                </td>
+            </tr><tr>
+                <td>124</td>
+                <td>
+                    <div><strong>处理供应商信息时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:13.653
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2375.97</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理供应商信息时间选择器_20251205_095613.png" alt="处理供应商信息时间选择器" title="处理供应商信息时间选择器">
+                </td>
+            </tr><tr>
+                <td>125</td>
+                <td>
+                    <div><strong>执行供应商信息查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:16.030
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">11851.22</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行供应商信息查询_20251205_095624.png" alt="执行供应商信息查询" title="执行供应商信息查询">
+                </td>
+            </tr><tr>
+                <td>126</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:16.031
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">8713.35</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095620.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>127</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:27.883
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">11321.78</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095636.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>128</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:27.884
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6777.10</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095630.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>129</td>
+                <td>
+                    <div><strong>进入采购合同页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:46.973
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">11688.38</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入采购合同页面_20251205_095650.png" alt="进入采购合同页面" title="进入采购合同页面">
+                </td>
+            </tr><tr>
+                <td>130</td>
+                <td>
+                    <div><strong>处理采购合同时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:56:58.673
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3990.70</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理采购合同时间选择器_20251205_095658.png" alt="处理采购合同时间选择器" title="处理采购合同时间选择器">
+                </td>
+            </tr><tr>
+                <td>131</td>
+                <td>
+                    <div><strong>执行采购合同查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:02.664
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12427.18</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行采购合同查询_20251205_095712.png" alt="执行采购合同查询" title="执行采购合同查询">
+                </td>
+            </tr><tr>
+                <td>132</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:02.666
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">9358.15</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095707.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>133</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:15.093
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12701.67</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095724.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>134</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:15.094
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">7248.42</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095717.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>135</td>
+                <td>
+                    <div><strong>进入仓库档案页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:37.182
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">7768.85</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入仓库档案页面_20251205_095740.png" alt="进入仓库档案页面" title="进入仓库档案页面">
+                </td>
+            </tr><tr>
+                <td>136</td>
+                <td>
+                    <div><strong>处理仓库档案时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:44.952
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2386.76</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理仓库档案时间选择器_20251205_095744.png" alt="处理仓库档案时间选择器" title="处理仓库档案时间选择器">
+                </td>
+            </tr><tr>
+                <td>137</td>
+                <td>
+                    <div><strong>执行仓库档案查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:47.340
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12188.62</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行仓库档案查询_20251205_095756.png" alt="执行仓库档案查询" title="执行仓库档案查询">
+                </td>
+            </tr><tr>
+                <td>138</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:47.340
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">9044.83</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095752.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>139</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:59.530
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">10193.71</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095808.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>140</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:57:59.531
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6739.00</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095801.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>141</td>
+                <td>
+                    <div><strong>进入商品列表页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:22.416
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">9691.87</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入商品列表页面_20251205_095825.png" alt="进入商品列表页面" title="进入商品列表页面">
+                </td>
+            </tr><tr>
+                <td>142</td>
+                <td>
+                    <div><strong>处理商品列表时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:32.108
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3347.51</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理商品列表时间选择器_20251205_095832.png" alt="处理商品列表时间选择器" title="处理商品列表时间选择器">
+                </td>
+            </tr><tr>
+                <td>143</td>
+                <td>
+                    <div><strong>执行商品列表查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:35.457
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">12015.49</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行商品列表查询_20251205_095844.png" alt="执行商品列表查询" title="执行商品列表查询">
+                </td>
+            </tr><tr>
+                <td>144</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:35.457
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">8647.16</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095840.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>145</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:47.473
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">11043.71</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095856.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>146</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:58:47.474
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">6643.69</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095849.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>147</td>
+                <td>
+                    <div><strong>进入品牌档案页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:59:10.388
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">8683.93</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入品牌档案页面_20251205_095913.png" alt="进入品牌档案页面" title="进入品牌档案页面">
+                </td>
+            </tr><tr>
+                <td>148</td>
+                <td>
+                    <div><strong>处理品牌档案时间选择器</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:59:19.073
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3334.47</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_处理品牌档案时间选择器_20251205_095919.png" alt="处理品牌档案时间选择器" title="处理品牌档案时间选择器">
+                </td>
+            </tr><tr>
+                <td>149</td>
+                <td>
+                    <div><strong>执行品牌档案查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:59:22.408
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">11806.69</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行品牌档案查询_20251205_095931.png" alt="执行品牌档案查询" title="执行品牌档案查询">
+                </td>
+            </tr><tr>
+                <td>150</td>
+                <td>
+                    <div><strong>执行查询</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:59:22.409
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">8684.19</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_执行查询_20251205_095926.png" alt="执行查询" title="执行查询">
+                </td>
+            </tr><tr>
+                <td>151</td>
+                <td>
+                    <div><strong>返回主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:59:34.216
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">10878.86</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_返回主数据菜单_20251205_095941.png" alt="返回主数据菜单" title="返回主数据菜单">
+                </td>
+            </tr><tr>
+                <td>152</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-05 09:59:34.217
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">5553.82</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251205_095936.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr></tbody>
+        </table>
+    </div>
+    
+    <!-- 图片放大查看功能 -->
+    <script>
+    // 创建模态框元素
+    document.addEventListener('DOMContentLoaded', function() {
+        // 创建模态框
+        var modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.id = 'imageModal';
+        
+        // 创建关闭按钮
+        var closeBtn = document.createElement('span');
+        closeBtn.className = 'close';
+        closeBtn.textContent = '×';
+        
+        // 创建图片容器
+        var modalImg = document.createElement('img');
+        modalImg.className = 'modal-content';
+        
+        // 组装模态框
+        modal.appendChild(closeBtn);
+        modal.appendChild(modalImg);
+        document.body.appendChild(modal);
+        
+        // 获取所有截图
+        var images = document.querySelectorAll('.screenshot-cell img');
+        
+        // 为每个截图添加点击事件
+        images.forEach(function(img) {
+            img.addEventListener('click', function() {
+                modal.style.display = 'flex';
+                modalImg.src = this.src;
+            });
+        });
+        
+        // 关闭模态框
+        closeBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        // 点击模态框背景关闭
+        modal.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // 按ESC键关闭
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && modal.style.display === 'flex') {
+                modal.style.display = 'none';
+            }
+        });
+    });
+    </script>
+</body>
+</html>

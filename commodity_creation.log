@@ -3250,3 +3250,344 @@ Call log:
 2025-12-03 18:22:29,992 - INFO - HTML报告已生成: D:\Users\24324\AIdemo\UI_test\report\ui_automation_report_20251203_182229.html
 2025-12-03 18:22:30,000 - INFO - 货号 UIAUTO20251203181704 已成功保存到 D:\Users\24324\AIdemo\UI_test\processed_commodity_codes.csv 的'新增的货号'列
 2025-12-03 18:22:30,473 - INFO - 新建货号自动化测试结束
+2025-12-05 09:40:51,597 - INFO - 开始新建货号自动化测试
+2025-12-05 09:40:54,545 - INFO - 登录配置已加载: D:\Users\24324\AIdemo\UI_test\config\login_config.yaml
+2025-12-05 09:40:54,548 - INFO - 环境配置已加载: D:\Users\24324\AIdemo\UI_test\config\environment_config.yaml
+2025-12-05 09:40:54,549 - INFO - 开始步骤: 登录系统
+2025-12-05 09:40:54,550 - INFO - 开始步骤: 登录系统
+2025-12-05 09:40:54,551 - INFO - 全局token不存在，需要重新登录
+2025-12-05 09:40:54,552 - INFO - 开始执行登录流程
+2025-12-05 09:40:54,552 - INFO - 打开登录网站: http://qixing-test.zbycorp.com:8081/home
+2025-12-05 09:40:54,553 - INFO - 第1次尝试加载页面，超时时间: 30000ms
+2025-12-05 09:40:55,059 - INFO - 登录页面加载完成，页面内容长度: 6808
+2025-12-05 09:40:57,505 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_page_loaded_20251205_094057.png
+2025-12-05 09:40:57,506 - INFO - 登录页面URL验证成功: http://idaas-test.zbycorp.com:8080/login?redirect_uri=http%3A%2F%2Fqixing-test.zbycorp.com%3A8081%2Fhome
+2025-12-05 09:40:57,506 - INFO - 查找并点击账户登录按钮
+2025-12-05 09:40:58,828 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_account_login_selected_20251205_094058.png
+2025-12-05 09:40:58,831 - INFO - 输入账户名: zhangyihao
+2025-12-05 09:40:59,002 - INFO - 输入密码
+2025-12-05 09:40:59,235 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_credentials_entered_20251205_094059.png
+2025-12-05 09:40:59,237 - INFO - 查找并点击登录按钮
+2025-12-05 09:40:59,259 - INFO - 找到登录按钮: button:has-text('登录')
+2025-12-05 09:40:59,449 - INFO - 等待登录完成，页面跳转
+2025-12-05 09:41:00,087 - WARNING - 登录后URL仍包含'login'，可能登录失败
+2025-12-05 09:41:00,088 - INFO - 当前URL: http://idaas-test.zbycorp.com:8080/login?redirect_uri=http%3A%2F%2Fqixing-test.zbycorp.com%3A8081%2Fhome
+2025-12-05 09:41:00,090 - INFO - 尝试从localStorage获取token
+2025-12-05 09:41:00,113 - INFO - 尝试从sessionStorage获取token
+2025-12-05 09:41:00,127 - INFO - 尝试从cookie获取token
+2025-12-05 09:41:00,143 - INFO - 尝试从页面请求头中获取token
+2025-12-05 09:41:00,146 - WARNING - 无法从localStorage、sessionStorage或cookie中获取token
+2025-12-05 09:41:00,147 - INFO - 开始处理公告弹出框
+2025-12-05 09:41:00,148 - INFO - 第1次检查公告弹出框
+2025-12-05 09:41:05,161 - INFO - 未发现公告弹出框或处理失败: Locator.wait_for: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("div.zby-compact-modal-title").filter(has_text="公告") to be visible
+    - waiting for" http://qixing-test.zbycorp.com:8081/home" navigation to finish...
+    - navigated to "http://qixing-test.zbycorp.com:8081/home"
+
+2025-12-05 09:41:09,484 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_complete_20251205_094105.png
+2025-12-05 09:41:09,485 - INFO - 登录流程完成
+2025-12-05 09:41:09,486 - INFO - 登录成功
+2025-12-05 09:41:09,742 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251205_094109.png
+2025-12-05 09:41:09,744 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-05 09:41:09,934 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251205_094109.png
+2025-12-05 09:41:09,935 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-05 09:41:09,936 - INFO - 开始步骤: 打开主数据菜单
+2025-12-05 09:41:09,936 - INFO - 开始步骤: 打开主数据菜单
+2025-12-05 09:41:09,968 - INFO - 找到主数据菜单: //span[contains(text(), '主数据')]
+2025-12-05 09:41:10,175 - INFO - 点击主数据菜单成功
+2025-12-05 09:41:12,367 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251205_094112.png
+2025-12-05 09:41:12,368 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-05 09:41:12,545 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251205_094112.png
+2025-12-05 09:41:12,546 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-05 09:41:12,546 - INFO - 开始步骤: 进入商品列表页面
+2025-12-05 09:41:12,547 - INFO - 开始步骤: 进入商品列表页面
+2025-12-05 09:41:12,562 - INFO - 找到商品列表链接: //span[contains(text(), '商品列表')]
+2025-12-05 09:41:12,649 - INFO - 点击商品列表链接成功
+2025-12-05 09:41:15,996 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251205_094115.png
+2025-12-05 09:41:15,997 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-05 09:41:16,140 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251205_094115.png
+2025-12-05 09:41:16,141 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-05 09:41:16,143 - INFO - 开始步骤: 点击新增按钮
+2025-12-05 09:41:16,144 - INFO - 开始步骤: 点击新增按钮
+2025-12-05 09:41:16,579 - INFO - 成功点击新增按钮，使用选择器: #rc-tabs-2-panel-commodityList > div > div.sz-app-pro-table-main-container.sz-app-pro-table-main-container-difflevels > div:nth-child(1) > div > div.sz-pro-table-tool-bar-actions > div > div:nth-child(1) > button > span
+2025-12-05 09:41:18,808 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251205_094118.png
+2025-12-05 09:41:18,809 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-05 09:41:18,937 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251205_094118.png
+2025-12-05 09:41:18,938 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-05 09:41:18,939 - INFO - 开始步骤: 填写货号CODE
+2025-12-05 09:41:18,940 - INFO - 开始步骤: 填写货号CODE
+2025-12-05 09:41:18,942 - INFO - 生成的货号: UIAUTO20251205094118
+2025-12-05 09:41:19,142 - INFO - 成功填写货号: UIAUTO20251205094118，使用选择器: //input[contains(@placeholder, '货号') and not(contains(@placeholder, '英文')) and not(contains(@placeholder, 'English'))]
+2025-12-05 09:41:19,275 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251205_094119.png
+2025-12-05 09:41:19,275 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-05 09:41:19,403 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251205_094119.png
+2025-12-05 09:41:19,404 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-05 09:41:19,405 - INFO - 开始步骤: 填写设计申请单号
+2025-12-05 09:41:19,406 - INFO - 开始步骤: 填写设计申请单号
+2025-12-05 09:41:19,407 - INFO - CSV文件路径: D:\Users\24324\AIdemo\UI_test\processed_commodity_codes.csv
+2025-12-05 09:41:19,409 - INFO - 读取到4行数据
+2025-12-05 09:41:19,410 - INFO - 检查行0: {'有sku的货号': 'UIAUTO20251126142607', '新增的货号': ''}
+2025-12-05 09:41:19,411 - INFO - 检查行1: {'有sku的货号': 'UIAUTO20251201183525', '新增的货号': ''}
+2025-12-05 09:41:19,412 - INFO - 检查行2: {'有sku的货号': 'UIAUTO20251201183738', '新增的货号': ''}
+2025-12-05 09:41:19,413 - INFO - 检查行3: {'有sku的货号': '', '新增的货号': 'UIAUTO20251203181704'}
+2025-12-05 09:41:19,414 - INFO - 找到设计申请单号: UIAUTO20251203181704，行索引: 3
+2025-12-05 09:41:19,415 - INFO - 从CSV文件中获取的设计申请单号: UIAUTO20251203181704
+2025-12-05 09:41:37,932 - INFO - 成功填写设计申请单号: UIAUTO20251203181704，使用选择器: //*[contains(text(), '设计申请单号')]/following::input[1]
+2025-12-05 09:41:37,936 - INFO - 已删除使用过的设计申请单号: UIAUTO20251203181704
+2025-12-05 09:41:38,323 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251205_094137.png
+2025-12-05 09:41:38,324 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-05 09:41:38,662 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251205_094138.png
+2025-12-05 09:41:38,664 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-05 09:41:38,664 - INFO - 开始步骤: 选择事业部
+2025-12-05 09:41:38,665 - INFO - 开始步骤: 选择事业部
+2025-12-05 09:41:46,036 - INFO - 点击事业部下拉框，使用选择器: //*[contains(@id, 'business') or contains(@id, 'unit') or contains(@id, '事业部')]
+2025-12-05 09:42:01,887 - INFO - 结束步骤: 选择事业部, 状态: failed
+2025-12-05 09:42:01,895 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:01,896 - INFO - 结束步骤: 选择事业部, 状态: success
+2025-12-05 09:42:01,896 - INFO - 开始步骤: 选择销售平台
+2025-12-05 09:42:01,898 - INFO - 开始步骤: 选择销售平台
+2025-12-05 09:42:01,913 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:01,915 - INFO - 结束步骤: 选择销售平台, 状态: failed
+2025-12-05 09:42:01,921 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:01,922 - INFO - 结束步骤: 选择销售平台, 状态: success
+2025-12-05 09:42:01,923 - INFO - 开始步骤: 选择亚马逊分类
+2025-12-05 09:42:01,924 - INFO - 开始步骤: 选择亚马逊分类
+2025-12-05 09:42:01,935 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:01,936 - INFO - 结束步骤: 选择亚马逊分类, 状态: failed
+2025-12-05 09:42:01,944 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:01,945 - INFO - 结束步骤: 选择亚马逊分类, 状态: success
+2025-12-05 09:42:01,946 - INFO - 开始步骤: 选择商品分类
+2025-12-05 09:42:01,948 - INFO - 开始步骤: 选择商品分类
+2025-12-05 09:42:01,948 - INFO - 尝试使用用户提供的精确XPath定位商品分类输入框...
+2025-12-05 09:42:01,963 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:01,964 - INFO - 结束步骤: 选择商品分类, 状态: failed
+2025-12-05 09:42:01,972 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:01,973 - INFO - 结束步骤: 选择商品分类, 状态: success
+2025-12-05 09:42:01,974 - INFO - 开始步骤: 选择供应链分类
+2025-12-05 09:42:01,975 - INFO - 开始步骤: 选择供应链分类
+2025-12-05 09:42:01,975 - INFO - 使用playwright可靠定位方式选择供应链分类...
+2025-12-05 09:42:01,976 - INFO - 点击供应链分类combobox
+2025-12-05 09:42:01,983 - ERROR - 选择供应链分类过程中发生错误: Locator.click: Target page, context or browser has been closed
+2025-12-05 09:42:01,992 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:01,993 - INFO - 结束步骤: 选择供应链分类, 状态: failed
+2025-12-05 09:42:01,999 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:02,000 - INFO - 结束步骤: 选择供应链分类, 状态: success
+2025-12-05 09:42:02,000 - INFO - 开始步骤: 选择品牌
+2025-12-05 09:42:02,001 - INFO - 开始步骤: 选择品牌
+2025-12-05 09:42:02,016 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:02,017 - INFO - 结束步骤: 选择品牌, 状态: failed
+2025-12-05 09:42:02,022 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:02,022 - INFO - 结束步骤: 选择品牌, 状态: success
+2025-12-05 09:42:02,023 - INFO - 开始步骤: 选择品牌线类型
+2025-12-05 09:42:02,024 - INFO - 开始步骤: 选择品牌线类型
+2025-12-05 09:42:02,034 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:02,034 - INFO - 结束步骤: 选择品牌线类型, 状态: failed
+2025-12-05 09:42:02,043 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:02,044 - INFO - 结束步骤: 选择品牌线类型, 状态: success
+2025-12-05 09:42:02,045 - INFO - 开始步骤: 上传主图
+2025-12-05 09:42:02,046 - INFO - 开始步骤: 上传主图
+2025-12-05 09:42:02,055 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:02,056 - INFO - 结束步骤: 上传主图, 状态: failed
+2025-12-05 09:42:02,062 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:02,063 - INFO - 结束步骤: 上传主图, 状态: success
+2025-12-05 09:42:02,064 - INFO - 开始步骤: 保存基础信息
+2025-12-05 09:42:02,065 - INFO - 开始步骤: 保存基础信息
+2025-12-05 09:42:02,076 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:02,077 - INFO - 结束步骤: 保存基础信息, 状态: failed
+2025-12-05 09:42:02,083 - ERROR - 截图失败: Page.screenshot: Target page, context or browser has been closed
+2025-12-05 09:42:02,084 - INFO - 结束步骤: 保存基础信息, 状态: success
+2025-12-05 09:42:02,089 - INFO - HTML报告已生成: D:\Users\24324\AIdemo\UI_test\report\ui_automation_report_20251205_094202.html
+2025-12-05 09:42:02,092 - INFO - 货号 UIAUTO20251205094118 已成功保存到 D:\Users\24324\AIdemo\UI_test\processed_commodity_codes.csv 的'新增的货号'列
+2025-12-05 09:42:03,093 - INFO - 新建货号自动化测试结束
+2025-12-05 16:58:17,105 - INFO - 开始新建货号自动化测试
+2025-12-05 16:58:19,132 - INFO - 登录配置已加载: D:\Users\24324\AIdemo\UI_test\config\login_config.yaml
+2025-12-05 16:58:19,138 - INFO - 环境配置已加载: D:\Users\24324\AIdemo\UI_test\config\environment_config.yaml
+2025-12-05 16:58:19,142 - INFO - 开始步骤: 登录系统
+2025-12-05 16:58:19,149 - INFO - 开始步骤: 登录系统
+2025-12-05 16:58:19,158 - INFO - 全局token不存在，需要重新登录
+2025-12-05 16:58:19,168 - INFO - 开始执行登录流程
+2025-12-05 16:58:19,175 - INFO - 打开登录网站: http://qixing-test.zbycorp.com:8081/home
+2025-12-05 16:58:19,186 - INFO - 第1次尝试加载页面，超时时间: 30000ms
+2025-12-05 16:58:19,610 - INFO - 登录页面加载完成，页面内容长度: 6808
+2025-12-05 16:58:21,729 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_page_loaded_20251205_165821.png
+2025-12-05 16:58:21,729 - INFO - 登录页面URL验证成功: http://idaas-test.zbycorp.com:8080/login?redirect_uri=http%3A%2F%2Fqixing-test.zbycorp.com%3A8081%2Fhome
+2025-12-05 16:58:21,729 - INFO - 查找并点击账户登录按钮
+2025-12-05 16:58:22,862 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_account_login_selected_20251205_165822.png
+2025-12-05 16:58:22,863 - INFO - 输入账户名: luowenzhuo
+2025-12-05 16:58:22,917 - INFO - 输入密码
+2025-12-05 16:58:23,017 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_credentials_entered_20251205_165822.png
+2025-12-05 16:58:23,018 - INFO - 查找并点击登录按钮
+2025-12-05 16:58:23,024 - INFO - 找到登录按钮: button:has-text('登录')
+2025-12-05 16:58:24,655 - INFO - 等待登录完成，页面跳转
+2025-12-05 16:58:27,545 - INFO - 登录成功，页面已跳转到: http://qixing-test.zbycorp.com:8081/home
+2025-12-05 16:58:27,546 - INFO - 尝试从localStorage获取token
+2025-12-05 16:58:28,193 - INFO - 尝试从sessionStorage获取token
+2025-12-05 16:58:28,267 - INFO - 尝试从cookie获取token
+2025-12-05 16:58:28,678 - INFO - 尝试从页面请求头中获取token
+2025-12-05 16:58:28,697 - WARNING - 无法从localStorage、sessionStorage或cookie中获取token
+2025-12-05 16:58:28,698 - INFO - 开始处理公告弹出框
+2025-12-05 16:58:28,699 - INFO - 第1次检查公告弹出框
+2025-12-05 16:58:33,724 - INFO - 未发现公告弹出框或处理失败: Locator.wait_for: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("div.zby-compact-modal-title").filter(has_text="公告") to be visible
+
+2025-12-05 16:58:33,892 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_login_complete_20251205_165833.png
+2025-12-05 16:58:33,893 - INFO - 登录流程完成
+2025-12-05 16:58:33,893 - INFO - 登录成功
+2025-12-05 16:58:33,962 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251205_165833.png
+2025-12-05 16:58:33,963 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-05 16:58:34,060 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_登录系统_20251205_165833.png
+2025-12-05 16:58:34,060 - INFO - 结束步骤: 登录系统, 状态: success
+2025-12-05 16:58:34,061 - INFO - 开始步骤: 打开主数据菜单
+2025-12-05 16:58:34,062 - INFO - 开始步骤: 打开主数据菜单
+2025-12-05 16:58:34,070 - INFO - 找到主数据菜单: //span[contains(text(), '主数据')]
+2025-12-05 16:58:34,168 - INFO - 点击主数据菜单成功
+2025-12-05 16:58:36,272 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251205_165836.png
+2025-12-05 16:58:36,273 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-05 16:58:36,350 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_打开主数据菜单_20251205_165836.png
+2025-12-05 16:58:36,350 - INFO - 结束步骤: 打开主数据菜单, 状态: success
+2025-12-05 16:58:36,350 - INFO - 开始步骤: 进入商品列表页面
+2025-12-05 16:58:36,351 - INFO - 开始步骤: 进入商品列表页面
+2025-12-05 16:58:36,357 - INFO - 找到商品列表链接: //span[contains(text(), '商品列表')]
+2025-12-05 16:58:36,417 - INFO - 点击商品列表链接成功
+2025-12-05 16:58:39,558 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251205_165839.png
+2025-12-05 16:58:39,580 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-05 16:58:39,646 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_进入商品列表页面_20251205_165839.png
+2025-12-05 16:58:39,648 - INFO - 结束步骤: 进入商品列表页面, 状态: success
+2025-12-05 16:58:39,648 - INFO - 开始步骤: 点击新增按钮
+2025-12-05 16:58:39,648 - INFO - 开始步骤: 点击新增按钮
+2025-12-05 16:58:39,960 - INFO - 成功点击新增按钮，使用选择器: #rc-tabs-2-panel-commodityList > div > div.sz-app-pro-table-main-container.sz-app-pro-table-main-container-difflevels > div:nth-child(1) > div > div.sz-pro-table-tool-bar-actions > div > div:nth-child(1) > button > span
+2025-12-05 16:58:42,085 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251205_165841.png
+2025-12-05 16:58:42,085 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-05 16:58:42,151 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_点击新增按钮_20251205_165842.png
+2025-12-05 16:58:42,151 - INFO - 结束步骤: 点击新增按钮, 状态: success
+2025-12-05 16:58:42,151 - INFO - 开始步骤: 填写货号CODE
+2025-12-05 16:58:42,151 - INFO - 开始步骤: 填写货号CODE
+2025-12-05 16:58:42,152 - INFO - 生成的货号: UIAUTO20251205165842
+2025-12-05 16:58:42,221 - INFO - 成功填写货号: UIAUTO20251205165842，使用选择器: //input[contains(@placeholder, '货号') and not(contains(@placeholder, '英文')) and not(contains(@placeholder, 'English'))]
+2025-12-05 16:58:42,299 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251205_165842.png
+2025-12-05 16:58:42,300 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-05 16:58:42,391 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写货号CODE_20251205_165842.png
+2025-12-05 16:58:42,392 - INFO - 结束步骤: 填写货号CODE, 状态: success
+2025-12-05 16:58:42,392 - INFO - 开始步骤: 填写设计申请单号
+2025-12-05 16:58:42,392 - INFO - 开始步骤: 填写设计申请单号
+2025-12-05 16:58:42,392 - INFO - CSV文件路径: D:\Users\24324\AIdemo\UI_test\data\processed_commodity_codes.csv
+2025-12-05 16:58:42,392 - INFO - 读取到4行数据
+2025-12-05 16:58:42,393 - INFO - 检查行0: {'有sku的货号': 'UIAUTO20251126142607', '新增的货号': ''}
+2025-12-05 16:58:42,393 - INFO - 检查行1: {'有sku的货号': 'UIAUTO20251201183525', '新增的货号': ''}
+2025-12-05 16:58:42,393 - INFO - 检查行2: {'有sku的货号': 'UIAUTO20251201183738', '新增的货号': ''}
+2025-12-05 16:58:42,393 - INFO - 检查行3: {'有sku的货号': '', '新增的货号': 'UIAUTO20251205094118'}
+2025-12-05 16:58:42,393 - INFO - 找到设计申请单号: UIAUTO20251205094118，行索引: 3
+2025-12-05 16:58:42,394 - INFO - 从CSV文件中获取的设计申请单号: UIAUTO20251205094118
+2025-12-05 16:59:00,614 - INFO - 成功填写设计申请单号: UIAUTO20251205094118，使用选择器: //*[contains(text(), '设计申请单号')]/following::input[1]
+2025-12-05 16:59:00,616 - INFO - 已删除使用过的设计申请单号: UIAUTO20251205094118
+2025-12-05 16:59:00,703 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251205_165900.png
+2025-12-05 16:59:00,704 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-05 16:59:00,768 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_填写设计申请单号_20251205_165900.png
+2025-12-05 16:59:00,769 - INFO - 结束步骤: 填写设计申请单号, 状态: success
+2025-12-05 16:59:00,770 - INFO - 开始步骤: 选择事业部
+2025-12-05 16:59:00,770 - INFO - 开始步骤: 选择事业部
+2025-12-05 16:59:07,903 - INFO - 点击事业部下拉框，使用选择器: //*[contains(@id, 'business') or contains(@id, 'unit') or contains(@id, '事业部')]
+2025-12-05 16:59:25,043 - INFO - 选择吾在行，使用选择器: //div[contains(text(), '吾在行')]
+2025-12-05 16:59:28,524 - INFO - 未发现二级事业部字段，跳过此步骤
+2025-12-05 16:59:28,760 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择事业部_20251205_165928.png
+2025-12-05 16:59:28,761 - INFO - 结束步骤: 选择事业部, 状态: success
+2025-12-05 16:59:28,932 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择事业部_20251205_165928.png
+2025-12-05 16:59:28,932 - INFO - 结束步骤: 选择事业部, 状态: success
+2025-12-05 16:59:28,933 - INFO - 开始步骤: 选择销售平台
+2025-12-05 16:59:28,933 - INFO - 开始步骤: 选择销售平台
+2025-12-05 16:59:36,572 - INFO - 点击销售平台下拉框，使用选择器: //*[contains(@id, 'sales') or contains(@id, 'platform') or contains(@id, '销售')]
+2025-12-05 16:59:55,723 - INFO - 选择亚马逊，使用选择器: //*[contains(text(), '亚马逊') and contains(@class, 'option')]
+2025-12-05 16:59:55,880 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_20251205_165955.png
+2025-12-05 16:59:55,880 - INFO - 结束步骤: 选择销售平台, 状态: success
+2025-12-05 16:59:55,994 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择销售平台_20251205_165955.png
+2025-12-05 16:59:55,995 - INFO - 结束步骤: 选择销售平台, 状态: success
+2025-12-05 16:59:55,995 - INFO - 开始步骤: 选择亚马逊分类
+2025-12-05 16:59:55,996 - INFO - 开始步骤: 选择亚马逊分类
+2025-12-05 16:59:58,006 - INFO - 尝试使用JavaScript直接定位亚马逊分类下拉框...
+2025-12-05 16:59:58,018 - INFO - 通过JavaScript找到亚马逊分类元素: {'found': True, 'tagName': 'DIV', 'className': 'zby-compact-col zby-compact-form-item-control', 'innerHTML': '<div class="zby-compact-form-item-control-input"><div class="zby-compact-form-item-control-input-content"><div class="zby-compact-select zby-compact-cascader zby-compact-select-in-form-item zby-app-cascader-tag-nowrap zby-compact-select-single zby-compact-select-allow-clear zby-compact-select-show-arrow zby-compact-select-show-search" aria-required="true" style="width: 100%;"><div class="zby-compact-select-selector"><span class="zby-compact-select-selection-search"><input type="search" id="basic_classification" autocomplete="off" class="zby-compact-select-selection-search-input" role="combobox" aria-haspopup="listbox" aria-owns="basic_classification_list" aria-autocomplete="list" aria-controls="basic_classification_list" aria-required="true" value="" style=""></span><span class="zby-compact-select-selection-placeholder">亚马逊分类</span></div><span class="zby-compact-select-arrow" unselectable="on" aria-hidden="true" style="user-select: none;"><span role="img" aria-label="down" class="anticon anticon-down zby-compact-select-suffix"><svg viewBox="64 64 896 896" focusable="false" data-icon="down" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"></path></svg></span></span></div></div></div>', 'outerHTML': '<div class="zby-compact-col zby-compact-form-item-control" style="flex-basis: calc(80% - 100px);"><div class="zby-compact-form-item-control-input"><div class="zby-compact-form-item-control-input-content"><div class="zby-compact-select zby-compact-cascader zby-compact-select-in-form-item zby-app-cascader-tag-nowrap zby-compact-select-single zby-compact-select-allow-clear zby-compact-select-show-arrow zby-compact-select-show-search" aria-required="true" style="width: 100%;"><div class="zby-compact-select-selector"><span class="zby-compact-select-selection-search"><input type="search" id="basic_classification" autocomplete="off" class="zby-compact-select-selection-search-input" role="combobox" aria-haspopup="listbox" aria-owns="basic_classification_list" aria-autocomplete="list" aria-controls="basic_classification_list" aria-required="true" value="" style=""></span><span class="zby-compact-select-selection-placeholder">亚马逊分类</span></div><span class="zby-compact-select-arrow" unselectable="on" aria-hidden="true" style="user-select: none;"><span role="img" aria-label="down" class="anticon anticon-down zby-compact-select-suffix"><svg viewBox="64 64 896 896" focusable="false" data-icon="down" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"></path></svg></span></span></div></div></div></div>', 'children': [{'tagName': 'DIV', 'className': 'zby-compact-form-item-control-input', 'innerHTML': '<div class="zby-compact-form-item-control-input-content"><div class="zby-compact-select zby-compact-cascader zby-compact-select-in-form-item zby-app-cascader-tag-nowrap zby-compact-select-single zby-compact-select-allow-clear zby-compact-select-show-arrow zby-compact-select-show-search" aria-required="true" style="width: 100%;"><div class="zby-compact-select-selector"><span class="zby-compact-select-selection-search"><input type="search" id="basic_classification" autocomplete="off" class="zby-compact-select-selection-search-input" role="combobox" aria-haspopup="listbox" aria-owns="basic_classification_list" aria-autocomplete="list" aria-controls="basic_classification_list" aria-required="true" value="" style=""></span><span class="zby-compact-select-selection-placeholder">亚马逊分类</span></div><span class="zby-compact-select-arrow" unselectable="on" aria-hidden="true" style="user-select: none;"><span role="img" aria-label="down" class="anticon anticon-down zby-compact-select-suffix"><svg viewBox="64 64 896 896" focusable="false" data-icon="down" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"></path></svg></span></span></div></div>'}]}
+2025-12-05 16:59:58,030 - INFO - 未找到内部下拉框元素，尝试直接点击容器...
+2025-12-05 17:00:01,055 - INFO - 开始选择亚马逊分类的多级联动选项...
+2025-12-05 17:01:01,538 - WARNING - 未找到一级分类选项: Clothing, Shoes & Jewelry
+2025-12-05 17:01:01,538 - WARNING - 第一级分类选择失败
+2025-12-05 17:01:01,539 - INFO - JavaScript定位失败，尝试传统选择器方法...
+2025-12-05 17:01:01,539 - INFO - === 开始详细调试亚马逊分类定位 ===
+2025-12-05 17:01:01,548 - INFO - 找到 5 个包含'亚马逊分类'文本的元素
+2025-12-05 17:01:01,551 - INFO - 元素 0: {'tagName': 'TH', 'className': 'sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable', 'textContent': '亚马逊分类', 'innerText': '亚马逊分类', 'parentHTML': '<tr><th class="sz-compact-table-cell sz-compact-table-selection-column sz-compact-table-cell-fix-left sz-compact-table-cell-fix-left-last react-resizable" scope="col" style="position: relative; left: 0px; user-select: auto; background-clip: padding-box;"><div class="sz-compact-table-selection"><label class="sz-compact-checkbox-wrapper css-tk8sh9"><span class="sz-compact-checkbox ant-wave-target css-tk8sh9"><input aria-label="Select all" class="sz-compact-checkbox-input" type="checkbox" style=""><span class="sz-compact-checkbox-inner"></span></span></label></div><span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="商品信息" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">商品信息<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="货号英文名称" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">货号英文名称<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="货号" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">货号<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="商品分类" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">商品分类<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="亚马逊分类" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">亚马逊分类<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="预估价" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">预估价<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="创建时间" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">创建时间<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="节日款" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">节日款<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="产品标签" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">产品标签<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="品牌" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">品牌<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="品牌线类型" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">品牌线类型<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="包装尺码" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">包装尺码<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="压缩规格" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">压缩规格<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="包装备注" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">包装备注<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="状态" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">状态<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th><th class="sz-compact-table-cell sz-compact-table-cell-fix-right sz-compact-table-cell-fix-right-first sz-compact-table-cell-ellipsis react-resizable" title="操作" scope="col" style="position: relative; right: 0px; text-align: left; user-select: auto; background-clip: padding-box;"><span class="sz-compact-table-cell-content">操作</span><span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th></tr>', 'nextSiblingHTML': '<th class="sz-compact-table-cell sz-compact-table-cell-ellipsis react-resizable" title="预估价" scope="col" style="user-select: auto; position: relative; background-clip: padding-box;">预估价<span style="position: absolute; right: -5px; bottom: 0px; z-index: 0; width: 10px; height: 100%; cursor: col-resize; transform: translateX(0px);"></span></th>'}
+2025-12-05 17:01:01,553 - INFO - 找到精确匹配的亚马逊分类标签元素
+2025-12-05 17:01:01,573 - INFO - 通过相邻选择器找到亚马逊分类下拉框: //*[text()='亚马逊分类']/ancestor::div[contains(@class, 'form-item')][1]//input
+2025-12-05 17:01:04,624 - INFO - 开始选择亚马逊分类的多级联动选项...
+2025-12-05 17:01:24,803 - INFO - 找到一级分类选项: Clothing, Shoes & Jewelry，使用选择器: //div[contains(@class, 'select-dropdown')]//*[text()='Clothing, Shoes & Jewelry']
+2025-12-05 17:01:25,919 - INFO - 成功选择一级分类: Clothing, Shoes & Jewelry
+2025-12-05 17:01:48,294 - INFO - 找到二级分类选项: Baby，使用选择器: //div[contains(@class, 'select-dropdown')]//*[text()='Baby']
+2025-12-05 17:01:49,740 - INFO - 成功选择二级分类: Baby
+2025-12-05 17:02:12,117 - INFO - 找到三级分类选项: Baby Boys，使用选择器: //div[contains(@class, 'select-dropdown')]//*[text()='Baby Boys']
+2025-12-05 17:02:13,457 - INFO - 成功选择三级分类: Baby Boys
+2025-12-05 17:02:35,554 - INFO - 找到四级分类选项: Clothing，使用选择器: //div[contains(@class, 'select-dropdown')]//*[text()='Clothing']
+2025-12-05 17:02:36,783 - INFO - 成功选择四级分类: Clothing
+2025-12-05 17:02:58,939 - INFO - 找到五级分类选项: Bodysuits，使用选择器: //div[contains(@class, 'select-dropdown')]//*[text()='Bodysuits']
+2025-12-05 17:03:00,183 - INFO - 成功选择五级分类: Bodysuits
+2025-12-05 17:03:00,292 - INFO - 成功选择所有亚马逊分类级别
+2025-12-05 17:03:00,715 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择亚马逊分类_20251205_170300.png
+2025-12-05 17:03:00,724 - INFO - 结束步骤: 选择亚马逊分类, 状态: success
+2025-12-05 17:03:00,944 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择亚马逊分类_20251205_170300.png
+2025-12-05 17:03:00,962 - INFO - 结束步骤: 选择亚马逊分类, 状态: success
+2025-12-05 17:03:00,968 - INFO - 开始步骤: 选择商品分类
+2025-12-05 17:03:00,973 - INFO - 开始步骤: 选择商品分类
+2025-12-05 17:03:00,981 - INFO - 尝试使用用户提供的精确XPath定位商品分类输入框...
+2025-12-05 17:03:01,019 - INFO - 成功找到商品分类输入框，准备点击...
+2025-12-05 17:03:01,118 - INFO - 点击商品分类输入框
+2025-12-05 17:03:04,141 - INFO - 商品分类下拉框已出现
+2025-12-05 17:03:04,255 - INFO - 成功点击一级分类: 连体衣
+2025-12-05 17:03:06,366 - INFO - 成功点击二级分类: 服装
+2025-12-05 17:03:08,533 - INFO - 成功点击三级分类: 婴童
+2025-12-05 17:03:10,802 - INFO - 成功点击四级分类: 婴儿连体衣
+2025-12-05 17:03:11,126 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择商品分类_20251205_170310.png
+2025-12-05 17:03:11,127 - INFO - 结束步骤: 选择商品分类, 状态: success
+2025-12-05 17:03:11,333 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择商品分类_20251205_170311.png
+2025-12-05 17:03:11,333 - INFO - 结束步骤: 选择商品分类, 状态: success
+2025-12-05 17:03:11,334 - INFO - 开始步骤: 选择供应链分类
+2025-12-05 17:03:11,335 - INFO - 开始步骤: 选择供应链分类
+2025-12-05 17:03:11,335 - INFO - 使用playwright可靠定位方式选择供应链分类...
+2025-12-05 17:03:11,336 - INFO - 点击供应链分类combobox
+2025-12-05 17:03:13,540 - INFO - 点击一级分类：时装
+2025-12-05 17:03:15,692 - INFO - 点击二级分类：女童
+2025-12-05 17:03:17,166 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择供应链分类_20251205_170316.png
+2025-12-05 17:03:17,168 - INFO - 结束步骤: 选择供应链分类, 状态: success
+2025-12-05 17:03:17,368 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择供应链分类_20251205_170317.png
+2025-12-05 17:03:17,381 - INFO - 结束步骤: 选择供应链分类, 状态: success
+2025-12-05 17:03:17,382 - INFO - 开始步骤: 选择品牌
+2025-12-05 17:03:17,386 - INFO - 开始步骤: 选择品牌
+2025-12-05 17:03:29,809 - INFO - 点击品牌下拉框，使用选择器: //input[@id='basic_brandId']
+2025-12-05 17:03:33,165 - INFO - 选择品牌：亚马逊001，使用选择器: //div[2]/div[starts-with(normalize-space(.), '亚马逊001')][contains(@class, 'zby-compact-select-item-option-content')]
+2025-12-05 17:03:33,477 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择品牌_20251205_170333.png
+2025-12-05 17:03:33,482 - INFO - 结束步骤: 选择品牌, 状态: success
+2025-12-05 17:03:33,735 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择品牌_20251205_170333.png
+2025-12-05 17:03:33,737 - INFO - 结束步骤: 选择品牌, 状态: success
+2025-12-05 17:03:33,742 - INFO - 开始步骤: 选择品牌线类型
+2025-12-05 17:03:33,743 - INFO - 开始步骤: 选择品牌线类型
+2025-12-05 17:03:41,032 - INFO - 点击品牌线类型下拉框，使用选择器: //*[contains(@id, 'brand') or contains(@id, '品牌') or contains(@id, 'line')]
+2025-12-05 17:03:59,350 - INFO - 选择标品品牌线，使用选择器: //*[contains(text(), '标品品牌线') and contains(@class, 'option')]
+2025-12-05 17:03:59,830 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择品牌线类型_20251205_170359.png
+2025-12-05 17:03:59,851 - INFO - 结束步骤: 选择品牌线类型, 状态: success
+2025-12-05 17:04:00,093 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_选择品牌线类型_20251205_170359.png
+2025-12-05 17:04:00,095 - INFO - 结束步骤: 选择品牌线类型, 状态: success
+2025-12-05 17:04:00,100 - INFO - 开始步骤: 上传主图
+2025-12-05 17:04:00,102 - INFO - 开始步骤: 上传主图
+2025-12-05 17:04:02,215 - INFO - 成功上传主图，使用选择器: //input[@type='file']
+2025-12-05 17:04:02,216 - INFO - 上传的图片路径: D:\下载\AUTOUI.png
+2025-12-05 17:04:07,607 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_上传主图_20251205_170407.png
+2025-12-05 17:04:07,617 - INFO - 结束步骤: 上传主图, 状态: success
+2025-12-05 17:04:07,933 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_上传主图_20251205_170407.png
+2025-12-05 17:04:07,951 - INFO - 结束步骤: 上传主图, 状态: success
+2025-12-05 17:04:07,955 - INFO - 开始步骤: 保存基础信息
+2025-12-05 17:04:07,958 - INFO - 开始步骤: 保存基础信息
+2025-12-05 17:04:08,245 - INFO - 成功点击基础信息的保存按钮，使用选择器: //*[@id='create-undefinedbasic-info']/div/div/div[1]/button/span
+2025-12-05 17:04:13,784 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_保存基础信息_20251205_170413.png
+2025-12-05 17:04:13,793 - INFO - 结束步骤: 保存基础信息, 状态: success
+2025-12-05 17:04:14,463 - INFO - 截图已保存: D:\Users\24324\AIdemo\UI_test\screenshots\step_保存基础信息_20251205_170413.png
+2025-12-05 17:04:14,465 - INFO - 结束步骤: 保存基础信息, 状态: success
+2025-12-05 17:04:14,655 - INFO - HTML报告已生成: D:\Users\24324\AIdemo\UI_test\report\ui_automation_report_20251205_170414.html
+2025-12-05 17:04:14,657 - INFO - 货号 UIAUTO20251205165842 已成功保存到 D:\Users\24324\AIdemo\UI_test\data\processed_commodity_codes.csv 的'新增的货号'列
+2025-12-05 17:04:16,810 - INFO - 新建货号自动化测试结束

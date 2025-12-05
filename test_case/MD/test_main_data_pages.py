@@ -1,8 +1,10 @@
 import os
 import sys
 import logging
+import multiprocessing
 from playwright.sync_api import sync_playwright
 from datetime import datetime, timedelta
+from multiprocessing import Manager
 
 # 添加项目根目录到Python路径
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -34,39 +36,163 @@ logger.propagate = False
 from page.MD.commodity_page import CommodityPage
 from page.MD.sku_skc_page import SkuSkcPage
 
-class TestMainDataPages:
-    def setup_method(self):
-        """测试初始化"""
-        logger.info("开始主数据页面测试")
+def run_browser_test(menu_items_chunk, process_id, return_dict):
+    """单个浏览器进程执行的测试逻辑"""
+    logger.info(f"进程 {process_id} 开始执行测试，负责 {len(menu_items_chunk)} 个菜单项")
+    
+    # 初始化实例变量
+    playwright = None
+    browser = None
+    page = None
+    commodity_page = None
+    sku_skc_page = None
+    
+    try:
+        # 创建Playwright浏览器实例
+        playwright = sync_playwright().start()
+        browser = playwright.chromium.launch(headless=False)
+        page = browser.new_page()
         
-        # 初始化实例变量
+        # 初始化页面对象
+        commodity_page = CommodityPage(page)
+        sku_skc_page = SkuSkcPage(page)
+        
+        # 初始化管理器
+        commodity_page._init_managers()
+        sku_skc_page._init_managers()
+        
+        # 登录系统
+        logger.info(f"进程 {process_id} 登录系统")
+        login_success = commodity_page.login()
+        if not login_success:
+            logger.error(f"进程 {process_id} 登录失败")
+            return_dict[process_id] = {
+                'test_steps': [],
+                'screenshots': [],
+                'success': False
+            }
+            return
+        
+        # 打开主数据菜单
+        logger.info(f"进程 {process_id} 打开主数据菜单")
+        menu_success = commodity_page.open_main_data_menu()
+        if not menu_success:
+            logger.error(f"进程 {process_id} 打开主数据菜单失败")
+            return_dict[process_id] = {
+                'test_steps': [],
+                'screenshots': [],
+                'success': False
+            }
+            return
+        
+        page.wait_for_timeout(3000)  # 等待菜单完全展开
+        
+        # 创建测试处理器实例
+        test_handler = TestMainDataPages()
+        test_handler.page = page
+        test_handler.commodity_page = commodity_page
+        test_handler.sku_skc_page = sku_skc_page
+        
+        # 执行分配的菜单项测试
+        for i, menu_item_text in enumerate(menu_items_chunk):
+            try:
+                logger.info(f"进程 {process_id} 测试菜单项 {i+1}/{len(menu_items_chunk)}: {menu_item_text}")
+                
+                # 查找菜单项元素
+                # 重新获取所有链接元素，确保菜单项可见
+                link_elements = page.get_by_role("link").all()
+                menu_element = None
+                
+                for element in link_elements:
+                    if element.is_visible():
+                        text = element.text_content().strip()
+                        if text == menu_item_text:
+                            menu_element = element
+                            break
+                
+                if not menu_element:
+                    # 尝试查找可点击元素
+                    clickable_elements = page.get_by_role("button").all() + page.locator("*[class*='menu-item']").all()
+                    for element in clickable_elements:
+                        if element.is_visible():
+                            text = element.text_content().strip()
+                            if text == menu_item_text:
+                                menu_element = element
+                                break
+                
+                if not menu_element:
+                    logger.error(f"进程 {process_id} 未找到菜单项: {menu_item_text}")
+                    # 记录失败步骤
+                    commodity_page.start_step(f"查找菜单项 {menu_item_text}")
+                    commodity_page.end_step(f"查找菜单项 {menu_item_text}", "failed", f"未找到菜单项: {menu_item_text}")
+                    continue
+                
+                # 进入子菜单页面
+                step_name = f"进入{menu_item_text}页面"
+                commodity_page.start_step(step_name)
+                menu_element.click()
+                page.wait_for_timeout(3000)  # 等待页面加载
+                commodity_page.take_screenshot(step_name)
+                commodity_page.end_step(step_name, "success")
+                
+                # 处理时间选择器
+                step_name = f"处理{menu_item_text}时间选择器"
+                commodity_page.start_step(step_name)
+                has_date_picker = test_handler.handle_date_picker(commodity_page)
+                commodity_page.take_screenshot(step_name)
+                commodity_page.end_step(step_name, "success")
+                
+                # 执行查询
+                step_name = f"执行{menu_item_text}查询"
+                commodity_page.start_step(step_name)
+                search_success = commodity_page.execute_search()
+                commodity_page.take_screenshot(step_name)
+                commodity_page.end_step(step_name, "success" if search_success else "failed")
+                
+                # 重新打开主数据菜单，准备下一个测试
+                step_name = "返回主数据菜单"
+                commodity_page.start_step(step_name)
+                commodity_page.open_main_data_menu()
+                page.wait_for_timeout(2000)
+                commodity_page.take_screenshot(step_name)
+                commodity_page.end_step(step_name, "success")
+                
+            except Exception as e:
+                logger.error(f"进程 {process_id} 测试菜单项 {menu_item_text} 失败: {str(e)}")
+                # 记录异常步骤
+                step_name = f"{menu_item_text}测试异常"
+                commodity_page.start_step(step_name)
+                commodity_page.take_screenshot(f"{menu_item_text}_error")
+                commodity_page.end_step(step_name, "failed", f"测试异常: {str(e)}")
+                continue
+    
+    finally:
+        # 收集测试结果
+        test_results = {
+            'test_steps': commodity_page.test_steps if 'commodity_page' in locals() and commodity_page else [],
+            'screenshots': commodity_page.screenshot_manager.get_screenshots() if 'commodity_page' in locals() and commodity_page else [],
+            'success': all(step['status'] == 'success' for step in commodity_page.test_steps) if 'commodity_page' in locals() and commodity_page else False
+        }
+        
+        # 将结果存入共享字典
+        return_dict[process_id] = test_results
+        
+        # 清理资源
+        if browser:
+            browser.close()
+        if playwright:
+            playwright.stop()
+        
+        logger.info(f"进程 {process_id} 测试结束")
+
+class TestMainDataPages:
+    def __init__(self):
+        """初始化测试处理器"""
         self.playwright = None
         self.browser = None
         self.page = None
         self.commodity_page = None
         self.sku_skc_page = None
-        
-        # 创建Playwright浏览器实例
-        self.playwright = sync_playwright().start()
-        self.browser = self.playwright.chromium.launch(headless=False)
-        self.page = self.browser.new_page()
-        
-        # 初始化页面对象
-        self.commodity_page = CommodityPage(self.page)
-        self.sku_skc_page = SkuSkcPage(self.page)
-        
-        # 初始化管理器
-        self.commodity_page._init_managers()
-        self.sku_skc_page._init_managers()
-    
-    def teardown_method(self):
-        """测试清理"""
-        if self.browser:
-            self.browser.close()
-        if self.playwright:
-            self.playwright.stop()
-        
-        logger.info("主数据页面测试结束")
     
     def handle_date_picker(self, page_object):
         """处理时间选择器，使用精确的Playwright定位方式"""
@@ -190,115 +316,157 @@ class TestMainDataPages:
             logger.error(f"获取主数据子菜单项失败: {str(e)}")
             return []
     
-    def test_main_data_pages_workflow(self):
-        """测试主数据菜单下的所有页面"""
+    def get_all_main_data_menu_items(self):
+        """获取所有主数据菜单项文本列表"""
+        # 初始化实例变量
+        playwright = None
+        browser = None
+        page = None
+        commodity_page = None
+        sku_skc_page = None
+        
         try:
-            # 步骤1: 登录系统
-            logger.info("步骤1: 登录系统")
-            self.commodity_page.start_step("登录系统")
-            login_success = self.commodity_page.login()
-            assert login_success, "登录失败"
-            self.commodity_page.take_screenshot("登录系统")
-            self.commodity_page.end_step("登录系统", "success")
+            # 创建Playwright浏览器实例
+            playwright = sync_playwright().start()
+            browser = playwright.chromium.launch(headless=False)
+            page = browser.new_page()
             
-            # 步骤2: 打开主数据菜单
-            logger.info("步骤2: 打开主数据菜单")
-            self.commodity_page.start_step("打开主数据菜单")
-            menu_success = self.commodity_page.open_main_data_menu()
-            assert menu_success, "打开主数据菜单失败"
-            self.page.wait_for_timeout(3000)  # 等待菜单完全展开
-            self.commodity_page.take_screenshot("打开主数据菜单")
-            self.commodity_page.end_step("打开主数据菜单", "success")
+            # 初始化页面对象
+            commodity_page = CommodityPage(page)
+            sku_skc_page = SkuSkcPage(page)
             
-            # 步骤3: 获取主数据菜单下的所有子菜单项
-            logger.info("步骤3: 获取主数据菜单下的子菜单项")
-            main_data_menu_items = self.get_main_data_submenu_items()
+            # 初始化管理器
+            commodity_page._init_managers()
+            sku_skc_page._init_managers()
             
-            if not main_data_menu_items:
-                logger.error("未找到主数据下的任何子菜单项")
-                return
+            # 登录系统
+            logger.info("登录系统以获取菜单项")
+            login_success = commodity_page.login()
+            if not login_success:
+                logger.error("登录失败，无法获取菜单项")
+                return []
             
-            # 步骤4: 依次打开每个主数据子菜单项并执行查询
-            for i, menu_item in enumerate(main_data_menu_items):
-                try:
-                    menu_text = menu_item['text']
-                    logger.info(f"=== 测试主数据子菜单项 {i+1}/{len(main_data_menu_items)}: {menu_text} ===")
-                    
-                    # 进入子菜单页面
-                    self.commodity_page.start_step(f"进入{menu_text}页面")
-                    
-                    # 确保菜单项可见
-                    if not menu_item['element'].is_visible():
-                        logger.warning(f"菜单项 {menu_text} 不可见，尝试重新打开主数据菜单")
-                        self.commodity_page.open_main_data_menu()
-                        self.page.wait_for_timeout(2000)
-                        # 重新获取子菜单项
-                        main_data_menu_items = self.get_main_data_submenu_items()
-                        if i < len(main_data_menu_items):
-                            menu_item = main_data_menu_items[i]
-                        else:
-                            continue
-                    
-                    # 点击菜单项
-                    menu_item['element'].click()
-                    self.page.wait_for_timeout(3000)  # 等待页面加载
-                    
-                    self.commodity_page.take_screenshot(f"进入{menu_text}页面")
-                    
-                    # 步骤5: 处理时间选择器
-                    has_date_picker = self.handle_date_picker(self.commodity_page)
-                    
-                    # 步骤6: 执行查询
-                    self.commodity_page.start_step(f"执行{menu_text}查询")
-                    search_success = self.commodity_page.execute_search()
-                    if search_success:
-                        self.commodity_page.take_screenshot(f"{menu_text}查询结果")
-                        self.commodity_page.end_step(f"执行{menu_text}查询", "success")
-                    else:
-                        self.commodity_page.end_step(f"执行{menu_text}查询", "failed")
-                    
-                    self.commodity_page.end_step(f"进入{menu_text}页面", "success")
-                    
-                    # 步骤7: 返回主数据菜单
-                    logger.info("返回主数据菜单页面")
-                    self.commodity_page.start_step("返回主数据菜单页面")
-                    
-                    # 重新打开主数据菜单
-                    menu_success = self.commodity_page.open_main_data_menu()
-                    if menu_success:
-                        self.page.wait_for_timeout(2000)  # 等待菜单展开
-                        self.commodity_page.take_screenshot("返回主数据菜单页面")
-                        self.commodity_page.end_step("返回主数据菜单页面", "success")
-                    else:
-                        self.commodity_page.end_step("返回主数据菜单页面", "failed")
-                    
-                    # 等待菜单稳定
-                    self.page.wait_for_timeout(2000)
-                    
-                except Exception as e:
-                    logger.error(f"测试菜单项 {menu_item['text']} 失败: {str(e)}")
-                    self.commodity_page.take_screenshot(f"{menu_item['text']}_error")
-                    # 发生错误后，尝试重新打开主数据菜单，确保后续测试能继续
-                    self.commodity_page.open_main_data_menu()
-                    self.page.wait_for_timeout(2000)
-                    continue
+            # 打开主数据菜单
+            logger.info("打开主数据菜单")
+            menu_success = commodity_page.open_main_data_menu()
+            if not menu_success:
+                logger.error("打开主数据菜单失败，无法获取菜单项")
+                return []
             
-            # 步骤8: 生成测试报告
-            logger.info("生成测试报告")
-            self.commodity_page.generate_simple_html_report()
+            page.wait_for_timeout(3000)  # 等待菜单完全展开
             
-            logger.info("主数据页面测试完成")
+            # 保存页面引用
+            self.page = page
+            self.commodity_page = commodity_page
             
-        except Exception as e:
-            logger.error(f"测试流程执行失败: {str(e)}")
-            self.commodity_page.take_screenshot("test_workflow_error")
-            raise
+            # 获取主数据菜单项
+            menu_items = self.get_main_data_submenu_items()
+            
+            # 提取菜单项文本
+            menu_item_texts = [item['text'] for item in menu_items]
+            
+            logger.info(f"成功获取 {len(menu_item_texts)} 个主数据菜单项")
+            for text in menu_item_texts:
+                logger.info(f"菜单项: {text}")
+            
+            return menu_item_texts
+            
+        finally:
+            # 清理资源
+            if browser:
+                browser.close()
+            if playwright:
+                playwright.stop()
 
 if __name__ == "__main__":
-    # 运行测试
+    """主函数：启动4个浏览器进程并行执行测试"""
+    logger.info("开始并行主数据页面测试")
+    
+    # 1. 首先获取所有主数据菜单项
     test = TestMainDataPages()
-    test.setup_method()
-    try:
-        test.test_main_data_pages_workflow()
-    finally:
-        test.teardown_method()
+    all_menu_items = test.get_all_main_data_menu_items()
+    
+    if not all_menu_items:
+        logger.error("未获取到任何主数据菜单项，测试结束")
+        sys.exit(1)
+    
+    # 2. 将菜单项平均分配给4个进程
+    num_processes = 4
+    chunk_size = len(all_menu_items) // num_processes
+    menu_item_chunks = []
+    
+    for i in range(num_processes):
+        start_idx = i * chunk_size
+        end_idx = (i + 1) * chunk_size if i < num_processes - 1 else len(all_menu_items)
+        menu_item_chunks.append(all_menu_items[start_idx:end_idx])
+    
+    logger.info(f"将 {len(all_menu_items)} 个菜单项分配给 {num_processes} 个进程")
+    for i, chunk in enumerate(menu_item_chunks):
+        logger.info(f"进程 {i+1} 将处理 {len(chunk)} 个菜单项")
+    
+    # 3. 使用Manager共享测试结果
+    with Manager() as manager:
+        # 使用字典共享每个进程的测试结果
+        return_dict = manager.dict()
+        
+        # 4. 创建并启动进程
+        processes = []
+        for i, chunk in enumerate(menu_item_chunks):
+            p = multiprocessing.Process(
+                target=run_browser_test,
+                args=(chunk, i+1, return_dict)
+            )
+            processes.append(p)
+            p.start()
+        
+        # 5. 等待所有进程完成
+        for p in processes:
+            p.join()
+        
+        # 6. 汇总所有测试结果
+        logger.info("所有进程测试完成，开始汇总结果")
+        
+        # 合并所有进程的测试步骤和截图
+        all_test_steps = []
+        all_screenshots = []
+        all_success = True
+        
+        for process_id in return_dict:
+            process_results = return_dict[process_id]
+            all_test_steps.extend(process_results['test_steps'])
+            all_screenshots.extend(process_results['screenshots'])
+            all_success = all_success and process_results['success']
+        
+        # 统计成功和失败数量
+        success_count = sum(1 for step in all_test_steps if step['status'] == 'success')
+        failure_count = len(all_test_steps) - success_count
+        
+        logger.info(f"测试结果：总步骤 {len(all_test_steps)} 个，成功 {success_count} 个，失败 {failure_count} 个")
+        
+        # 打印失败的测试步骤
+        if failure_count > 0:
+            logger.info("失败的测试步骤：")
+            for step in all_test_steps:
+                if step['status'] == 'failed':
+                    logger.info(f"  - {step['name']}: {step.get('result', '未知错误')}")
+        
+        # 7. 生成HTML格式的汇总测试报告
+        logger.info("生成HTML格式汇总测试报告")
+        
+        # 导入ReportGenerator
+        from common.report_generator import ReportGenerator
+        
+        # 创建报告生成器
+        report_generator = ReportGenerator()
+        
+        # 生成HTML报告
+        report_path = report_generator.generate_html_report(
+            test_steps=all_test_steps,
+            screenshots=all_screenshots,
+            test_passed=all_success,
+            start_time=datetime.now(),
+            end_time=datetime.now()
+        )
+        
+        logger.info(f"HTML汇总测试报告已生成：{report_path}")
+        logger.info("并行主数据页面测试完成")

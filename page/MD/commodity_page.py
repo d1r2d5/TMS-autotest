@@ -156,7 +156,7 @@ class CommodityPage(BasePage):
             
             # CSV文件路径 - 使用绝对路径
             import os
-            csv_file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'processed_commodity_codes.csv')
+            csv_file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'data', 'processed_commodity_codes.csv')
             logger.info(f"CSV文件路径: {csv_file_path}")
             
             # 读取CSV文件
