@@ -12,7 +12,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('ui_automation.log', encoding='utf-8'),
+        logging.FileHandler('log/ui_automation.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )

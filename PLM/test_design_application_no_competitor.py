@@ -16,7 +16,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("design_application_automation_no_competitor.log"),
+        logging.FileHandler("log/design_application_automation_no_competitor.log"),
         logging.StreamHandler()
     ]
 )

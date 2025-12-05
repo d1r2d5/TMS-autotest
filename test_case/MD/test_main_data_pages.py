@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
 
 # 创建文件处理器
-file_handler = logging.FileHandler('main_data_pages.log', encoding='utf-8')
+file_handler = logging.FileHandler('log/main_data_pages.log', encoding='utf-8')
 file_handler.setLevel(logging.DEBUG)
 
 # 创建控制台处理器

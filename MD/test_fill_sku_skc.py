@@ -17,7 +17,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler(os.path.join(os.path.dirname(__file__), "fill_sku_skc_automation.log")),
+        logging.FileHandler("log/fill_sku_skc_automation.log"),
         logging.StreamHandler()
     ]
 )
