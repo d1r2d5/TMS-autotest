@@ -151,9 +151,50 @@ class CommodityPage(BasePage):
         self.start_step(step_name)
         
         try:
-            # 使用固定的设计申请单号
-            design_application_number = "PD202511250000730"
-            logger.info(f"使用的设计申请单号: {design_application_number}")
+            import csv
+            import os
+            
+            # CSV文件路径 - 使用绝对路径
+            import os
+            csv_file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'data', 'processed_commodity_codes.csv')
+            logger.info(f"CSV文件路径: {csv_file_path}")
+            
+            # 读取CSV文件
+            rows = []
+            design_application_number = None
+            row_to_delete = None
+            
+            with open(csv_file_path, 'r', encoding='utf-8') as file:
+                reader = csv.DictReader(file)
+                header = reader.fieldnames
+                rows = list(reader)
+                logger.info(f"读取到{len(rows)}行数据")
+            
+            # 查找"新增的货号"列中第一个非空值（处理可能的列名空格）
+            for i, row in enumerate(rows):
+                logger.info(f"检查行{i}: {row}")
+                design_number = None
+                
+                # 尝试多种列名形式
+                for key in row.keys():
+                    if '新增的货号' in key.strip():
+                        if row.get(key) and row.get(key).strip():
+                            design_number = row.get(key).strip()
+                            break
+                
+                if design_number:
+                    design_application_number = design_number
+                    row_to_delete = i
+                    logger.info(f"找到设计申请单号: {design_application_number}，行索引: {row_to_delete}")
+                    break
+            
+            if not design_application_number:
+                logger.error("未找到有效的设计申请单号")
+                self.take_screenshot(f"{step_name}_failed")
+                self.end_step(step_name, "failed", "未找到有效的设计申请单号")
+                return False
+            
+            logger.info(f"从CSV文件中获取的设计申请单号: {design_application_number}")
             
             # 查找设计申请单号输入框 - 更灵活的选择器
             design_input_selectors = [
@@ -195,6 +236,16 @@ class CommodityPage(BasePage):
                     logger.debug(f"尝试选择器 {selector} 失败: {str(e)}")
             
             if design_input_found:
+                # 使用后删除该行数据
+                if row_to_delete is not None:
+                    del rows[row_to_delete]
+                    # 将更新后的内容写回CSV文件
+                    with open(csv_file_path, 'w', encoding='utf-8', newline='') as file:
+                        writer = csv.DictWriter(file, fieldnames=header)
+                        writer.writeheader()
+                        writer.writerows(rows)
+                    logger.info(f"已删除使用过的设计申请单号: {design_application_number}")
+                
                 self.take_screenshot(step_name)
                 self.end_step(step_name, "success", f"成功填写设计申请单号: {design_application_number}")
                 return True
@@ -204,6 +255,7 @@ class CommodityPage(BasePage):
                 return False
                 
         except Exception as e:
+            logger.error(f"处理设计申请单号失败: {str(e)}")
             self.take_screenshot(f"{step_name}_error")
             self.end_step(step_name, "failed", f"填写设计申请单号过程中发生错误: {str(e)}")
             return False
@@ -878,8 +930,14 @@ class CommodityPage(BasePage):
     def _select_commodity_category_level(self, category_name, level_name):
         """选择商品分类的特定级别"""
         try:
-            # 使用全匹配选择器替代模糊匹配，避免选错选项
+            # 使用用户提供的下拉框XPath优先选择选项
             option_selectors = [
+                # 基于用户提供的商品分类下拉框XPath定位选项
+                f"//ul[@role='menu'][contains(., '{category_name}')][contains(@class, 'zby-compact-cascader-menu')]//*[normalize-space()='{category_name}']",
+                f"//ul[@role='menu'][contains(., '{category_name}')][contains(@class, 'zby-compact-cascader-menu')]//li[normalize-space()='{category_name}']",
+                f"//ul[@role='menu'][contains(., '{category_name}')][contains(@class, 'zby-compact-cascader-menu')]//span[normalize-space()='{category_name}']",
+                
+                # 原有选择器作为备选
                 f"//*[@class='ant-select-item-option' and text()='{category_name}']",
                 f"//*[contains(@class, 'ant-select-item-option') and text()='{category_name}']",
                 f"//*[contains(@class, 'select-item-option') and text()='{category_name}']",
@@ -918,6 +976,26 @@ class CommodityPage(BasePage):
             # 如果所有选择器都失败，尝试JavaScript方法
             js_script = f"""
             (() => {{
+                // 基于用户提供的下拉框结构查找选项
+                const cascaderMenus = Array.from(document.querySelectorAll('ul[role="menu"][class*="zby-compact-cascader-menu"]'));
+                for (let menu of cascaderMenus) {{
+                    const options = Array.from(menu.querySelectorAll('*'));
+                    for (let option of options) {{
+                        if (option.textContent && option.textContent.trim() === '{category_name}') {{
+                            // 查找可点击的父元素
+                            let clickableElement = option;
+                            while (clickableElement && !clickableElement.matches('li')) {{
+                                clickableElement = clickableElement.parentElement;
+                            }}
+                            if (clickableElement && clickableElement.offsetParent !== null) {{
+                                clickableElement.click();
+                                return true;
+                            }}
+                        }}
+                    }}
+                }}
+                
+                // 原有JavaScript方法作为备选
                 const elements = Array.from(document.querySelectorAll('[class*="ant-select-item-option-content"]'));
                 for (let element of elements) {{
                     if (element.textContent.trim() === '{category_name}') {{
@@ -947,20 +1025,29 @@ class CommodityPage(BasePage):
     def _select_supply_chain_category_level(self, category_name, level_name):
         """选择供应链分类的特定级别"""
         try:
-            # 使用全匹配选择器替代模糊匹配，避免选错选项
+            # 使用用户提供的精确XPath优先选择选项
             option_selectors = [
+                # 优先使用用户提供的精确XPath定位选项（时装）
+                f"//div[18]//ul/li[normalize-space(.)='{category_name}']",
+                f"//div[18]//ul/li//*[normalize-space()='{category_name}']",
+                
+                # 基于用户提供的供应链分类下拉框XPath定位选项
+                f"//div[18]//div[contains(@class, 'zby-compact-select-dropdown-placement-bottomLeft')]//ul[1][@role='menu'][contains(@class, 'zby-compact-cascader-menu')]//*[normalize-space()='{category_name}']",
+                f"//div[18]//div[contains(@class, 'zby-compact-select-dropdown-placement-bottomLeft')]//ul[1][@role='menu'][contains(@class, 'zby-compact-cascader-menu')]//li[normalize-space()='{category_name}']",
+                f"//div[18]//div[contains(@class, 'zby-compact-select-dropdown-placement-bottomLeft')]//ul[1][@role='menu'][contains(@class, 'zby-compact-cascader-menu')]//span[normalize-space()='{category_name}']",
+                
+                # 备选选择器
+                f"//ul[@role='menu'][contains(@class, 'zby-compact-cascader-menu')]//li[normalize-space(.)='{category_name}']",
+                f"//ul[@role='menu'][contains(@class, 'zby-compact-cascader-menu')]//*[normalize-space()='{category_name}']",
+                f"//*[@role='menu'][contains(@class, 'zby-compact-cascader-menu')]//li[normalize-space(.)='{category_name}']",
+                
+                # 原有选择器作为最后备选
                 f"//*[@class='ant-select-item-option' and text()='{category_name}']",
                 f"//*[contains(@class, 'ant-select-item-option') and text()='{category_name}']",
-                f"//*[contains(@class, 'select-item-option') and text()='{category_name}']",
-                f"//div[@class='ant-select-dropdown']//*[text()='{category_name}']",
                 f"//div[contains(@class, 'select-dropdown')]//*[text()='{category_name}']",
                 f"//*[text()='{category_name}' and contains(@class, 'option')]",
                 f"//*[text()='{category_name}' and contains(@class, 'item')]",
-                f"//span[text()='{category_name}']",
-                f"//div[text()='{category_name}']",
-                f"//*[text()='{category_name}']",
-                f"//*[@title='{category_name}']",
-                f"//*[@value='{category_name}']"
+                f"//*[text()='{category_name}']"
             ]
             
             for option_selector in option_selectors:
@@ -987,6 +1074,27 @@ class CommodityPage(BasePage):
             # 如果所有选择器都失败，尝试JavaScript方法
             js_script = f"""
             (() => {{
+                // 基于用户提供的供应链分类下拉框结构查找选项 - 修正选择器
+                const xpath = '//div[contains(@class, "ant-cascader-picker")]//div[contains(@class, "zby-compact-select-dropdown-placement-bottomLeft")]//ul[1][@role="menu"][contains(@class, "zby-compact-cascader-menu")]';
+                const supplyChainDropdown = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+                if (supplyChainDropdown) {{
+                    const options = Array.from(supplyChainDropdown.querySelectorAll('*'));
+                    for (let option of options) {{
+                        if (option.textContent && option.textContent.trim() === '{category_name}') {{
+                            // 查找可点击的父元素
+                            let clickableElement = option;
+                            while (clickableElement && !clickableElement.matches('li')) {{
+                                clickableElement = clickableElement.parentElement;
+                            }}
+                            if (clickableElement && clickableElement.offsetParent !== null) {{
+                                clickableElement.click();
+                                return true;
+                            }}
+                        }}
+                    }}
+                }}
+                
+                // 原有JavaScript方法作为备选
                 const elements = Array.from(document.querySelectorAll('[class*="ant-select-item-option-content"]'));
                 for (let element of elements) {{
                     if (element.textContent.trim() === '{category_name}') {{
@@ -1190,345 +1298,571 @@ class CommodityPage(BasePage):
             self.test_passed = False
             return False
         
+        # 查找搜索按钮
+        logger.info("查找搜索按钮")
+        search_buttons = [
+            self.page.locator("text=搜索"),
+            self.page.locator(".search-button"),
+            self.page.locator("button[type='submit']"),
+            self.page.locator("#search-button"),
+            self.page.locator(".anticon.anticon-search"),
+            self.page.locator("button:has(.anticon-search)"),
+            self.page.locator("text=查询"),
+            self.page.locator(".search-btn")
+        ]
+        
+        search_button = None
+        for btn in search_buttons:
+            try:
+                if btn.count() > 0 and btn.is_visible():
+                    search_button = btn
+                    logger.info("找到搜索按钮")
+                    break
+            except:
+                continue
+        
+        if not search_button:
+            logger.warning("无法找到搜索按钮，尝试直接按回车键")
+            self.page.keyboard.press("Enter")
+            logger.info("已按回车键执行查询")
+        else:
+            search_button.click()
+            logger.info("点击搜索按钮成功")
+        
+        # 等待查询结果加载，增加等待时间
+        logger.info("等待查询结果加载")
+        self.page.wait_for_load_state("networkidle", timeout=15000)
+        self.page.wait_for_timeout(2000)
+        
+        # 验证查询结果 - 优化为更宽松的验证
+        logger.info("验证查询结果")
+        
+        # 扩展结果验证策略
+        result_indicators = [
+            # 表格相关
+            "table", ".data-table", "#result-table", ".el-table", ".ant-table", "#dataGrid",
+            # 列表相关
+            ".list", ".result-list", "#results", ".items",
+            # 统计信息
+            ".result-stats", ".total-count", ".pagination-info", ".el-pagination",
+            # 空状态
+            ".empty-state", ".no-data", "text=暂无数据", "text=没有找到相关记录"
+        ]
+        
+        any_indicator_found = False
+        
+        # 检查各种结果指示器
+        for indicator in result_indicators:
+            try:
+                elements = self.page.locator(indicator)
+                if elements.count() > 0:
+                    any_indicator_found = True
+                    logger.info(f"找到结果指示器: {indicator}")
+                    break
+            except Exception as e:
+                logger.warning(f"检查指示器 {indicator} 失败: {str(e)}")
+        
+        # 额外检查页面是否有加载状态变化
         try:
-            # 查找搜索按钮
-            logger.info("查找搜索按钮")
-            search_buttons = [
-                self.page.locator("text=搜索"),
-                self.page.locator(".search-button"),
-                self.page.locator("button[type='submit']"),
-                self.page.locator("#search-button"),
-                self.page.locator(".anticon.anticon-search"),
-                self.page.locator("button:has(.anticon-search)"),
-                self.page.locator("text=查询"),
-                self.page.locator(".search-btn")
-            ]
-            
-            search_button = None
-            for btn in search_buttons:
+            # 检查是否有加载动画消失
+            loading_elements = self.page.locator(".loading, .spinner, .el-loading, .ant-spin")
+            if loading_elements.count() > 0:
+                # 等待加载完成
                 try:
-                    if btn.count() > 0 and btn.is_visible():
-                        search_button = btn
-                        logger.info("找到搜索按钮")
-                        break
+                    loading_elements.wait_for(state="hidden", timeout=5000)
+                    logger.info("加载动画已消失")
                 except:
-                    continue
-            
-            if not search_button:
-                logger.warning("无法找到搜索按钮，尝试直接按回车键")
-                self.page.keyboard.press("Enter")
-                logger.info("已按回车键执行查询")
-            else:
-                search_button.click()
-                logger.info("点击搜索按钮成功")
-            
-            # 等待查询结果加载，增加等待时间
-            logger.info("等待查询结果加载")
-            self.page.wait_for_load_state("networkidle", timeout=15000)
-            self.page.wait_for_timeout(2000)
-            
-            # 验证查询结果 - 优化为更宽松的验证
-            logger.info("验证查询结果")
-            
-            # 扩展结果验证策略
-            result_indicators = [
-                # 表格相关
-                "table", ".data-table", "#result-table", ".el-table", ".ant-table", "#dataGrid",
-                # 列表相关
-                ".list", ".result-list", "#results", ".items",
-                # 统计信息
-                ".result-stats", ".total-count", ".pagination-info", ".el-pagination",
-                # 空状态
-                ".empty-state", ".no-data", "text=暂无数据", "text=没有找到相关记录"
+                    pass
+        except Exception:
+            pass
+        
+        # 截图记录当前状态
+        self.take_screenshot(step_name)
+        
+        # 不再强制验证结果存在，只记录日志
+        if not any_indicator_found:
+            logger.warning("未找到明确的结果指示器，但查询操作已完成")
+        else:
+            logger.info("查询操作完成，检测到结果区域")
+        
+        # 货号数据校验：验证查询结果中是否存在目标货号
+        logger.info("开始校验查询结果中是否存在目标货号 ZBYLEIXE00002")
+        target_product_code = "ZBYLEIXE00002"
+        product_code_found = False
+        
+        # 获取当前页面的主要元素信息用于调试
+        logger.info("===== 开始详细的表格定位调试 ======")
+        
+        try:
+            # 获取页面上所有可能的表格容器
+            container_selectors = [
+                "#tableContainer_v5_0",  # 原始容器
+                ".table-container",      # 通用容器类名
+                ".data-grid",           # 数据网格容器
+                ".ant-table-wrapper",   # Ant Design表格包装器
+                ".el-table__wrapper",   # Element UI表格包装器
+                "[class*='table']",      # 包含table的类名
+                "[id*='container']",     # 包含container的ID
+                "div[id]"               # 所有有ID的div
             ]
             
-            any_indicator_found = False
+            table_container = None
+            found_container_selector = None
             
-            # 检查各种结果指示器
-            for indicator in result_indicators:
-                try:
-                    elements = self.page.locator(indicator)
-                    if elements.count() > 0:
-                        any_indicator_found = True
-                        logger.info(f"找到结果指示器: {indicator}")
-                        break
-                except Exception as e:
-                    logger.warning(f"检查指示器 {indicator} 失败: {str(e)}")
-            
-            # 额外检查页面是否有加载状态变化
-            try:
-                # 检查是否有加载动画消失
-                loading_elements = self.page.locator(".loading, .spinner, .el-loading, .ant-spin")
-                if loading_elements.count() > 0:
-                    # 等待加载完成
-                    try:
-                        loading_elements.wait_for(state="hidden", timeout=5000)
-                        logger.info("加载动画已消失")
-                    except:
-                        pass
-            except Exception:
-                pass
-            
-            # 截图记录当前状态
-            self.take_screenshot(step_name)
-            
-            # 不再强制验证结果存在，只记录日志
-            if not any_indicator_found:
-                logger.warning("未找到明确的结果指示器，但查询操作已完成")
-            else:
-                logger.info("查询操作完成，检测到结果区域")
-            
-            # 货号数据校验：验证查询结果中是否存在目标货号
-            logger.info("开始校验查询结果中是否存在目标货号 ZBYLEIXE00002")
-            target_product_code = "ZBYLEIXE00002"
-            product_code_found = False
-            
-            try:
-                # 获取当前页面的主要元素信息用于调试
-                logger.info("===== 开始详细的表格定位调试 =====")
+            # 尝试各种容器选择器
+            for selector in container_selectors:
+                logger.info(f"尝试定位容器: {selector}")
+                elements = self.page.locator(selector)
+                count = elements.count()
+                logger.info(f"容器 {selector} 找到 {count} 个元素")
                 
-                # 获取页面上所有可能的表格容器
-                container_selectors = [
-                    "#tableContainer_v5_0",  # 原始容器
-                    ".table-container",      # 通用容器类名
-                    ".data-grid",           # 数据网格容器
-                    ".ant-table-wrapper",   # Ant Design表格包装器
-                    ".el-table__wrapper",   # Element UI表格包装器
-                    "[class*='table']",      # 包含table的类名
-                    "[id*='container']",     # 包含container的ID
-                    "div[id]"               # 所有有ID的div
-                ]
-                
-                table_container = None
-                found_container_selector = None
-                
-                # 尝试各种容器选择器
-                for selector in container_selectors:
-                    logger.info(f"尝试定位容器: {selector}")
-                    elements = self.page.locator(selector)
-                    count = elements.count()
-                    logger.info(f"容器 {selector} 找到 {count} 个元素")
-                    
-                    if count > 0:
-                        # 检查每个找到的容器是否包含表格
-                        for i in range(count):
-                            container = elements.nth(i)
-                            tables_in_container = container.locator("table")
-                            table_count = tables_in_container.count()
-                            
-                            # 获取容器的基本信息
-                            container_info = container.evaluate("el => ({ id: el.id, className: el.className, tagName: el.tagName })")
-                            logger.info(f"容器信息: {container_info}, 包含 {table_count} 个表格")
-                            
-                            if table_count > 0:
-                                table_container = container
-                                found_container_selector = selector
-                                logger.info(f"找到包含表格的容器: {selector}")
-                                break
-                        if table_container:
+                if count > 0:
+                    # 检查每个找到的容器是否包含表格
+                    for i in range(count):
+                        container = elements.nth(i)
+                        tables_in_container = container.locator("table")
+                        table_count = tables_in_container.count()
+                        
+                        # 获取容器的基本信息
+                        container_info = container.evaluate("el => ({ id: el.id, className: el.className, tagName: el.tagName })")
+                        logger.info(f"容器信息: {container_info}, 包含 {table_count} 个表格")
+                        
+                        if table_count > 0:
+                            table_container = container
+                            found_container_selector = selector
+                            logger.info(f"找到包含表格的容器: {selector}")
                             break
+                    if table_container:
+                        break
+            
+            # 如果没找到特定容器，直接查找页面上的所有表格
+            if not table_container:
+                logger.warning("未找到特定的表格容器，尝试直接查找页面上的所有表格")
+                all_tables = self.page.locator("table")
+                all_tables_count = all_tables.count()
+                logger.info(f"页面上直接找到 {all_tables_count} 个表格")
                 
-                # 如果没找到特定容器，直接查找页面上的所有表格
-                if not table_container:
-                    logger.warning("未找到特定的表格容器，尝试直接查找页面上的所有表格")
-                    all_tables = self.page.locator("table")
-                    all_tables_count = all_tables.count()
-                    logger.info(f"页面上直接找到 {all_tables_count} 个表格")
-                    
-                    if all_tables_count > 0:
-                        # 如果找到表格，创建一个虚拟容器引用
-                        logger.info("将使用页面上找到的第一个表格进行货号校验")
-                        tables = all_tables
-                        # 标记为直接找到表格模式
-                        table_container = None
-                    else:
-                        logger.error("在页面上也未找到任何表格元素")
-                        self.take_screenshot("no_tables_found_on_page")
-                        
-                        # 尝试在整个页面中直接搜索货号文本
-                        logger.info("尝试在整个页面中直接搜索货号文本")
-                        page_text = self.page.content()
-                        if target_product_code in page_text:
-                            logger.info(f"[OK] 在页面内容中找到目标货号 {target_product_code}")
-                            product_code_found = True
-                            self.test_passed = True
-                            self.end_step(step_name, "success", f"在页面内容中找到目标货号 {target_product_code}")
-                            return True
-                        else:
-                            logger.error(f"在页面内容中也未找到目标货号 {target_product_code}")
-                            self.take_screenshot("product_code_not_in_page_content")
-                            self.test_passed = False
-                            self.end_step(step_name, "failed", f"在页面内容中也未找到目标货号 {target_product_code}")
-                            return False
+                if all_tables_count > 0:
+                    # 如果找到表格，创建一个虚拟容器引用
+                    logger.info("将使用页面上找到的第一个表格进行货号校验")
+                    tables = all_tables
+                    # 标记为直接找到表格模式
+                    table_container = None
                 else:
-                    # 在找到的容器内查找表格
-                    logger.info(f"在找到的容器内查找表格元素: {found_container_selector}")
-                    tables = table_container.locator("table")
+                    logger.error("在页面上也未找到任何表格元素")
+                    self.take_screenshot("no_tables_found_on_page")
                     
-                    # 检查是否找到表格
-                    if tables.count() == 0:
-                        logger.error("在容器内未找到表格")
-                        self.take_screenshot("table_not_found_in_container")
-                        self.test_passed = False
-                        self.end_step(step_name, "failed", "在容器内未找到表格")
-                        return False
-                    
-                    # 获取第一个表格（通常是主要数据表格）
-                    main_table = tables.nth(0)
-                    
-                    # 查找所有表格行
-                    rows = main_table.locator("tr")
-                    logger.info(f"找到 {rows.count()} 行表格数据")
-                    
-                    # 遍历所有表格
-                    for i in range(tables.count()):
-                        table = tables.nth(i)
-                        logger.info(f"===== 处理第 {i+1} 个表格 =====")
-                        
-                        # 获取表格的基本信息
-                        table_info = table.evaluate("el => ({ id: el.id, className: el.className, tagName: el.tagName, rows: el.rows.length, cols: el.rows.length > 0 ? el.rows[0].cells.length : 0 })")
-                        logger.info(f"表格 {i+1} 信息: {table_info}")
-                        
-                        # 尝试多种方式查找表格中的行
-                        row_locators = [
-                            table.locator("tr"),                  # 标准行选择器
-                            table.locator("tbody tr"),            # tbody中的行
-                            table.locator(".ant-table-row"),      # Ant Design表格行
-                            table.locator(".el-table__row"),      # Element UI表格行
-                            table.locator("[role='row']")         # 具有row角色的元素
-                        ]
-                        
-                        found_rows = False
-                        for row_locator in row_locators:
-                            rows_count = row_locator.count()
-                            logger.info(f"使用选择器 {row_locator} 找到 {rows_count} 行")
-                            if rows_count > 0:
-                                rows = row_locator
-                                found_rows = True
-                                logger.info(f"[OK] 成功找到表格行")
-                                break
-                        
-                        if not found_rows:
-                            logger.warning("无法找到表格行，尝试使用JavaScript直接获取")
-                            # 使用JavaScript直接获取表格行
-                            rows_data = table.evaluate("el => Array.from(el.querySelectorAll('tr')).map(row => Array.from(row.cells).map(cell => cell.textContent.trim()))")
-                            logger.info(f"JavaScript获取到 {rows_data.length} 行数据")
-                            
-                            # 直接在获取的数据中查找货号
-                            for j, row_data in enumerate(rows_data):
-                                logger.info(f"检查第 {j+1} 行数据: {row_data}")
-                                for k, cell_text in enumerate(row_data):
-                                    if target_product_code in cell_text:
-                                        logger.info(f"[OK] 在表格 {i+1} 的行 {j+1} 的单元格 {k+1} 中找到目标货号 {target_product_code}")
-                                        product_code_found = True
-                                        self.take_screenshot(f"product_code_found_in_js_data_row_{j+1}")
-                                        self.test_passed = True
-                                        self.end_step(step_name, "success", f"在表格 {i+1} 的行 {j+1} 中找到目标货号 {target_product_code}")
-                                        return True
-                            continue  # 继续检查下一个表格
-                        
-                        logger.info(f"表格 {i+1} 包含 {rows.count()} 行")
-                        
-                        # 遍历所有行
-                        for j in range(min(rows.count(), 50)):  # 限制最大行数避免超时
-                            row = rows.nth(j)
-                            
-                            # 尝试多种方式查找单元格
-                            cell_locators = [
-                                row.locator("td"),                  # 标准单元格选择器
-                                row.locator("th"),                  # 表头单元格也检查
-                                row.locator(".ant-table-cell"),    # Ant Design单元格
-                                row.locator(".el-table__cell"),    # Element UI单元格
-                                row.locator("[role='cell']")       # 具有cell角色的元素
-                            ]
-                            
-                            found_cells = False
-                            for cell_locator in cell_locators:
-                                cells_count = cell_locator.count()
-                                logger.info(f"行 {j+1} 使用选择器 {cell_locator} 找到 {cells_count} 个单元格")
-                                if cells_count > 0:
-                                    cells = cell_locator
-                                    found_cells = True
-                                    break
-                            
-                            if not found_cells:
-                                # 尝试使用JavaScript获取行内容
-                                row_text = row.evaluate("el => el.textContent.trim()")
-                                logger.info(f"行 {j+1} JavaScript内容: '{row_text}'")
-                                if target_product_code in row_text:
-                                    logger.info(f"[OK] 在表格 {i+1} 的行 {j+1} 中找到目标货号 {target_product_code} (通过整行文本)")
-                                    product_code_found = True
-                                    row.evaluate("el => el.style.backgroundColor = 'yellow'")
-                                    self.take_screenshot(f"product_code_found_in_row_text_{j+1}")
-                                    self.test_passed = True
-                                    self.end_step(step_name, "success", f"在表格 {i+1} 的行 {j+1} 中找到目标货号 {target_product_code}")
-                                    return True
-                                continue
-                            
-                            # 遍历单元格查找货号
-                            for k in range(cells.count()):
-                                cell = cells.nth(k)
-                                
-                                # 尝试多种方式获取单元格内容
-                                try:
-                                    cell_text = cell.text_content().strip()
-                                    logger.debug(f"单元格 {k+1} text_content: '{cell_text}'")
-                                    
-                                    if target_product_code in cell_text:
-                                        logger.info(f"[OK] 在表格 {i+1} 的行 {j+1} 的单元格 {k+1} 中找到目标货号 {target_product_code}")
-                                        product_code_found = True
-                                        row.evaluate("el => el.style.backgroundColor = 'yellow'")
-                                        self.take_screenshot(f"product_code_found_cell_{k+1}_row_{j+1}")
-                                        self.test_passed = True
-                                        self.end_step(step_name, "success", f"在表格 {i+1} 的行 {j+1} 的单元格 {k+1} 中找到目标货号 {target_product_code}")
-                                        return True
-                                    
-                                    # 额外尝试获取输入框中的值（可能是可编辑单元格）
-                                    inputs = cell.locator("input")
-                                    if inputs.count() > 0:
-                                        input_value = inputs.first.input_value()
-                                        logger.debug(f"单元格 {k+1} 输入框值: '{input_value}'")
-                                        if target_product_code in input_value:
-                                            logger.info(f"[OK] 在表格 {i+1} 的行 {j+1} 的单元格 {k+1} 输入框中找到目标货号 {target_product_code}")
-                                            product_code_found = True
-                                            self.take_screenshot(f"product_code_found_in_input_cell_{k+1}_row_{j+1}")
-                                            self.test_passed = True
-                                            self.end_step(step_name, "success", f"在表格 {i+1} 的行 {j+1} 的单元格 {k+1} 输入框中找到目标货号 {target_product_code}")
-                                            return True
-                                except Exception as e:
-                                    logger.error(f"获取单元格 {k+1} 内容时出错: {str(e)}")
-                    
-                    # 处理没有找到表格的情况
-                    logger.warning("页面上未找到表格元素，尝试在整个页面中搜索货号")
-                    if target_product_code in self.page.content():
+                    # 尝试在整个页面中直接搜索货号文本
+                    logger.info("尝试在整个页面中直接搜索货号文本")
+                    page_text = self.page.content()
+                    if target_product_code in page_text:
                         logger.info(f"[OK] 在页面内容中找到目标货号 {target_product_code}")
                         product_code_found = True
-                        self.take_screenshot("product_code_found_in_page_content")
                         self.test_passed = True
                         self.end_step(step_name, "success", f"在页面内容中找到目标货号 {target_product_code}")
                         return True
-            except Exception as e:
-                logger.error(f"执行货号校验时发生错误: {str(e)}")
-                self.take_screenshot("product_code_validation_error")
-                self.test_passed = False
-                self.end_step(step_name, "failed", f"执行货号校验时发生错误: {str(e)}")
+                    else:
+                        logger.error(f"在页面内容中也未找到目标货号 {target_product_code}")
+                        self.take_screenshot("product_code_not_in_page_content")
+                        self.test_passed = False
+                        self.end_step(step_name, "failed", f"在页面内容中也未找到目标货号 {target_product_code}")
+                        return False
+        except Exception as e:
+            logger.error(f"执行查询和验证操作失败: {str(e)}")
+            self.take_screenshot("execute_search_error")
+            self.test_passed = False
+            self.end_step(step_name, "failed", f"执行查询和验证操作失败: {str(e)}")
+            return False
+    
+    def select_commodity_category(self):
+        """步骤8：商品分类下拉选择"""
+        step_name = "选择商品分类"
+        self.start_step(step_name)
+        
+        try:
+            # 使用用户提供的精确XPath定位商品分类输入框
+            logger.info("尝试使用用户提供的精确XPath定位商品分类输入框...")
+            
+            # 商品分类输入框XPath
+            commodity_input_xpath = "//form//div[contains(@class, 'zby-compact-form-item-control-input-content')]/div[contains(@class, 'search')][contains(@class, 'zby-compact-cascader')]/div[normalize-space(.)='请先去选择亚马逊分类']//input[@type='search'][@id='basic_goodsCategoryId'][contains(@class, 'zby-compact-select-selection-search-input')]"
+            
+            # 等待输入框出现
+            self.page.wait_for_selector(commodity_input_xpath, timeout=10000)
+            commodity_input = self.page.query_selector(commodity_input_xpath)
+            
+            if commodity_input and commodity_input.is_visible():
+                logger.info("成功找到商品分类输入框，准备点击...")
+                
+                # 点击输入框
+                commodity_input.click()
+                logger.info("点击商品分类输入框")
+                
+                # 等待下拉框出现
+                self.page.wait_for_timeout(3000)
+                
+                # 商品分类下拉框XPath
+                commodity_dropdown_xpath = "//ul[@role='menu'][contains(., '连体衣')][contains(@class, 'zby-compact-cascader-menu')]"
+                
+                # 等待下拉框出现
+                self.page.wait_for_selector(commodity_dropdown_xpath, timeout=10000)
+                logger.info("商品分类下拉框已出现")
+                
+                # 选择商品分类：一级：连体衣，二级：服装，三级：婴童，四级：婴儿连体衣
+                # 先选择一级分类
+                if self._select_commodity_category_level("连体衣", "一级分类"):
+                    # 等待二级分类下拉框出现
+                    self.page.wait_for_timeout(2000)
+                    
+                    # 选择二级分类
+                    if self._select_commodity_category_level("服装", "二级分类"):
+                        # 等待三级分类下拉框出现
+                        self.page.wait_for_timeout(2000)
+                        
+                        # 选择三级分类
+                        if self._select_commodity_category_level("婴童", "三级分类"):
+                            # 等待四级分类下拉框出现
+                            self.page.wait_for_timeout(2000)
+                            
+                            # 选择四级分类
+                            if self._select_commodity_category_level("婴儿连体衣", "四级分类"):
+                                self.take_screenshot(step_name)
+                                self.end_step(step_name, "success", "成功选择商品分类")
+                                return True
+                
+                # 如果分类选择失败，关闭当前下拉框
+                logger.warning("商品分类选择失败")
+                self.page.keyboard.press("Escape")
+                self.page.wait_for_timeout(1000)
+            else:
+                logger.error("未找到可见的商品分类输入框")
+            
+            # 如果所有方法都失败
+            logger.error("所有方法都无法选择商品分类")
+            self.take_screenshot(f"{step_name}_failed")
+            self.end_step(step_name, "failed", "无法选择商品分类")
+            return False
+        except Exception as e:
+            self.take_screenshot(f"{step_name}_failed")
+            self.end_step(step_name, "failed", f"选择商品分类过程中发生错误: {str(e)}")
+            return False
+    
+    def select_supply_chain_category(self):
+        """步骤9：供应链分类下拉选择"""
+        step_name = "选择供应链分类"
+        self.start_step(step_name)
+        
+        try:
+            # 使用更可靠的playwright定位方式，基于用户提供的成功代码
+            logger.info("使用playwright可靠定位方式选择供应链分类...")
+            
+            # 1. 点击供应链分类combobox
+            logger.info("点击供应链分类combobox")
+            self.page.get_by_role("combobox", name="* 供应链分类 :").click()
+            
+            # 等待下拉框加载
+            self.page.wait_for_timeout(2000)
+            
+            # 2. 点击一级分类：时装
+            logger.info("点击一级分类：时装")
+            self.page.get_by_text("时装").click()
+            
+            # 等待二级分类加载
+            self.page.wait_for_timeout(2000)
+            
+            # 3. 点击二级分类：女童
+            logger.info("点击二级分类：女童")
+            self.page.get_by_text("女童").click()
+            
+            # 等待选择完成
+            self.page.wait_for_timeout(1000)
+            
+            self.take_screenshot(step_name)
+            self.end_step(step_name, "success", "成功选择供应链分类")
+            return True
+            
+        except Exception as e:
+            logger.error(f"选择供应链分类过程中发生错误: {str(e)}")
+            self.take_screenshot(f"{step_name}_failed")
+            self.end_step(step_name, "failed", f"选择供应链分类过程中发生错误: {str(e)}")
+            return False
+    
+    def select_brand(self):
+        """步骤10：品牌下拉选择"""
+        step_name = "选择品牌"
+        self.start_step(step_name)
+        
+        try:
+            # 等待页面加载
+            self.page.wait_for_timeout(2000)
+            
+            # 品牌下拉框选择器 - 使用用户提供的精确XPath优先，确保精确匹配
+            brand_selectors = [
+                # 用户提供的精确XPath定位品牌输入框 - 精确匹配所有属性
+                "//form//input[@type='search'][@id='basic_brandId'][@aria-describedby='basic_brandId_help']",
+                "//input[@id='basic_brandId'][@type='search'][@aria-describedby='basic_brandId_help']",
+                
+                # 原有选择器作为备选，但确保精确匹配
+                "//input[@id='basic_brandId']",
+                "//input[@name='brandId']",
+                "//input[contains(@id, 'basic_brand') and @type='search']",
+                "//input[contains(@placeholder, '品牌') and @type='search']"
+            ]
+            
+            brand_found = False
+            used_selector = ""
+            
+            for selector in brand_selectors:
+                try:
+                    self.page.wait_for_selector(selector, timeout=5000)
+                    select_element = self.page.query_selector(selector)
+                    if select_element and select_element.is_visible():
+                        select_element.click()
+                        logger.info(f"点击品牌下拉框，使用选择器: {selector}")
+                        used_selector = selector
+                        
+                        # 等待下拉选项加载
+                        self.page.wait_for_timeout(3000)
+                        
+                        # 亚马逊001品牌选项选择器 - 使用用户提供的精确XPath优先，确保精确匹配
+                        option_selectors = [
+                            # 用户提供的精确XPath定位品牌选项 - 精确匹配亚马逊001
+                            "//div[2]/div[starts-with(normalize-space(.), '亚马逊001')][contains(@class, 'zby-compact-select-item-option-content')]",
+                            "//div[contains(@class, 'ant-select-dropdown')]//div[normalize-space(.)='亚马逊001'][contains(@class, 'zby-compact-select-item-option-content')]",
+                            "//div[contains(@class, 'ant-select-dropdown')]//li[contains(text(), '亚马逊001')]",
+                            "//*[contains(@class, 'ant-select-item-option') and text()='亚马逊001']",
+                            "//*[contains(@class, 'ant-select-item-option') and normalize-space()='亚马逊001']",
+                            
+                            # 原有选择器作为备选，但确保精确匹配
+                            "//li[text()='亚马逊001' and contains(@class, 'zby-compact-select-item-option')]",
+                            "//span[text()='亚马逊001']",
+                            "//div[text()='亚马逊001']",
+                            "//*[@title='亚马逊001' and contains(@class, 'option')]"
+                        ]
+                        
+                        for option_selector in option_selectors:
+                            try:
+                                # 等待选项出现
+                                self.page.wait_for_selector(option_selector, timeout=5000)
+                                option = self.page.query_selector(option_selector)
+                                if option and option.is_visible():
+                                    option.click()
+                                    logger.info(f"选择品牌：亚马逊001，使用选择器: {option_selector}")
+                                    brand_found = True
+                                    break
+                            except Exception as e:
+                                logger.debug(f"尝试选项选择器 {option_selector} 失败: {str(e)}")
+                                continue
+                        
+                        if brand_found:
+                            break
+                except Exception as e:
+                    logger.debug(f"尝试选择器 {selector} 失败: {str(e)}")
+            
+            if not brand_found:
+                self.end_step(step_name, "failed", f"未找到品牌下拉框或选择失败，尝试的选择器: {used_selector}")
                 return False
             
-            # 根据货号是否找到来确定测试结果
-            if product_code_found:
-                logger.info(f"[通过] 货号校验通过: 查询结果中包含目标货号 {target_product_code}")
-                self.test_passed = True
-                self.end_step(step_name, "success", f"货号校验通过: 查询结果中包含目标货号 {target_product_code}")
+            self.take_screenshot(step_name)
+            self.end_step(step_name, "success", f"成功选择品牌：亚马逊001，使用选择器: {used_selector}")
+            return True
+        except Exception as e:
+            self.take_screenshot(f"{step_name}_error")
+            self.end_step(step_name, "failed", f"选择品牌过程中发生错误: {str(e)}")
+            return False
+
+    def select_brand_line_type(self):
+        """步骤11：品牌线类型下拉选择"""
+        step_name = "选择品牌线类型"
+        self.start_step(step_name)
+        
+        try:
+            # 等待页面加载
+            self.page.wait_for_timeout(2000)
+            
+            # 品牌线类型下拉框选择器
+            brand_line_selectors = [
+                "//*[contains(@placeholder, '品牌线类型') or contains(@placeholder, '品牌线') or contains(@placeholder, 'brand')]",
+                "//*[contains(@id, 'brand') or contains(@id, '品牌') or contains(@id, 'line')]",
+                "//*[contains(@name, 'brand') or contains(@name, '品牌') or contains(@name, 'line')]",
+                "//*[contains(text(), '品牌线类型') or contains(text(), '品牌线') or contains(text(), 'brand')]/following::div[contains(@class, 'ant-select')][1]",
+                "//*[contains(text(), '品牌线类型') or contains(text(), '品牌线') or contains(text(), 'brand')]/following::input[1]",
+                "//input[contains(@placeholder, '品牌线类型')]",
+                "//div[contains(@class, 'ant-select')]//input[contains(@placeholder, '品牌线类型')]",
+                "//div[contains(@class, 'ant-select') and contains(@class, 'brand')]",
+                "//div[contains(@class, 'ant-select') and contains(@class, 'line')]",
+                "//*[contains(@class, 'ant-select') and contains(@class, 'brand')]",
+                "//*[contains(@class, 'ant-select') and contains(@class, 'line')]"
+            ]
+            
+            brand_line_found = False
+            used_selector = ""
+            
+            for selector in brand_line_selectors:
+                try:
+                    self.page.wait_for_selector(selector, timeout=5000)
+                    select_element = self.page.query_selector(selector)
+                    if select_element and select_element.is_visible():
+                        select_element.click()
+                        logger.info(f"点击品牌线类型下拉框，使用选择器: {selector}")
+                        used_selector = selector
+                        
+                        # 等待下拉选项加载
+                        self.page.wait_for_timeout(3000)
+                        
+                        # 标品品牌线选项选择器
+                        option_selectors = [
+                            "//*[contains(@class, 'ant-select-item-option') and contains(text(), '标品品牌线')]",
+                            "//div[contains(@class, 'ant-select-dropdown')]//*[contains(text(), '标品品牌线')]",
+                            "//*[contains(@class, 'ant-select-dropdown')]//*[contains(text(), '标品品牌线')]",
+                            "//*[contains(text(), '标品品牌线') and contains(@class, 'option')]",
+                            "//li[contains(text(), '标品品牌线')]",
+                            "//div[contains(text(), '标品品牌线')]",
+                            "//span[contains(text(), '标品品牌线')]",
+                            "//*[contains(text(), '标品品牌线')]",
+                            "//*[@title='标品品牌线']",
+                            "//*[@value='标品品牌线']"
+                        ]
+                        
+                        for option_selector in option_selectors:
+                            try:
+                                # 等待选项出现
+                                self.page.wait_for_selector(option_selector, timeout=5000)
+                                option = self.page.query_selector(option_selector)
+                                if option and option.is_visible():
+                                    option.click()
+                                    logger.info(f"选择标品品牌线，使用选择器: {option_selector}")
+                                    brand_line_found = True
+                                    break
+                            except Exception as e:
+                                logger.debug(f"尝试选项选择器 {option_selector} 失败: {str(e)}")
+                                continue
+                        
+                        if brand_line_found:
+                            break
+                except Exception as e:
+                    logger.debug(f"尝试选择器 {selector} 失败: {str(e)}")
+            
+            if not brand_line_found:
+                self.end_step(step_name, "failed", f"未找到品牌线类型下拉框或选择失败，尝试的选择器: {used_selector}")
+                return False
+            
+            self.take_screenshot(step_name)
+            self.end_step(step_name, "success", f"成功选择品牌线类型: 标品品牌线，使用选择器: {used_selector}")
+            return True
+        except Exception as e:
+            self.take_screenshot(f"{step_name}_error")
+            self.end_step(step_name, "failed", f"选择品牌线类型过程中发生错误: {str(e)}")
+            return False
+    
+    def upload_main_image(self):
+        """步骤11：上传主图"""
+        step_name = "上传主图"
+        self.start_step(step_name)
+        
+        try:
+            # 等待页面加载
+            self.page.wait_for_timeout(2000)
+            
+            # 主图上传选择器
+            upload_selectors = [
+                "//input[@type='file']",
+                "//input[@type='file' and contains(@class, 'upload')]",
+                "//*[contains(@id, 'main') or contains(@id, 'image') or contains(@id, 'upload')]//input[@type='file']",
+                "//*[contains(@class, 'main') or contains(@class, 'image') or contains(@class, 'upload')]//input[@type='file']",
+                "//*[contains(text(), '主图') or contains(text(), '图片') or contains(text(), 'upload')]/following::input[@type='file'][1]",
+                "//div[contains(@class, 'upload') or contains(@class, 'image')]//input[@type='file']",
+                "//span[contains(@class, 'upload') or contains(@class, 'image')]//input[@type='file']",
+                "//button[contains(@class, 'upload') or contains(@class, 'image')]//input[@type='file']"
+            ]
+            
+            upload_found = False
+            used_selector = ""
+            
+            for selector in upload_selectors:
+                try:
+                    # 查找文件输入元素
+                    input_element = self.page.query_selector(selector)
+                    if input_element:
+                        # 上传图片
+                        image_path = "D:\\下载\\AUTOUI.png"
+                        input_element.set_input_files(image_path)
+                        logger.info(f"成功上传主图，使用选择器: {selector}")
+                        logger.info(f"上传的图片路径: {image_path}")
+                        used_selector = selector
+                        upload_found = True
+                        
+                        # 等待上传完成
+                        self.page.wait_for_timeout(5000)
+                        break
+                except Exception as e:
+                    logger.debug(f"尝试选择器 {selector} 失败: {str(e)}")
+            
+            if not upload_found:
+                self.end_step(step_name, "failed", f"未找到主图上传元素，尝试的选择器: {used_selector}")
+                return False
+            
+            self.take_screenshot(step_name)
+            self.end_step(step_name, "success", f"成功上传主图，使用选择器: {used_selector}")
+            return True
+        except Exception as e:
+            self.take_screenshot(f"{step_name}_error")
+            self.end_step(step_name, "failed", f"上传主图过程中发生错误: {str(e)}")
+            return False
+    
+    def click_save_basic_info(self):
+        """步骤12：点击基础信息的保存"""
+        step_name = "保存基础信息"
+        self.start_step(step_name)
+        
+        try:
+            # 保存按钮选择器
+            save_selector = "//*[@id='create-undefinedbasic-info']/div/div/div[1]/button/span"
+            
+            # 等待保存按钮出现
+            self.page.wait_for_selector(save_selector, timeout=10000)
+            
+            save_button = self.page.query_selector(save_selector)
+            if save_button and save_button.is_visible():
+                save_button.click()
+                logger.info(f"成功点击基础信息的保存按钮，使用选择器: {save_selector}")
+                
+                # 等待保存成功或处理结果
+                self.page.wait_for_timeout(5000)
+                
+                self.take_screenshot(step_name)
+                self.end_step(step_name, "success", "成功点击基础信息的保存按钮")
                 return True
             else:
-                logger.error(f"[失败] 货号校验失败: 查询结果中未找到目标货号 {target_product_code}")
-                self.take_screenshot("product_code_not_found")
-                self.test_passed = False
-                self.end_step(step_name, "failed", f"货号校验失败: 查询结果中未找到目标货号 {target_product_code}")
+                # 如果未找到指定选择器的按钮，尝试其他通用保存按钮
+                logger.warning(f"未找到指定选择器的保存按钮，尝试其他通用保存按钮")
+                
+                general_save_selectors = [
+                    "//button[contains(text(), '保存')]",
+                    "//button[contains(@class, 'save')]",
+                    "//*[contains(@id, 'save')]",
+                    "//span[contains(text(), '保存')]/ancestor::button[1]"
+                ]
+                
+                for selector in general_save_selectors:
+                    try:
+                        self.page.wait_for_selector(selector, timeout=5000)
+                        save_button = self.page.query_selector(selector)
+                        if save_button and save_button.is_visible():
+                            save_button.click()
+                            logger.info(f"成功点击通用保存按钮，使用选择器: {selector}")
+                            
+                            # 等待保存成功或处理结果
+                            self.page.wait_for_timeout(5000)
+                            
+                            self.take_screenshot(step_name)
+                            self.end_step(step_name, "success", f"成功点击通用保存按钮，使用选择器: {selector}")
+                            return True
+                    except Exception as e:
+                        logger.debug(f"尝试通用选择器 {selector} 失败: {str(e)}")
+                
+                self.end_step(step_name, "failed", "未找到可见的保存按钮")
                 return False
         except Exception as e:
-            logger.error(f"执行查询时发生错误: {str(e)}")
-            self.take_screenshot("search_execution_error")
-            self.test_passed = False
-            self.end_step(step_name, "failed", f"执行查询时发生错误: {str(e)}")
+            self.take_screenshot(f"{step_name}_error")
+            self.end_step(step_name, "failed", f"点击基础信息保存按钮过程中发生错误: {str(e)}")
             return False

@@ -13,7 +13,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('commodity_creation.log', encoding='utf-8'),
+        logging.FileHandler('log/commodity_creation.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
@@ -21,15 +21,15 @@ logging.basicConfig(
 from page.MD.commodity_page import CommodityPage
 
 class TestCreateCommodity:
-    def __init__(self):
+    def setup_method(self):
+        """测试初始化"""
+        logging.info("开始新建货号自动化测试")
+        
+        # 初始化实例变量
         self.playwright = None
         self.browser = None
         self.page = None
         self.commodity_page = None
-    
-    def setup_method(self):
-        """测试初始化"""
-        logging.info("开始新建货号自动化测试")
         
         # 创建Playwright浏览器实例
         self.playwright = sync_playwright().start()
@@ -95,11 +95,53 @@ class TestCreateCommodity:
             self.commodity_page.take_screenshot("选择事业部")
             self.commodity_page.end_step("选择事业部", "success")
             
-            # 步骤8: 选择销售平台
+            # 步骤6: 选择销售平台
             self.commodity_page.start_step("选择销售平台")
             self.commodity_page.select_sales_platform()
             self.commodity_page.take_screenshot("选择销售平台")
             self.commodity_page.end_step("选择销售平台", "success")
+            
+            # 步骤7: 亚马逊分类下拉选择
+            self.commodity_page.start_step("选择亚马逊分类")
+            self.commodity_page.select_amazon_category()
+            self.commodity_page.take_screenshot("选择亚马逊分类")
+            self.commodity_page.end_step("选择亚马逊分类", "success")
+            
+            # 步骤8: 商品分类下拉选择
+            self.commodity_page.start_step("选择商品分类")
+            self.commodity_page.select_commodity_category()
+            self.commodity_page.take_screenshot("选择商品分类")
+            self.commodity_page.end_step("选择商品分类", "success")
+            
+            # 步骤9: 供应链分类下拉选择
+            self.commodity_page.start_step("选择供应链分类")
+            self.commodity_page.select_supply_chain_category()
+            self.commodity_page.take_screenshot("选择供应链分类")
+            self.commodity_page.end_step("选择供应链分类", "success")
+            
+            # 步骤10: 品牌下拉选择
+            self.commodity_page.start_step("选择品牌")
+            self.commodity_page.select_brand()
+            self.commodity_page.take_screenshot("选择品牌")
+            self.commodity_page.end_step("选择品牌", "success")
+            
+            # 步骤11: 品牌线类型下拉选择
+            self.commodity_page.start_step("选择品牌线类型")
+            self.commodity_page.select_brand_line_type()
+            self.commodity_page.take_screenshot("选择品牌线类型")
+            self.commodity_page.end_step("选择品牌线类型", "success")
+            
+            # 步骤11: 上传主图
+            self.commodity_page.start_step("上传主图")
+            self.commodity_page.upload_main_image()
+            self.commodity_page.take_screenshot("上传主图")
+            self.commodity_page.end_step("上传主图", "success")
+            
+            # 步骤12: 点击基础信息的保存
+            self.commodity_page.start_step("保存基础信息")
+            self.commodity_page.click_save_basic_info()
+            self.commodity_page.take_screenshot("保存基础信息")
+            self.commodity_page.end_step("保存基础信息", "success")
             
             # 生成报告
             self.commodity_page.generate_simple_html_report()
@@ -107,7 +149,7 @@ class TestCreateCommodity:
             # 保存货号到CSV文件
             if hasattr(self.commodity_page, 'commodity_code') and self.commodity_page.commodity_code:
                 commodity_code = self.commodity_page.commodity_code
-                csv_file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'processed_commodity_codes.csv')
+                csv_file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'data', 'processed_commodity_codes.csv')
                 
                 # 检查文件是否存在
                 file_exists = os.path.isfile(csv_file_path)

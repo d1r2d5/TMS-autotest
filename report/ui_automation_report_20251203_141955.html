@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UI自动化测试报告</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }
+        h1, h2 { color: #333; }
+        .header { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .summary { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .summary-item { margin-bottom: 10px; }
+        .summary-label { font-weight: bold; color: #666; display: inline-block; width: 100px; }
+        .status-passed { color: #4CAF50; font-weight: bold; }
+        .status-failed { color: #F44336; font-weight: bold; }
+        .steps-container { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .step-table { width: 100%; border-collapse: collapse; }
+        .step-table th, .step-table td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        .step-table th { background-color: #f2f2f2; font-weight: bold; color: #333; }
+        .step-table tr:hover { background-color: #f9f9f9; }
+        .screenshot-cell img { max-width: 200px; max-height: 150px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; transition: transform 0.3s; }
+        .screenshot-cell img:hover { transform: scale(1.2); position: relative; z-index: 10; }
+        .output-container { max-height: 100px; overflow-y: auto; font-size: 0.9em; }
+        .output-item { margin-bottom: 5px; padding: 3px; background-color: #f9f9f9; border-left: 3px solid #4CAF50; }
+        .output-item .timestamp { color: #888; font-size: 0.8em; }
+        
+        /* 图片放大查看模态框样式 */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); overflow: auto; }
+        .modal-content { margin: auto; display: block; max-width: 90%; max-height: 90%; }
+        .close { position: absolute; top: 15px; right: 35px; color: white; font-size: 40px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .close:hover { color: #bbb; }
+        .duration { color: #666; }
+        .timestamp { color: #888; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>UI自动化测试报告</h1>
+        <p class="timestamp">生成时间: 2025-12-03 14:19:55.910</p>
+    </div>
+    
+    <div class="summary">
+        <h2>测试摘要</h2>
+        <div class="summary-item">
+            <span class="summary-label">测试状态:</span>
+            <span class="status-failed">
+                失败
+            </span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">步骤总数:</span>
+            <span>30</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">成功步骤:</span>
+            <span>28</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">失败步骤:</span>
+            <span>2</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">总执行时间:</span>
+            <span class="duration">0.00 毫秒</span>
+        </div>
+    </div>
+    
+    <div class="steps-container">
+        <h2>测试步骤详情</h2>
+        <table class="step-table">
+            <thead>
+                <tr>
+                    <th>序号</th>
+                    <th>测试步骤</th>
+                    <th>测试结果</th>
+                    <th>执行时间 (毫秒)</th>
+                    <th>输出信息</th>
+                    <th>截图</th>
+                </tr>
+            </thead>
+            <tbody><tr>
+                <td>1</td>
+                <td>
+                    <div><strong>登录系统</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:10:38.736
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">18867.04</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_登录系统_20251203_141057.png" alt="登录系统" title="登录系统">
+                </td>
+            </tr><tr>
+                <td>2</td>
+                <td>
+                    <div><strong>登录系统</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:10:38.737
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">19055.89</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_登录系统_20251203_141057.png" alt="登录系统" title="登录系统">
+                </td>
+            </tr><tr>
+                <td>3</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:10:57.793
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2452.51</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251203_141100.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>4</td>
+                <td>
+                    <div><strong>打开主数据菜单</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:10:57.793
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2682.55</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_打开主数据菜单_20251203_141100.png" alt="打开主数据菜单" title="打开主数据菜单">
+                </td>
+            </tr><tr>
+                <td>5</td>
+                <td>
+                    <div><strong>进入商品列表页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:11:00.477
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3659.40</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入商品列表页面_20251203_141104.png" alt="进入商品列表页面" title="进入商品列表页面">
+                </td>
+            </tr><tr>
+                <td>6</td>
+                <td>
+                    <div><strong>进入商品列表页面</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:11:00.478
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">3748.51</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_进入商品列表页面_20251203_141103.png" alt="进入商品列表页面" title="进入商品列表页面">
+                </td>
+            </tr><tr>
+                <td>7</td>
+                <td>
+                    <div><strong>点击新增按钮</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:11:04.226
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2508.86</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_点击新增按钮_20251203_141106.png" alt="点击新增按钮" title="点击新增按钮">
+                </td>
+            </tr><tr>
+                <td>8</td>
+                <td>
+                    <div><strong>点击新增按钮</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:11:04.227
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">2758.94</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_点击新增按钮_20251203_141106.png" alt="点击新增按钮" title="点击新增按钮">
+                </td>
+            </tr><tr>
+                <td>9</td>
+                <td>
+                    <div><strong>填写货号CODE</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:11:06.987
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">279.45</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_填写货号CODE_20251203_141107.png" alt="填写货号CODE" title="填写货号CODE">
+                </td>
+            </tr><tr>
+                <td>10</td>
+                <td>
+                    <div><strong>填写货号CODE</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:11:06.987
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">380.21</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_填写货号CODE_20251203_141107.png" alt="填写货号CODE" title="填写货号CODE">
+                </td>
+            </tr><tr>
+                <td>11</td>
+                <td>
+                    <div><strong>填写设计申请单号</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:11:07.369
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">18390.69</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_填写设计申请单号_20251203_141125.png" alt="填写设计申请单号" title="填写设计申请单号">
+                </td>
+            </tr><tr>
+                <td>12</td>
+                <td>
+                    <div><strong>填写设计申请单号</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:11:07.370
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">18474.89</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_填写设计申请单号_20251203_141125.png" alt="填写设计申请单号" title="填写设计申请单号">
+                </td>
+            </tr><tr>
+                <td>13</td>
+                <td>
+                    <div><strong>选择事业部</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:11:25.845
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">27479.75</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_选择事业部_20251203_141153.png" alt="选择事业部" title="选择事业部">
+                </td>
+            </tr><tr>
+                <td>14</td>
+                <td>
+                    <div><strong>选择事业部</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:11:25.845
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">27571.21</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_选择事业部_20251203_141153.png" alt="选择事业部" title="选择事业部">
+                </td>
+            </tr><tr>
+                <td>15</td>
+                <td>
+                    <div><strong>选择销售平台</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:11:53.416
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">26693.18</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_选择销售平台_20251203_141220.png" alt="选择销售平台" title="选择销售平台">
+                </td>
+            </tr><tr>
+                <td>16</td>
+                <td>
+                    <div><strong>选择销售平台</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:11:53.416
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">26793.16</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_选择销售平台_20251203_141219.png" alt="选择销售平台" title="选择销售平台">
+                </td>
+            </tr><tr>
+                <td>17</td>
+                <td>
+                    <div><strong>选择亚马逊分类</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:12:20.211
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">182367.68</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_选择亚马逊分类_20251203_141522.png" alt="选择亚马逊分类" title="选择亚马逊分类">
+                </td>
+            </tr><tr>
+                <td>18</td>
+                <td>
+                    <div><strong>选择亚马逊分类</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:12:20.211
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">182454.48</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_选择亚马逊分类_20251203_141522.png" alt="选择亚马逊分类" title="选择亚马逊分类">
+                </td>
+            </tr><tr>
+                <td>19</td>
+                <td>
+                    <div><strong>选择商品分类</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:15:22.666
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">9575.27</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_选择商品分类_20251203_141532.png" alt="选择商品分类" title="选择商品分类">
+                </td>
+            </tr><tr>
+                <td>20</td>
+                <td>
+                    <div><strong>选择商品分类</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:15:22.666
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">9660.35</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_选择商品分类_20251203_141532.png" alt="选择商品分类" title="选择商品分类">
+                </td>
+            </tr><tr>
+                <td>21</td>
+                <td>
+                    <div><strong>选择供应链分类</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:15:32.326
+                    </div>
+                </td>
+                <td class="status-failed">失败</td>
+                <td class="duration">13209.95</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_选择供应链分类_20251203_141545.png" alt="选择供应链分类" title="选择供应链分类">
+                </td>
+            </tr><tr>
+                <td>22</td>
+                <td>
+                    <div><strong>选择供应链分类</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:15:32.326
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">13300.02</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_选择供应链分类_failed_20251203_141545.png" alt="选择供应链分类" title="选择供应链分类">
+                </td>
+            </tr><tr>
+                <td>23</td>
+                <td>
+                    <div><strong>选择品牌</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:15:45.627
+                    </div>
+                </td>
+                <td class="status-failed">失败</td>
+                <td class="duration">211844.25</td>
+                <td>-</td>
+                <td>-</td>
+            </tr><tr>
+                <td>24</td>
+                <td>
+                    <div><strong>选择品牌</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:15:45.627
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">211990.06</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_选择品牌_20251203_141917.png" alt="选择品牌" title="选择品牌">
+                </td>
+            </tr><tr>
+                <td>25</td>
+                <td>
+                    <div><strong>选择品牌线类型</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:19:17.618
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">25589.96</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_选择品牌线类型_20251203_141943.png" alt="选择品牌线类型" title="选择品牌线类型">
+                </td>
+            </tr><tr>
+                <td>26</td>
+                <td>
+                    <div><strong>选择品牌线类型</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:19:17.618
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">25725.52</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_选择品牌线类型_20251203_141942.png" alt="选择品牌线类型" title="选择品牌线类型">
+                </td>
+            </tr><tr>
+                <td>27</td>
+                <td>
+                    <div><strong>上传主图</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:19:43.344
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">7207.59</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_上传主图_20251203_141950.png" alt="上传主图" title="上传主图">
+                </td>
+            </tr><tr>
+                <td>28</td>
+                <td>
+                    <div><strong>上传主图</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:19:43.344
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">7292.88</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_上传主图_20251203_141950.png" alt="上传主图" title="上传主图">
+                </td>
+            </tr><tr>
+                <td>29</td>
+                <td>
+                    <div><strong>保存基础信息</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:19:50.638
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">5188.95</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_保存基础信息_20251203_141955.png" alt="保存基础信息" title="保存基础信息">
+                </td>
+            </tr><tr>
+                <td>30</td>
+                <td>
+                    <div><strong>保存基础信息</strong></div>
+                    <div class="timestamp">
+                        2025-12-03 14:19:50.641
+                    </div>
+                </td>
+                <td class="status-passed">通过</td>
+                <td class="duration">5268.66</td>
+                <td>-</td>
+                <td class="screenshot-cell">
+                    <img src="../screenshots/step_保存基础信息_20251203_141955.png" alt="保存基础信息" title="保存基础信息">
+                </td>
+            </tr></tbody>
+        </table>
+    </div>
+    
+    <!-- 图片放大查看功能 -->
+    <script>
+    // 创建模态框元素
+    document.addEventListener('DOMContentLoaded', function() {
+        // 创建模态框
+        var modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.id = 'imageModal';
+        
+        // 创建关闭按钮
+        var closeBtn = document.createElement('span');
+        closeBtn.className = 'close';
+        closeBtn.textContent = '×';
+        
+        // 创建图片容器
+        var modalImg = document.createElement('img');
+        modalImg.className = 'modal-content';
+        
+        // 组装模态框
+        modal.appendChild(closeBtn);
+        modal.appendChild(modalImg);
+        document.body.appendChild(modal);
+        
+        // 获取所有截图
+        var images = document.querySelectorAll('.screenshot-cell img');
+        
+        // 为每个截图添加点击事件
+        images.forEach(function(img) {
+            img.addEventListener('click', function() {
+                modal.style.display = 'flex';
+                modalImg.src = this.src;
+            });
+        });
+        
+        // 关闭模态框
+        closeBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        // 点击模态框背景关闭
+        modal.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // 按ESC键关闭
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && modal.style.display === 'flex') {
+                modal.style.display = 'none';
+            }
+        });
+    });
+    </script>
+</body>
+</html>
